@@ -1,6 +1,6 @@
 Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elfmz/far2l
 
-# Версии сборки
+# Варианты сборок
 У far2l три бекенда отрисовки:
 * **GUI** — на базе wxWidgets, работает в графическом режиме, идеальный UX, куча зависимостей
 * **TTYXI** — работает в консоли, зависимости буквально от пары иксовых либ (для поддержки всех-всех сочетаний клавиш и буфера обмена), почти идеальный UX
@@ -8,34 +8,56 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 
 В дебиан пошёл второй вариант, в portable тоже он.
 
-При сборке вручную `-DUSEWX=no` отключает сборку GUI бекенда. Если wxWidgets не установлены, тоже будет собираться без него. Будет ли собираться модуль ttyxi, зависит от наличия в системе пакетов libx11-dev и libxi-dev. TTY версия собирается всегда.
+При сборке вручную `-DUSEWX=no` отключает сборку GUI бекенда. Если wxWidgets не установлены, тоже будет собираться без него. Будет ли собираться модуль ttyxi, зависит от наличия в системе пакетов libx11-dev и libxi-dev. TTY версия собирается всегда. Подробности: https://github.com/elfmz/far2l#additional-build-configuration-options
 
 При установке из [ppa](https://launchpad.net/~far2l-team/+archive/ubuntu/ppa) пакеты называются так:
 * **far2l-gui** — отдельно бекенд GUI
 * **far2l-ttyx** — отдельно бекенд TTYXI
 * **far2l** — базовая версия, только TTY бекенд
 
+_Особенность сборок под MacOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как ttyxi - наиболее "жирный" вариант, потому что требует иксы._
+
 # Источники far2l
 * Основной проект от elfmz: https://github.com/elfmz/far2l
     + Debian unstable/sid: 
         - https://packages.debian.org/unstable/utils/far2l
         - http://ftp.debian.org/debian/pool/main/f/far2l/
+    + PPA: https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
     + Portable сборка: https://github.com/unxed/far2l-deb/tree/master/portable
         - по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_portable.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей
     + Appimage: https://apprepo.de/appimage/far2l
+    + MacOS https://github.com/elfmz/far2l#osxmacos-install :
+        - `brew install --cask far2l`
+        - Готовые (но часто устаревшие) dmg: https://github.com/elfmz/far2l/releases
     + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
 
-* Порт с Lua: https://github.com/shmuz/LuaFAR-2L
+* Порт с Lua: https://github.com/shmuz/far2l
+    + плагины и макросы для Lua-порта: https://github.com/shmuz/LuaFAR-2L
+
+# Windows ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l
+* Fork of Putty with added far2l TTY extensions support: https://github.com/unxed/putty4far2l
+* Kitty (another fork of Putty) also have far2l TTY extensions support: https://github.com/cyd01/KiTTY
 
 # Полезности
-* Серия еже(полу)годовых обзоров достижений far2l от [unxed](https://github.com/unxed):
+* Серия (еже/полу)годовых обзоров достижений far2l от [unxed](https://github.com/unxed):
     - https://habr.com/ru/post/724118/
     - https://habr.com/ru/post/698450/
-* Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7** и т.п. перехватываются оболочками GNOME, KDE и т.п. Для работы отклюйте их в настройках оболочек.
+* Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7** и т.п. перехватываются оболочками GNOME, KDE, XFCE, MacOS и т.п. Для работы отключайте их в настройках оболочек.
+    - на внешних клавиатурах Mac меняет местами Alt и Win (считая что ближняя к пробелу клавиша слева - это Command, как на клавиатуре макбука)
+    - в xfce очень нетривиально привязки кнопок отключаются, в гуевом туле натыкиваешь, а все равно не работает, лечится конфигом; из https://russiandesman.dreamwidth.org/2742.html, выдержка про кейбайндинги:
+```
+~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
+Удалить или закомментировать строки вида:
+    <property name="&lt;Primary&gt;F6" ...      <property name="&lt;Control&gt;F6" ...
+После этого вернутся Ctrl+F7 и прочие мелкие радости.
+Если строки не удалить, а только снять с них галки в xfce4-keyboard-settings - счастья не будет.
+```
 * **Ctrl-Alt-F** - в истории (команд, папок, просмотра), пользовательском меню, меню выбора точек монтирования и т.п. - переключение в режим _быстрой фильтрации_, т.е. показывать только пункты, содержащие вводимый текст.
-* Запуск в консоли и **открытие** на панели **текущей директории** (спасибо за совет t.me/IvanShatsky): в `~/.config/far2l/settings/panel.ini` в секции `[Panel/Left]` или `[Panel/Right]` прописать `Folder=$PWD` (!) внимание: любое сохранение настроек перезапишет этот пункт и надо будет прописывать заново.
-* **Клипборд на свежем windows terminal** (в 11 винде стоит из коробки, в 10 надо ставить) при включённой в настройках far2l опции `OSC 52` по идее работать должен (опция OSC 52 видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`
+* Запуск в консоли и **открытие** на панели **текущей директории**
+    - (спасибо за совет t.me/IvanShatsky): в `~/.config/far2l/settings/panel.ini` в секции `[Panel/Left]` или `[Panel/Right]` прописать `Folder=$PWD` (!) внимание: любое сохранение настроек перезапишет этот пункт и надо будет прописывать заново.
+    - (спасибо за совет [unxed](https://github.com/unxed)): `far2l --tty -cd .` (можно сделать короткий alias)
+* **Клипборд на свежем windows terminal** (в 11 винде стоит из коробки, в 10 надо ставить) при включённой в настройках far2l опции `OSC 52` по идее работать должен (опция OSC 52 видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`)
 * **Работа с парными скобками в редакторе** поддерживается на уровне плагина **FarColorer** и обладает вкусными возможностями доступными изначально лишь через F11->FarColorer. Для навешивания на эти возможности комбинаций клавиш (как прописано в справке, но не работает) добавить в `~/.config/far2l/settings/key_macros.ini` следующий код (спасибо за совет t.me/yfinkel):
 ```
 [KeyMacros/Editor/Alt[]
