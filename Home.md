@@ -29,7 +29,7 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 * Порт с Lua: https://github.com/shmuz/LuaFAR-2L
 
 # Полезности
-* Серия еже(полу)годовых обзоров достижений far2l от unxed:
+* Серия еже(полу)годовых обзоров достижений far2l от [unxed](https://github.com/unxed):
     - https://habr.com/ru/post/724118/
     - https://habr.com/ru/post/698450/
 * Многие комбинации клавиш **Alt+F1**, **Alt+F2**, **Alt+F7** и т.п. перехватываются оболочками GNOME, KDE и т.п. Для работы отклюйте их в настройках оболочек.
