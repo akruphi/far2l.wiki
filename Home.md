@@ -96,3 +96,7 @@ Sequence=F11 F 8
 * **Разные макросы и кастомизации** (спасибо bigvax):
     - https://github.com/elfmz/far2l/discussions/1146
     - https://github.com/elfmz/far2l/discussions/1300
+
+* **Выбор кодовых страниц по F8 в редакторе и просмоторщике**.
+Для изменения переключаемых по F8 OEM и ANSI кодовых страниц надо переопределить до запуска far переменную среды `LANG`
+    - для запуска через ярлык — в файле `/usr/share/applications/far2l.desktop` отредактируйте строку `Exec=far2l` например для русских ANSI=cp1251 и OEM=866 на `Exec=env LANG=ru_RU.UTF8 far2l`
