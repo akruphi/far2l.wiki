@@ -36,6 +36,7 @@ _Особенность сборок под MacOS (спасибо за уточ�
     + Плагины и макросы для Lua-форка: https://github.com/shmuz/LuaFAR-2L
     + PPA: https://launchpad.net/~far2l-team/+archive/ubuntu/lua
     + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
+        - Обсуждение portable far2l+lua: https://github.com/shmuz/far2l/discussions/22
 
 # Windows ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l
 * Fork of Putty with added far2l TTY extensions support: https://github.com/unxed/putty4far2l
@@ -92,3 +93,6 @@ Sequence=F11 F 7
 DisableOutput=0x1
 Sequence=F11 F 8
 ```
+* **Разные макросы и кастомизации** (спасибо bigvax):
+    - https://github.com/elfmz/far2l/discussions/1146
+    - https://github.com/elfmz/far2l/discussions/1300
