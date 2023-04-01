@@ -40,10 +40,10 @@ _Особенность сборок под MacOS (спасибо за уточ�
     + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
         - Обсуждение portable far2l+lua: https://github.com/shmuz/far2l/discussions/22
 
-* far 2 encyclopedia: https://github.com/elfmz/far2l/issues/1135 (от виндовой версии, но много полезного, например, там про макро язык)
+* far 2 encyclopedia: https://github.com/elfmz/far2l/issues/1135 (от виндовой версии, но много полезного, например, там про макро язык, разметку языка справки и т.п.)
 
 # Windows ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l
-* Fork of Putty with added far2l TTY extensions support: https://github.com/unxed/putty4far2l
+* Fork of Putty with added far2l TTY extensions support: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
 * Kitty (another fork of Putty) also have far2l TTY extensions support: https://github.com/cyd01/KiTTY
 
 # Полезности
@@ -56,7 +56,7 @@ _Особенность сборок под MacOS (спасибо за уточ�
 
 * Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7** и т.п. перехватываются оболочками GNOME, KDE, Xfce, MacOS и т.п. Для работы отключайте их в настройках оболочек.
     - При переключении языка по **Alt-Shift** может не работать выделение в редакторе вертикальными блоками из-за перехвата оболочкой.
-    - **Alt-F1** в GNOME открывает "Applications" menu и не выключается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
+    - **Alt-F1** в GNOME открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
     - На внешних клавиатурах Mac меняет местами **Alt** и **Win** (считая что ближняя к пробелу клавиша слева — это **Command**, как на клавиатуре макбука).
     - В Xfce очень нетривиально привязки кнопок отключаются, в гуевом туле натыкиваешь, а все равно не работает, лечится конфигом; выдержка из https://russiandesman.dreamwidth.org/2742.html про кейбайндинги:
 ```
@@ -92,17 +92,16 @@ Sequence=AltF12 CtrlAltF
     - `far2l --tty` — запуск в консоли всегда именно консольной версии;
     - `far2l --tty --ee` — запуск консольной версии и обработка ESC expiration to avoid need for double ESC presses (`--ee` valid only in TTY mode without FAR2L extensions);
     - `far2l --help` — список ключей запуска, в том числе и FAR2L backend-specific options.
-
-* Запуск из консоли и **открытие** на панели **текущей директории**:
-    - (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)): в `~/.config/far2l/settings/panel.ini` в секции `[Panel/Left]` или `[Panel/Right]` прописать `Folder=$PWD` (!) внимание: любое сохранение настроек перезапишет этот пункт и надо будет прописывать заново;
-    - (спасибо за совет [unxed](https://github.com/unxed)): `far2l .` или `far2l --tty --ee .` или `far2l --tty -cd .` (можно сделать короткий alias, например, `alias f='far2l --tty --ee -cd .'` и дальше запускать просто по команде `f`).
+    - Запуск из консоли и **открытие** на панели **текущей директории**:
+        + (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)): в `~/.config/far2l/settings/panel.ini` в секции `[Panel/Left]` или `[Panel/Right]` прописать `Folder=$PWD` (!) внимание: любое сохранение настроек перезапишет этот пункт и надо будет прописывать заново;
+        + (спасибо за совет [unxed](https://github.com/unxed)): `far2l .` или `far2l --tty --ee .` или `far2l --tty -cd .` (можно сделать короткий alias, например, `alias f='far2l --tty --ee -cd .'` и дальше запускать просто по команде `f`).
 
 * **Использование в качестве unix-редактора "по умолчанию"** (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)):
     - far2l можно прописать в переменной оболочки `EDITOR`, после чего far2l будет использоваться вместо стандартного `vi` при вызове всяких команд типа `crontab -e` или `vipw` (а также для редактирования описания при вызове `git commit` :)
     - для большинства программ достаточно указать `EDITOR="far2l -e"`
     - нюанс: `mc` не использует при вызове редактора ключ `-e` и в итоге просто запускает фар (возможно есть и другие такие исключения), поэтому на far2l можно сделать симлинк с именем `far2ledit`, и прописывать в переменной его, так он будет работать редактором без дополнительных ключей (при установке far2l из пакетов симлинк `far2ledit` автоматически не создаётся - _проверить_).
 
-* **Выбор кодовых страниц по F8 в редакторе и просмоторщике**. Переключаемые по F8 OEM и ANSI кодовые страницы определяются на основе файла `~/.config/far2l/cp` (первая строка — OEM, вторая — ANSI) или, при его отсутствии, переменной среды `LC_CTYPE` (см. `DeduceCodepages()` в [WinPort/src/APIStringCodepages.cpp](https://github.com/elfmz/far2l/tree/master/WinPort/src/APIStringCodepages.cpp)).
+* **Выбор кодовых страниц по F8 в редакторе и просмоторщике**. Переключаемые по F8 OEM и ANSI кодовые страницы определяются на основе файла `~/.config/far2l/cp` (первая строка — OEM, вторая — ANSI) или, при его отсутствии, переменной среды `LC_CTYPE` (см. `DeduceCodepages()` в [WinPort/src/APIStringCodepages.cpp](https://github.com/elfmz/far2l/tree/master/WinPort/src/APIStringCodepages.cpp))
     - Способ 1: согласно https://github.com/shmuz/far2l/issues/16#issuecomment-1351763055 
         > Создайте файл `~/.config/far2l/cp`, в нём поместите 2 строчки:
         > `866`
@@ -110,8 +109,9 @@ Sequence=AltF12 CtrlAltF
         > Перезапустите Фар.
     - Способ 2: переопределить до запуска far переменную среды `LANG`
         - для запуска через ярлык — в файле `/usr/share/applications/far2l.desktop` отредактируйте строку `Exec=far2l` например для русских ANSI=1251 и OEM=866 на `Exec=env LANG=ru_RU.UTF8 far2l`
+    - к сожалению, по **F8** сейчас нельзя поставить многобайтовые кодировки (пример ограничения: https://github.com/elfmz/far2l/issues/1179#issuecomment-1006749668 ), поэтому переключение на UTF8 сейчас только через **Shift+F8**.
 
-* **Полезности редактора**
+* **Полезности редактора** (подробности: в far2l в справке по F1 см. раздел _#Редактор_ / _Editor_)
     - **Alt-Shift-Клав.курсора** — пометка вертикального блока;
     - **Shift-F2** — пересохранение текущего документа с возможностью изменения _кодовой страницы_, _BOM_, _перевода строк_ (CR LF, CR, LF);
     - **F5** — вкл/выкл отображения пробельных символов (пробелы, табуляции);
@@ -164,3 +164,5 @@ Sequence=F11 F 8
     - костыль по вызову внешних программ сравнения выбранных на панелях файлов: https://github.com/elfmz/far2l/issues/1042#issuecomment-983533025
 
 * Добавление закладок в меню точек монтирования (дисков), которое по Alt-F1/F2: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
+
+* Костыль подсветки как выполняемых только с атрибутом X (по умолчанию также по списку расширений): https://github.com/elfmz/far2l/issues/1377#issuecomment-1304708792
