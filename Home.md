@@ -21,20 +21,20 @@ _Особенность сборок под MacOS (спасибо за уточ�
 
 # Источники far2l
 * Основной проект от elfmz: https://github.com/elfmz/far2l
-    + PPA: https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
+    + PPA (_обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
     + Portable сборка: https://github.com/unxed/far2l-deb/tree/master/portable
         - по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_portable.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей
     + Custom `.deb's`: https://github.com/unxed/far2l-deb/
-    + Debian unstable/sid: 
+    + Debian unstable/sid (_редко обновляется_):
         - https://packages.debian.org/unstable/utils/far2l
         - http://ftp.debian.org/debian/pool/main/f/far2l/
-    + Appimage: https://apprepo.de/appimage/far2l
+    + Appimage (_совсем редко обновляется_): https://apprepo.de/appimage/far2l
     + MacOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
-        - готовые (но часто устаревшие) dmg: https://github.com/elfmz/far2l/releases
+        - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
     + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
-    + Про Python plugins: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt)
+    + Про Python plugins: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) (far2l должен быть собран с опцией `-DPYTHON=yes`)
 
 * Форк с поддержкой Lua-плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2l
     + Плагины и макросы для Lua-форка: https://github.com/shmuz/LuaFAR-2L
@@ -174,11 +174,13 @@ Sequence=F11 F 8
 * Костыль подсветки как выполняемых только с атрибутом X (по умолчанию также по списку расширений): https://github.com/elfmz/far2l/issues/1377#issuecomment-1304708792
 
 
-# Особенности работы с portable-версиями
+# Особенности работы с portable-сборками
 
-* Все выкладываемые в настоящий момент на https://github.com/unxed/far2l-deb/tree/master/portable сборки собраны на основе **TTYXI** под соответствующую платформу (aarch64, amd64, i386).
+* Все выкладываемые в настоящий момент на https://github.com/unxed/far2l-deb/tree/master/portable сборки собраны на основе **TTYXI** под соответствующую платформу (aarch64, amd64, i386). В сборках убрана поддержка протокола SMB в NetRocks; опции «одиночное нажатие ESC» и «поддержка OSC 52» включены по умолчанию.
 
-* Portable версия является файлом с именем `far2l_<что-то-там>.run`, который при запуске разворачивается в `/tmp` и затем стартует **корректно увязывая** относительные пути между всеми используемыми им притащенными с собой библиотеками (для запуска должны быть выставлены права на выполнение: `chmod +x far2l_<что-то-там>.run` или пускать явно через `sh ./far2l_<что-то-там>.run`).
+* Portable-сборка является файлом с именем `far2l_<что-то-там>.run`, который при запуске разворачивается в `/tmp` и затем стартует **корректно увязывая** относительные пути ко всем интегрированным в архив библиотекам
+    - для запуска либо должны быть выставлены права на выполнение файла `chmod +x far2l_<что-то-там>.run` или пускать явно через `sh ./far2l_<что-то-там>.run`;
+    - `/tmp` также должен быть смонтирован в систему с правами выполнения файлов на нём.
 
 * Запуск **портабельной версии** с параметрами: надо с **двойным указанием первого параметра**, то есть `far2l_<что-то-там>.run -- --ee -cd /` (первый пустой параметр `--`, относится к самому архиву, а затем уже указываются последующие ключи, передающиеся внутрь в far2l).
 
@@ -186,4 +188,4 @@ Sequence=F11 F 8
 `./far2l_portable.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей.
 
 * Если Вы скопировали **развернутую портабельную версию**, то в этом случае запускать распакованный `./far2l` ОБЯЗАТЕЛЬНО только, когда ТЕКУЩИМ КАТАЛОГОМ является каталог с `./far2l` (иначе не сработают относительные пути); обходной путь — запускать через [far2l.sh](https://github.com/unxed/far2l-deb/blob/master/portable/far2l.sh)
-> Portable версия тащит в себе собственный загрузчик, не совместимый с вашим системным (потому что к загрузчику привязана версия Си-библиотеки, а к ней — версии всех остальных библиотек), а указать путь к кастомному загрузчику в бинарнике можно только относительно текущей папки.
+> Portable версия тащит в себе собственный загрузчик, возможно отличный от системного (потому что к нему привязана собственная версия Си-библиотеки `libc`, а к ней — все остальные используемые portable-версией библиотеки), а указать путь к кастомному загрузчику в бинарнике можно только относительно текущей папки.
