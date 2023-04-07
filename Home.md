@@ -3,12 +3,12 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 Данное wiki наполняется на основе обсуждений/разъяснений в дружном https://t.me/far2l_ru
 
 # Варианты сборок
-У far2l три основных бекенда отрисовки (подробности: в far2l в справке по F1 см. раздел _Режимы интерфейса_ / _UI backends_):
+У far2l три основных бекенда отрисовки (подробности: в far2l в помощи по F1 см. раздел _Режимы интерфейса_ / _UI backends_):
 * **GUI** — на базе wxWidgets, работает в графическом режиме, идеальный UX, куча зависимостей;
 * **TTYXi** — работает в консоли, зависимости буквально от пары иксовых либ (для поддержки всех-всех сочетаний клавиш и буфера обмена), почти идеальный UX;
 * **TTY** — чистая консоль, никаких иксовых зависимостей, UX с некоторыми ограничениями.
 
-В [дебиан](https://packages.debian.org/unstable/utils/far2l) пошёл второй вариант, в [portable](https://github.com/unxed/far2l-deb/tree/master/portable) тоже он.
+В [дебиан](https://packages.debian.org/unstable/utils/far2l) и в [portable](https://github.com/unxed/far2l-deb/tree/master/portable) пошёл вариант **TTYXi**.
 
 При сборке вручную `-DUSEWX=no` отключает сборку GUI бекенда. Если wxWidgets не установлены, тоже будет собираться без него. Будет ли собираться модуль TTYXi, зависит от наличия в системе пакетов libx11-dev и libxi-dev. TTY версия собирается всегда. Подробности: https://github.com/elfmz/far2l#additional-build-configuration-options
 
@@ -31,10 +31,10 @@ _Особенность сборок под MacOS (спасибо за уточ�
         - http://ftp.debian.org/debian/pool/main/f/far2l/
     + Appimage (_совсем редко обновляется_): https://apprepo.de/appimage/far2l
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
+    + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
     + MacOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
-    + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
     + Про Python plugins: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) (far2l должен быть собран с опцией `-DPYTHON=yes`)
 
 * Форк с поддержкой Lua-плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2l
@@ -43,13 +43,13 @@ _Особенность сборок под MacOS (спасибо за уточ�
     + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
         - Обсуждение portable far2l+lua: https://github.com/shmuz/far2l/discussions/22
 
-* far 2 encyclopedia: https://github.com/elfmz/far2l/issues/1135 (от виндовой версии, но много полезного, например, там про макро язык, разметку языка справки и т.п.)
+* far 2 encyclopedia: https://github.com/elfmz/far2l/issues/1135 (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.)
 
 # Ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l
 Для передачи сочетаний клавиш на запущенный на удалённом компьютере far2l необходимо инициировать соединение из умеющих это клиентов.
 * В **Linux** и **Mac** для подключения к удалённому компьютеру используйте встроенный **терминал far2l-gui**:
     + запустили графический `far2l`, в нем сделали `ssh example.com`, а там уже запустили консольный `far2l`
-    + выдержка из справки far2l по F1 раздел _Режимы интерфейса_ / _UI backends_:
+    + выдержка из помощи far2l по F1 раздел _Режимы интерфейса_ / _UI backends_:
     >    Если вы хотите запустить far2l удаленно с максимальным удобством, то рекомендуется либо запустить
 его из сессии подключения NetRocks, что позволяет использовать TTY|F режим. Если же это невозможно -
 рекомендуется запускать far2l в SSH сессии с включенным доверенным форвардингом протокола X11 и
@@ -59,6 +59,22 @@ _Особенность сборок под MacOS (спасибо за уточ�
 прослушивания ваших клавиатурных нажатий, копирования содержимого буфера обмена и скриншотов окон.
 Таким образом, TTY|F режим является единственным безопасным методом удаленного запуска far2l на не
 доверенном сервере с поддержкой всех привычных клавиатурных сочетаний и прочих удобств.
+    + выдержка из помощи far2l по F1 _NetRocks plugin_ раздел _Command line and remote FAR2L_:
+    > When entering commands in command line when panel displays usual files list you can open connection
+by typing NetRocks-supported protocol URL, like sftp://192.168.1.15 or alternatively you can open
+preconfigured site by invoking its name between triangle brackets and prefixed with net: prefix,
+like: net:<SITE>
+When entering commands in command line when panel displays active NetRocks connection of SFTP and SCP
+protocols - NetRocks will execute them directly on remote host, opening full-featured pseudoterminal
+for controlling remotely-executed commands. This essentially allows using NetRocks as SSH client with
+FAR2L-extended pseudoterminal.
+If you're working in GUI-based FAR2L you can run remote TTY-mode FAR2L directly in NetRocks SFTP/SCP
+connected panel and work in that remote FAR2L with user experience of local GUI-based version (full
+keyboard support, clipboard sharing, desktop notifications) as well as being sure that if connection
+suddenly drops - remote work will not be killed instantly, since remote terminal-based FAR2L will
+remain alive and active in background and next time you will reconnect and re-launch far2l - it will
+prompt to activate that backgrounded FAR2L instance.
+   
 
 * **Windows ssh-клиенты**:
     + **Fork of Putty** with added far2l TTY extensions support: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
@@ -67,6 +83,8 @@ _Особенность сборок под MacOS (спасибо за уточ�
 Отметим, что при обрыве сессии запущенный на удаленном far2l не умирает, а остается ждать переподключения, и при последующем запуске попробует восстановиться (поведение изменяется ключами запуска `--immortal` и `--mortal`).
 
 # Полезности
+* Помощь самого far по F1 внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а).
+
 * Серия (еже/полу)годовых обзоров достижений far2l от [unxed](https://github.com/unxed):
     - https://habr.com/ru/post/724118/
     - https://habr.com/ru/post/698450/
@@ -88,7 +106,7 @@ _Особенность сборок под MacOS (спасибо за уточ�
 ```
 
 * Стандартные фичи far благополучно скрашивающие жизнь и в far2l:
-    - скопировать кусок экрана: `Alt-Ins` ⇒ стрелками переместится к нужной позиции ⇒ выделение при помощи `Shift`-стрелки ⇒ `Ctrl-Ins`
+    - скопировать кусок экрана: `Alt-Ins` ⇒ стрелками переместится к нужной позиции ⇒ выделение при помощи `Shift`-стрелки ⇒ `Enter` или `Ctrl-Ins`
     - эскалация привилегий — редактируешь конфиг в /etc, а при сохранении far2l если нужно запросит права рута (не надо заранее помнить и делать sudo).
 
 * **Ctrl-Alt-F** — в истории (команд, папок, просмотра/редактирования файлов), пользовательском меню, меню выбора точек монтирования и т.п. — переключение в режим _быстрой фильтрации_, т.е. показывать только пункты, содержащие вводимый текст (_после включения режима фильтра в меню клавиши перестают выбирать пункты по выставленным hotkeys_).
@@ -136,12 +154,12 @@ Sequence=AltF12 CtrlAltF
         - для запуска через ярлык — в файле `/usr/share/applications/far2l.desktop` отредактируйте строку `Exec=far2l` например для русских ANSI=1251 и OEM=866 на `Exec=env LANG=ru_RU.UTF8 far2l`
     - к сожалению, по **F8** сейчас нельзя поставить многобайтовые кодировки (пример ограничения: https://github.com/elfmz/far2l/issues/1179#issuecomment-1006749668 ), поэтому переключение на UTF8 сейчас только через **Shift-F8**.
 
-* **Полезности редактора** (подробности: в far2l в справке по F1 см. раздел _Редактор_ / _Editor_)
+* **Полезности редактора** (подробности: в far2l в помощи по F1 см. раздел _Редактор_ / _Editor_)
     - **Alt-Shift-Клав.курсора** — пометка вертикального блока.
     - **Shift-F2** — пересохранение текущего документа с возможностью изменения _кодовой страницы_, _BOM_, _перевода строк_ (CR LF, CR, LF);
     - **F5** — вкл/выкл отображения пробельных символов (пробелы, табуляции).
     - **Ctrl-F5** — смена для вновь вводимых **TAB** режима ввода: либо остаются **TAB**, либо меняются на заданное число пробелов (настраиваются через **Shift-F5** или **F9**/**Alt-Shift-F9** или на основе файлов `.editorconfig` см. https://editorconfig.org/ и https://github.com/elfmz/far2l/issues/1222 ).
-    - **Работа с парными скобками в редакторе** поддерживается на уровне плагина **FarColorer** и обладает вкусными возможностями доступными изначально лишь через F11->FarColorer. Для навешивания на эти возможности комбинаций клавиш (как прописано в справке, но не работает) добавить в `~/.config/far2l/settings/key_macros.ini` следующий код (спасибо за совет t.me/yfinkel):
+    - **Работа с парными скобками в редакторе** поддерживается на уровне плагина **FarColorer** и обладает вкусными возможностями доступными изначально лишь через F11->FarColorer. Для навешивания на эти возможности комбинаций клавиш (как прописано в помощи, но не работает) добавить в `~/.config/far2l/settings/key_macros.ini` следующий код (спасибо за совет t.me/yfinkel):
 ```
 [KeyMacros/Editor/Alt[]
 DisableOutput=0x1
@@ -171,10 +189,10 @@ Sequence=F11 F 7
 DisableOutput=0x1
 Sequence=F11 F 8
 ```
-* **Полезности просмотрощика** (подробности: в far2l в справке по F1 см. раздел _Программа просмотра: клавиши управления_ / _Viewer: control keys_)
+* **Полезности просмотрощика** (подробности: в far2l в помощи по F1 см. раздел _Программа просмотра: клавиши управления_ / _Viewer: control keys_)
     - **F5** — просмотр в processed mode, позволяющий получить информацию о файле (текстовое представление PDF'ки или технические данные об изображении); для изображений также при наличии внешних программ (`chafa` и т.п.) полноцветный показ самой картинки (к сожалению, часто подхватывается из файла низкокачественный preview, а не качественная картинка).
 
-* **Полезности встроенного терминала** — после скрытия обоих панелей (по **Ctrl-O**) в встроенном терминале доступы различные полезности (полный список: в far2l в справке по F1 см. раздел _Терминал_ / _Terminal_, также https://github.com/elfmz/far2l/issues/150#issuecomment-278467291 ):
+* **Полезности встроенного терминала** — после скрытия обоих панелей (по **Ctrl-O**) в встроенном терминале доступы различные полезности (полный список: в far2l в помощи по F1 см. раздел _Терминал_ / _Terminal_, также https://github.com/elfmz/far2l/issues/150#issuecomment-278467291 ):
     - **Tab** — Автодополнение (на основе FAR2L)
     - **Shift-Tab-Tab** — Автодополнение (на основе bash)
     - **F3** или **Ctrl+Shift+F3** — Терминал->Просмотр (вся история терминала в Просмотр — удобно для пролистывания длинного вывода)
