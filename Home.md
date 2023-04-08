@@ -19,7 +19,7 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 
 _Особенность сборок под MacOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTYXi — наиболее "жирный" вариант, потому что требует иксы._
 
-* Начиная с обновлений far2l от 08.04.2023 (commit [e1f2ee0](https://github.com/elfmz/far2l/commit/e1f2ee0ef2b8332e5fa3ad7f2e4afefe7c96fc3b)) даже минимальная **TTY** версия far2l умеет работать в эмуляторе терминала https://github.com/kovidgoyal/kitty/ с поддержкой всех клавиш; для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить  (про перехват клавиш самим kitty см [faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)).
+* Начиная с обновлений far2l от 08.04.2023 (commit [e1f2ee0](https://github.com/elfmz/far2l/commit/e1f2ee0ef2b8332e5fa3ad7f2e4afefe7c96fc3b)) даже минимальная **TTY** версия far2l умеет работать в эмуляторе терминала https://github.com/kovidgoyal/kitty/ с поддержкой всех клавиш; для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить  (про перехват клавиш самим kitty см. [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)).
 
 # Источники far2l
 * Основной проект от elfmz: https://github.com/elfmz/far2l
@@ -50,7 +50,7 @@ _Особенность сборок под MacOS (спасибо за уточ�
 # Ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l
 Для передачи сочетаний клавиш на запущенный на удалённом компьютере far2l необходимо инициировать соединение из умеющих это клиентов.
 * В **Linux** / ***BSD** / **Mac** для подключения к удалённому компьютеру:
-    + Начиная с обновлений far2l от 08.04.2023 (commit [e1f2ee0](https://github.com/elfmz/far2l/commit/e1f2ee0ef2b8332e5fa3ad7f2e4afefe7c96fc3b)) даже минимальная **TTY** версия far2l умеет работать в эмуляторе терминала https://github.com/kovidgoyal/kitty/ с поддержкой всех клавиш; для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (про перехват клавиш самим kitty см [faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)).
+    + Начиная с обновлений far2l от 08.04.2023 (commit [e1f2ee0](https://github.com/elfmz/far2l/commit/e1f2ee0ef2b8332e5fa3ad7f2e4afefe7c96fc3b)) даже минимальная **TTY** версия far2l умеет работать в эмуляторе терминала https://github.com/kovidgoyal/kitty/ с поддержкой всех клавиш; для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (про перехват клавиш самим kitty см. [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)).
 Больше не надо использовать ttyxi, для которой надо x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этом терминале).
 
     + Встроенный **терминал far2l-gui**:
@@ -84,9 +84,9 @@ prompt to activate that backgrounded FAR2L instance.
 * **Windows ssh-клиенты**:
     + **Fork of Putty** with added far2l TTY extensions support: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
     + **Kitty** (another fork of Putty) also have far2l TTY extensions support: https://github.com/cyd01/KiTTY
-    + свежий **Windows Terminal** (в 11 винде стоит из коробки, в 10 надо ставить) — необходима версия far2l не старее конца марта 2023 года; для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который надеемся скоро поправят в microsoft)
+    + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старее конца марта 2023 года; для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который надеемся скоро поправят в microsoft)
 
-Отметим, что при обрыве сессии запущенный на удаленном far2l не умирает, а остается ждать переподключения, и при последующем запуске попробует восстановиться (поведение изменяется ключами запуска `--immortal` и `--mortal`).
+Отметим, что при **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения**, и при последующем запуске попробует **восстановиться** (поведение изменяется ключами запуска `--immortal` и `--mortal`).
 
 # Полезности
 * Помощь самого far по F1 внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а).
@@ -115,15 +115,15 @@ prompt to activate that backgrounded FAR2L instance.
     - стандартный эмулятор терминала в Ubuntu перехватывает **F10** (настраивается 
 ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png)
  ⇒ Preferences ⇒ General: Uncheck "`Enable the accelerator key (F10 by default)`"), остальные комбинации клавиш настраиваются ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png) ⇒ Preferences ⇒ Shortcuts.
-    - чтобы https://github.com/kovidgoyal/kitty/ не перехватывала **Ctrl-Shift-стрелки** в `~/.config/kitty/kitty.conf` (согасно [faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)) допишите
+    - чтобы https://github.com/kovidgoyal/kitty/ не перехватывала **Ctrl-Shift-стрелки** в `~/.config/kitty/kitty.conf` (согласно [faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)) допишите
 ```
 map ctrl+shift+right no_op
 map ctrl+shift+left no_op
 ```
 
 * **Стандартные фичи far** благополучно скрашивающие жизнь и в far2l:
-    - скопировать кусок экрана: `Alt-Ins` ⇒ стрелками переместится к нужной позиции ⇒ выделение при помощи `Shift`-стрелки ⇒ `Enter` или `Ctrl-Ins`
-    - эскалация привилегий — редактируешь конфиг в /etc, а при сохранении far2l если нужно запросит права рута (не надо заранее помнить и делать sudo).
+    - **скопировать кусок экрана** в буфер обмена: `Alt-Ins` ⇒ стрелками переместится к нужной позиции ⇒ выделение при помощи `Shift`-стрелки ⇒ `Enter` или `Ctrl-Ins`
+    - **эскалация привилегий** — редактируешь конфиг в /etc, а при сохранении far2l если нужно запросит права рута (не надо заранее помнить и делать sudo).
 
 * Получить **имя/путь к файлу** с панелей:
     - вставка с **экранированием `\` в командную строку**:
@@ -215,7 +215,7 @@ Sequence=F11 F 8
     - **F4** или **Ctrl+Shift+F4** — Терминал->Редактор (вся история вывода терминала в Редактор)
     - **F8** — Очистка истории терминала и экрана (! будьте осторожны, очистка сразу без дополнительного подтверждения !)
 
-* **Клипборд в https://github.com/kovidgoyal/kitty/ и на свежем windows terminal** (в 11 винде стоит из коробки, в 10 надо ставить) при включённой в настройках far2l опции `OSC 52` по идее работать должен (опция OSC 52 видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`)
+* **Клипборд в https://github.com/kovidgoyal/kitty/ и на свежем windows terminal** (в win11 стоит из коробки, в win10 надо ставить) при включённой в настройках far2l опции `OSC 52` по идее работать должен (опция OSC 52 видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`)
 
 * **Разные макросы и кастомизации** (спасибо [bigvax](https://github.com/bigvax)):
     - https://github.com/elfmz/far2l/discussions/1146
