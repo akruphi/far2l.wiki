@@ -19,7 +19,11 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 
 _Особенность сборок под MacOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTYXi — наиболее "жирный" вариант, потому что требует иксы._
 
-* Начиная с обновлений far2l от 08.04.2023 (commit [e1f2ee0](https://github.com/elfmz/far2l/commit/e1f2ee0ef2b8332e5fa3ad7f2e4afefe7c96fc3b)) даже минимальная **TTY** версия far2l умеет работать в эмуляторе терминала https://github.com/kovidgoyal/kitty/ с поддержкой всех клавиш; для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить  (про перехват клавиш самим kitty см. [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)).
+* <a name="tty-terminals"></a> Даже минимальная **TTY** версия far2l умеет **с поддержкой всех клавиш** (_необходима версия far2l не старше 09.04.2023, commit [b8ac3c6](https://github.com/elfmz/far2l/commit/b8ac3c6d6ffaeba59f3fdbc56261dc7b83955355)_) работать в следующих эмуляторах терминалов:
+    + **kovidgoyal's kitty** (Linux, macOS, *BSD): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (про перехват клавиш самим kitty см. [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y))
+    + **Wez's Terminal Emulator** (Windows, macOS, Linux, FreeBSD): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm
+    + Для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`)
+    + Больше не надо использовать ttyxi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
 
 # Источники far2l
 * Основной проект от elfmz: https://github.com/elfmz/far2l
@@ -31,7 +35,7 @@ _Особенность сборок под MacOS (спасибо за уточ�
     + Debian unstable/sid (_редко обновляется_):
         - https://packages.debian.org/unstable/utils/far2l
         - http://ftp.debian.org/debian/pool/main/f/far2l/
-    + Appimage (_совсем редко обновляется_): https://apprepo.de/appimage/far2l
+    + Appimage (_совсем редко обновляется_): https://github.com/area-of-dev/Far2l.AppImage/releases
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
     + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
     + MacOS https://github.com/elfmz/far2l#osxmacos-install :
@@ -50,8 +54,8 @@ _Особенность сборок под MacOS (спасибо за уточ�
 # Терминалы и ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l
 Для передачи сочетаний клавиш на запущенный на удалённом компьютере far2l необходимо инициировать соединение из умеющих это клиентов.
 * В **Linux** / ***BSD** / **Mac** для подключения к удалённому компьютеру:
-    + **kovidgoyal's kitty**: начиная с обновлений far2l от 08.04.2023 (commit [e1f2ee0](https://github.com/elfmz/far2l/commit/e1f2ee0ef2b8332e5fa3ad7f2e4afefe7c96fc3b)) даже минимальная **TTY** версия far2l умеет работать в эмуляторе терминала https://github.com/kovidgoyal/kitty/ с поддержкой всех клавиш; для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (про перехват клавиш самим kitty см. [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)).
-Больше не надо использовать ttyxi, для которой надо x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этом терминале).
+    + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#tty-terminals))
+    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#tty-terminals))
 
     + Встроенный **терминал far2l-gui**:
         + запустили графический `far2l`, в нем сделали `ssh example.com`, а там уже запустили консольный `far2l`
@@ -84,12 +88,13 @@ prompt to activate that backgrounded FAR2L instance.
 * **Windows ssh-клиенты**:
     + **putty4far2l** — fork of Putty with added far2l TTY extensions support: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
     + **cyd01's KiTTY** — another fork of Putty also have far2l TTY extensions support: https://github.com/cyd01/KiTTY
+    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#tty-terminals))
     + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старее конца марта 2023 года; для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который надеемся скоро поправят в microsoft)
 
 Отметим, что при **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения**, и при последующем запуске попробует **восстановиться** (поведение изменяется ключами запуска `--immortal` и `--mortal`).
 
 # Полезности
-* Помощь самого far по F1 внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а).
+* **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а).
 
 * Серия (еже/полу)годовых обзоров достижений far2l от [unxed](https://github.com/unxed):
     - https://habr.com/ru/post/724118/
@@ -215,7 +220,7 @@ Sequence=F11 F 8
     - **F4** или **Ctrl+Shift+F4** — Терминал->Редактор (вся история вывода терминала в Редактор)
     - **F8** — Очистка истории терминала и экрана (! будьте осторожны, очистка сразу без дополнительного подтверждения !)
 
-* **Клипборд** в **https://github.com/kovidgoyal/kitty/** и на свежем **windows terminal** (в win11 стоит из коробки, в win10 надо ставить) работает при включённой в настройках far2l опции `OSC 52` (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`)
+* **Клипборд** в **https://github.com/kovidgoyal/kitty/**, **https://github.com/wez/wezterm** и на свежем **windows terminal** (в win11 стоит из коробки, в win10 надо ставить) работает при включённой в настройках far2l опции `OSC 52` (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`)
 
 * **Разные макросы и кастомизации** (спасибо [bigvax](https://github.com/bigvax)):
     - https://github.com/elfmz/far2l/discussions/1146
