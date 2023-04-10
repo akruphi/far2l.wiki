@@ -6,7 +6,7 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 У far2l три основных бекенда отрисовки (подробности: в far2l в помощи по F1 см. раздел _Режимы интерфейса_ / _UI backends_):
 * **GUI** — на базе wxWidgets, работает в графическом режиме, идеальный UX, куча зависимостей;
 * **TTYXi** — работает в консоли, зависимости буквально от пары иксовых либ (для поддержки всех-всех сочетаний клавиш и буфера обмена), почти идеальный UX;
-* **TTY** — чистая консоль, никаких иксовых зависимостей, UX с некоторыми ограничениями.
+* **TTY** — чистая консоль, никаких иксовых зависимостей, UX с некоторыми ограничениями (теперь полноценно работает при запуске в соответствующих [эмуляторах терминалов](#tty-terminals)).
 
 В [дебиан](https://packages.debian.org/unstable/utils/far2l) и в [portable](https://github.com/unxed/far2l-deb/tree/master/portable) пошёл вариант **TTYXi**.
 
@@ -18,12 +18,6 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 * **far2l** — базовая версия, только TTY бекенд.
 
 _Особенность сборок под MacOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTYXi — наиболее "жирный" вариант, потому что требует иксы._
-
-* <a name="tty-terminals"></a> Даже минимальная **TTY** версия far2l умеет **с поддержкой всех клавиш** (_необходима версия far2l не старше 09.04.2023, commit [b8ac3c6](https://github.com/elfmz/far2l/commit/b8ac3c6d6ffaeba59f3fdbc56261dc7b83955355)_) работать в следующих эмуляторах терминалов:
-    + **kovidgoyal's kitty** (Linux, macOS, *BSD): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (про перехват клавиш самим kitty см. [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y))
-    + **Wez's Terminal Emulator** (Windows, macOS, Linux, FreeBSD): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm
-    + Для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`)
-    + Больше не надо использовать ttyxi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
 
 # Источники far2l
 * Основной проект от elfmz: https://github.com/elfmz/far2l
@@ -52,8 +46,20 @@ _Особенность сборок под MacOS (спасибо за уточ�
 * far 2 encyclopedia: https://github.com/elfmz/far2l/issues/1135 (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.)
 
 # Терминалы и ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l
+
+## <a name="tty-terminals"></a> Терминалы поддерживающие расширенные сочетания клавиш far2l
+Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой всех клавиш** (_необходима версия far2l не старше 09.04.2023, commit [b8ac3c6](https://github.com/elfmz/far2l/commit/b8ac3c6d6ffaeba59f3fdbc56261dc7b83955355)_) работать в следующих эмуляторах терминалов:
+* **kovidgoyal's kitty** (Linux, macOS, *BSD): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (про перехват клавиш самим kitty см. [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y))
+* **Wez's Terminal Emulator** (Windows, macOS, Linux, FreeBSD): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm
+
+Для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`).
+
+Больше не надо использовать ttyxi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
+
+
+## Дистанционный доступ к far2l на удаленном компьютере
 Для передачи сочетаний клавиш на запущенный на удалённом компьютере far2l необходимо инициировать соединение из умеющих это клиентов.
-* В **Linux** / ***BSD** / **Mac** для подключения к удалённому компьютеру:
+* Из **Linux** / ***BSD** / **Mac** для подключения к удалённому компьютеру:
     + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#tty-terminals))
     + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#tty-terminals))
 
