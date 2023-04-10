@@ -47,10 +47,10 @@ _Особенность сборок под MacOS (спасибо за уточ�
 
 # Терминалы и ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l
 
-## <a name="tty-terminals"></a> Терминалы поддерживающие расширенные сочетания клавиш far2l
+## <a name="tty-terminals"></a> Терминалы, поддерживающие расширенные сочетания клавиш far2l
 Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой всех клавиш** (_необходима версия far2l не старше 09.04.2023, commit [b8ac3c6](https://github.com/elfmz/far2l/commit/b8ac3c6d6ffaeba59f3fdbc56261dc7b83955355)_) работать в следующих эмуляторах терминалов:
-* **kovidgoyal's kitty** (Linux, macOS, *BSD): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (про перехват клавиш самим kitty см. [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y))
-* **Wez's Terminal Emulator** (Windows, macOS, Linux, FreeBSD): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm
+* **kovidgoyal's kitty** (Linux, macOS, *BSD): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (про отключение перехвата клавиш самим kitty [см. ниже](#kovidgoyal-kitty-keys))
+* **Wez's Terminal Emulator** (Windows, macOS, Linux, FreeBSD): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (про отключение перехвата клавиш самим wezterm [см. ниже](#wezterm-keys))
 
 Для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`).
 
@@ -114,23 +114,38 @@ prompt to activate that backgrounded FAR2L instance.
     - **Alt-F1** в GNOME открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
     - На внешних клавиатурах Mac меняет местами **Alt** и **Win** (считая что ближняя к пробелу клавиша слева — это **Command**, как на клавиатуре макбука).
     - В Xfce очень нетривиально привязки кнопок отключаются, в гуевом туле натыкиваешь, а все равно не работает, лечится конфигом; выдержка из https://russiandesman.dreamwidth.org/2742.html про кейбайндинги:
-```
-~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
-Удалить или закомментировать строки вида:
-    <property name="&lt;Primary&gt;F6" ...      <property name="&lt;Control&gt;F6" ...
-После этого вернутся Ctrl+F7 и прочие мелкие радости.
-Если строки не удалить, а только снять с них галки в xfce4-keyboard-settings - счастья не будет.
-```
+        ```
+        ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
+        Удалить или закомментировать строки вида:
+            <property name="&lt;Primary&gt;F6" ...      <property name="&lt;Control&gt;F6" ...
+        После этого вернутся Ctrl+F7 и прочие мелкие радости.
+        Если строки не удалить, а только снять с них галки в xfce4-keyboard-settings - счастья не будет.
+        ```
 
 *  **Эмуляторы терминалов** также часто не передают запущенным в них консольным приложениям часть комбинаций клавиш, или не различают нажатие различных комбинаций модификаторов (Ctrl, Alt и т.п.).
-    - стандартный эмулятор терминала в Ubuntu перехватывает **F10** (настраивается 
+    - стандартный **gnome-terminal** в Ubuntu перехватывает **F10** (настраивается 
 ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png)
  ⇒ Preferences ⇒ General: Uncheck "`Enable the accelerator key (F10 by default)`"), остальные комбинации клавиш настраиваются ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png) ⇒ Preferences ⇒ Shortcuts.
-    - чтобы https://github.com/kovidgoyal/kitty/ не перехватывала **Ctrl-Shift-стрелки** в `~/.config/kitty/kitty.conf` (согласно [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)) допишите
-```
-map ctrl+shift+right no_op
-map ctrl+shift+left no_op
-```
+
+    - <a name="kovidgoyal-kitty-keys"></a> чтобы https://github.com/kovidgoyal/kitty/ не перехватывал **Ctrl-Shift-стрелки**, в `~/.config/kitty/kitty.conf` (согласно [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)) допишите
+        ```
+        map ctrl+shift+right no_op
+        map ctrl+shift+left no_op
+        ```
+
+    - <a name="wezterm-keys"></a> чтобы https://github.com/wez/wezterm не перехватывал **Ctrl-Shift-стрелки**, в `~/.wezterm.lua` (согласно [faq](https://wezfurlong.org/wezterm/config/keys.html)) допишите
+        ```
+        config.keys = {
+          {key = 'LeftArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'RightArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'UpArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'DownArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'Home', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'End', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'PageUp', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'PageDown', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+        }
+        ```
 
 * **Стандартные фичи far** благополучно скрашивающие жизнь и в far2l:
     - **скопировать кусок экрана** в буфер обмена: `Alt-Ins` ⇒ стрелками переместится к нужной позиции ⇒ выделение при помощи `Shift`-стрелки ⇒ `Enter` или `Ctrl-Ins`
@@ -145,16 +160,16 @@ map ctrl+shift+left no_op
 
 * **Ctrl-Alt-F** — в истории (команд, папок, просмотра/редактирования файлов), пользовательском меню, меню выбора точек монтирования и т.п. — переключение в режим _быстрой фильтрации_, т.е. показывать только пункты, содержащие вводимый текст (_после включения режима фильтра в меню клавиши перестают выбирать пункты по выставленным hotkeys_).
     - для автоматического включения фильтрации в истории команд, папок, просмотра/редактирования файлов можно использовать следующие макросы (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)):
-```
-[KeyMacros/Shell/AltF8]
-Sequence=AltF8 CtrlAltF
+        ```
+        [KeyMacros/Shell/AltF8]
+        Sequence=AltF8 CtrlAltF
 
-[KeyMacros/Shell/AltF11]
-Sequence=AltF11 CtrlAltF
+        [KeyMacros/Shell/AltF11]
+        Sequence=AltF11 CtrlAltF
 
-[KeyMacros/Shell/AltF12]
-Sequence=AltF12 CtrlAltF
-```
+        [KeyMacros/Shell/AltF12]
+        Sequence=AltF12 CtrlAltF
+        ```
 
 * **Запуск из консоли**:
     - `far2l` — если установлен far2l-gui, то даже при запуске из эмулятора-терминала в графической среде запустится wx-версия;
@@ -187,35 +202,36 @@ Sequence=AltF12 CtrlAltF
     - **F5** — вкл/выкл отображения пробельных символов (пробелы, табуляции).
     - **Ctrl-F5** — смена для вновь вводимых **TAB** режима ввода: либо остаются **TAB**, либо меняются на заданное число пробелов (настраиваются через **Shift-F5** или **F9**/**Alt-Shift-F9** или на основе файлов `.editorconfig` см. https://editorconfig.org/ и https://github.com/elfmz/far2l/issues/1222 ).
     - **Работа с парными скобками в редакторе** поддерживается на уровне плагина **FarColorer** и обладает вкусными возможностями доступными изначально лишь через F11->FarColorer. Для навешивания на эти возможности комбинаций клавиш (как прописано в помощи, но не работает) добавить в `~/.config/far2l/settings/key_macros.ini` следующий код (спасибо за совет t.me/yfinkel):
-```
-[KeyMacros/Editor/Alt[]
-DisableOutput=0x1
-Sequence=F11 F 2
+        ```
+        [KeyMacros/Editor/Alt[]
+        DisableOutput=0x1
+        Sequence=F11 F 2
 
-[KeyMacros/Editor/Alt]]
-DisableOutput=0x1
-Sequence=F11 F 3
+        [KeyMacros/Editor/Alt]]
+        DisableOutput=0x1
+        Sequence=F11 F 3
 
-[KeyMacros/Editor/AltP]
-DisableOutput=0x1
-Sequence=F11 F 4
+        [KeyMacros/Editor/AltP]
+        DisableOutput=0x1
+        Sequence=F11 F 4
 
-[KeyMacros/Editor/Alt;]
-DisableOutput=0x1
-Sequence=F11 F 5
+        [KeyMacros/Editor/Alt;]
+        DisableOutput=0x1
+        Sequence=F11 F 5
 
-[KeyMacros/Editor/Alt']
-DisableOutput=0x1
-Sequence=F11 F 6
+        [KeyMacros/Editor/Alt']
+        DisableOutput=0x1
+        Sequence=F11 F 6
 
-[KeyMacros/Editor/AltK]
-DisableOutput=0x1
-Sequence=F11 F 7
+        [KeyMacros/Editor/AltK]
+        DisableOutput=0x1
+        Sequence=F11 F 7
 
-[KeyMacros/Editor/AltO]
-DisableOutput=0x1
-Sequence=F11 F 8
-```
+        [KeyMacros/Editor/AltO]
+        DisableOutput=0x1
+        Sequence=F11 F 8
+        ```
+
 * **Полезности просмотрощика** (подробности: в far2l в помощи по F1 см. раздел _Программа просмотра: клавиши управления_ / _Viewer: control keys_)
     - **F5** — просмотр в processed mode, позволяющий получить информацию о файле (текстовое представление PDF'ки или технические данные об изображении); для изображений также при наличии внешних программ (`chafa` и т.п.) полноцветный показ самой картинки (к сожалению, часто подхватывается из файла низкокачественный preview, а не качественная картинка).
 
