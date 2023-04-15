@@ -6,7 +6,7 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 У far2l три основных бекенда отрисовки (подробности: в far2l в помощи по F1 см. раздел _Режимы интерфейса_ / _UI backends_):
 * **GUI** — на базе wxWidgets, работает в графическом режиме, идеальный UX, куча зависимостей;
 * **TTYXi** — работает в консоли, зависимости буквально от пары иксовых либ (для поддержки всех-всех сочетаний клавиш и буфера обмена), почти идеальный UX;
-* **TTY** — чистая консоль, никаких иксовых зависимостей, UX с некоторыми ограничениями (теперь полноценно работает при запуске в соответствующих [эмуляторах терминалов](#tty-terminals)).
+* **TTY** — чистая консоль, никаких иксовых зависимостей, UX с некоторыми ограничениями (теперь полноценно работает при запуске в соответствующих [эмуляторах терминалов](#tty-terminals), используя их расширенные возможности передачи клавиш).
 
 В [дебиан](https://packages.debian.org/unstable/utils/far2l) и в [portable](https://github.com/unxed/far2l-deb/tree/master/portable) пошёл вариант **TTYXi**.
 
@@ -17,7 +17,7 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 * **far2l-ttyx** — отдельно бекенд TTYXi;
 * **far2l** — базовая версия, только TTY бекенд.
 
-_Особенность сборок под MacOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTYXi — наиболее "жирный" вариант, потому что требует иксы._
+_Особенность сборок под macOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTYXi — наиболее "жирный" вариант, потому что требует иксы._
 
 # Источники far2l
 * Основной проект от elfmz: https://github.com/elfmz/far2l
@@ -32,7 +32,7 @@ _Особенность сборок под MacOS (спасибо за уточ�
     + Appimage (_совсем редко обновляется_): https://github.com/area-of-dev/Far2l.AppImage/releases
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
     + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
-    + MacOS https://github.com/elfmz/far2l#osxmacos-install :
+    + macOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
     + Про Python plugins: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) (far2l должен быть собран с опцией `-DPYTHON=yes`)
@@ -45,21 +45,24 @@ _Особенность сборок под MacOS (спасибо за уточ�
 
 * far 2 encyclopedia: https://github.com/elfmz/far2l/issues/1135 (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.)
 
-# Терминалы и ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l
-
-## <a name="tty-terminals"></a> Терминалы, поддерживающие расширенные сочетания клавиш far2l
-Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой всех клавиш** (_необходима версия far2l не старше 09.04.2023, commit [b8ac3c6](https://github.com/elfmz/far2l/commit/b8ac3c6d6ffaeba59f3fdbc56261dc7b83955355)_) работать в следующих эмуляторах терминалов:
+# <a name="tty-terminals"></a> Терминалы, поддерживающие расширенные сочетания клавиш far2l
+Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой всех клавиш** (_необходима версия far2l не старше 09.04.2023, commit [b8ac3c6](https://github.com/elfmz/far2l/commit/b8ac3c6d6ffaeba59f3fdbc56261dc7b83955355)_) работать в следующих эмуляторах терминалов (используя их расширенные возможности передачи клавиш):
 * **kovidgoyal's kitty** (Linux, macOS, *BSD): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (про отключение перехвата клавиш самим kitty [см. ниже](#kovidgoyal-kitty-keys))
 * **Wez's Terminal Emulator** (Windows, macOS, Linux, FreeBSD): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (про отключение перехвата клавиш самим wezterm [см. ниже](#wezterm-keys))
+    + в macOS/Linux/FreeBSD в wezterm надо включать режим kitty: прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true` (в Windows режим kitty не работает корректно — включать не нужно)
+* свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить)
+    + для поддерки клавиш как в far2l, так и в самом Windows Terminal нобходимо включить режим `OSC52`
+    + (!) в Windows Terminal присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который надеемся скоро поправят в microsoft
+
 
 Для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`).
 
 Больше не надо использовать ttyxi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
 
 
-## Дистанционный доступ к far2l на удаленном компьютере
+# Дистанционный доступ к far2l на удаленном компьютере
 Для передачи сочетаний клавиш на запущенный на удалённом компьютере far2l необходимо инициировать соединение из умеющих это клиентов.
-* Из **Linux** / ***BSD** / **Mac** для подключения к удалённому компьютеру:
+* Из **Linux** / ***BSD** / **macOS** для подключения к удалённому компьютеру:
     + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#tty-terminals))
     + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#tty-terminals))
 
@@ -109,10 +112,10 @@ prompt to activate that backgrounded FAR2L instance.
     - https://habr.com/ru/post/593451/
     - https://habr.com/ru/post/524370/
 
-* Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. **перехватываются оболочками** GNOME, KDE, Xfce, MacOS и т.п. Для работы отключайте их в настройках оболочек.
+* Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек.
     - При переключении языка по **Ctrl-Shift** может не работать пометка в редакторе по словам из-за перехвата оболочкой.
     - **Alt-F1** в GNOME открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
-    - На внешних клавиатурах Mac меняет местами **Alt** и **Win** (считая что ближняя к пробелу клавиша слева — это **Command**, как на клавиатуре макбука).
+    - На внешних клавиатурах macOS меняет местами **Alt** и **Win** (считая что ближняя к пробелу клавиша слева — это **Command**, как на клавиатуре макбука).
     - В Xfce очень нетривиально привязки кнопок отключаются, в гуевом туле натыкиваешь, а все равно не работает, лечится конфигом; выдержка из https://russiandesman.dreamwidth.org/2742.html про кейбайндинги:
         ```
         ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
