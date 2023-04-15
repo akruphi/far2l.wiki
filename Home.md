@@ -47,20 +47,37 @@ _Особенность сборок под macOS (спасибо за уточ�
 
 # <a name="tty-terminals"></a> Терминалы, поддерживающие расширенные сочетания клавиш far2l
 Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой всех клавиш** (_необходима версия far2l не старше 09.04.2023, commit [b8ac3c6](https://github.com/elfmz/far2l/commit/b8ac3c6d6ffaeba59f3fdbc56261dc7b83955355)_) работать в следующих эмуляторах терминалов (используя их расширенные возможности передачи клавиш):
-* **kovidgoyal's kitty** (Linux, macOS, *BSD): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (про отключение перехвата клавиш самим kitty [см. ниже](#kovidgoyal-kitty-keys))
-* **Wez's Terminal Emulator** (Windows, macOS, Linux, FreeBSD): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (про отключение перехвата клавиш самим wezterm [см. ниже](#wezterm-keys))
+* **kovidgoyal's kitty** (Linux, macOS, *BSD): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/
+    + <a name="kovidgoyal-kitty-keys"></a> чтобы https://github.com/kovidgoyal/kitty/ не перехватывал **Ctrl-Shift-стрелки**, в `~/.config/kitty/kitty.conf` (согласно [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)) допишите
+        ```
+        map ctrl+shift+right no_op
+        map ctrl+shift+left no_op
+        ```
+* **Wez's Terminal Emulator** (Windows, macOS, Linux, FreeBSD): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm
     + в macOS/Linux/FreeBSD в wezterm надо включать режим kitty: прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true` (в Windows режим kitty не работает корректно — включать не нужно)
+    + <a name="wezterm-keys"></a> чтобы https://github.com/wez/wezterm не перехватывал **Ctrl-Shift-стрелки**, в `~/.wezterm.lua` (согласно [faq](https://wezfurlong.org/wezterm/config/keys.html)) допишите
+        ```
+        config.keys = {
+          {key = 'LeftArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'RightArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'UpArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'DownArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'Home', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'End', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'PageUp', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'PageDown', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+        }
+        ```
+
 * свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить)
     + для поддерки клавиш как в far2l, так и в самом Windows Terminal нобходимо включить режим `OSC52`
     + (!) в Windows Terminal присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который надеемся скоро поправят в microsoft
 
-
-Для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`).
+Для взаимодействия с **клипбордом** необходимо `OSC 52` в настройках far2l не забыть включить (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`).
 
 Больше не надо использовать ttyxi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
 
-
-# Дистанционный доступ к far2l на удаленном компьютере
+# Дистанционный доступ к far2l на удаленном компьютере (ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l)
 Для передачи сочетаний клавиш на запущенный на удалённом компьютере far2l необходимо инициировать соединение из умеющих это клиентов.
 * Из **Linux** / ***BSD** / **macOS** для подключения к удалённому компьютеру:
     + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#tty-terminals))
@@ -98,7 +115,7 @@ prompt to activate that backgrounded FAR2L instance.
     + **putty4far2l** — fork of Putty with added far2l TTY extensions support: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
     + **cyd01's KiTTY** — another fork of Putty also have far2l TTY extensions support: https://github.com/cyd01/KiTTY
     + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#tty-terminals))
-    + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старее конца марта 2023 года; для взаимодействия с клипбордом необходимо `OSC 52` в настройках фара не забыть включить (присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который надеемся скоро поправят в microsoft)
+    + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старее конца марта 2023 года; необходимо `OSC 52` в настройках far2l и самого Windows Terminal не забыть включить (присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который надеемся скоро поправят в microsoft)
 
 Отметим, что при **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения**, и при последующем запуске попробует **восстановиться** (поведение изменяется ключами запуска `--immortal` и `--mortal`).
 
@@ -129,26 +146,8 @@ prompt to activate that backgrounded FAR2L instance.
     - стандартный **gnome-terminal** в Ubuntu перехватывает **F10** (настраивается 
 ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png)
  ⇒ Preferences ⇒ General: Uncheck "`Enable the accelerator key (F10 by default)`"), остальные комбинации клавиш настраиваются ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png) ⇒ Preferences ⇒ Shortcuts.
-
-    - <a name="kovidgoyal-kitty-keys"></a> чтобы https://github.com/kovidgoyal/kitty/ не перехватывал **Ctrl-Shift-стрелки**, в `~/.config/kitty/kitty.conf` (согласно [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)) допишите
-        ```
-        map ctrl+shift+right no_op
-        map ctrl+shift+left no_op
-        ```
-
-    - <a name="wezterm-keys"></a> чтобы https://github.com/wez/wezterm не перехватывал **Ctrl-Shift-стрелки**, в `~/.wezterm.lua` (согласно [faq](https://wezfurlong.org/wezterm/config/keys.html)) допишите
-        ```
-        config.keys = {
-          {key = 'LeftArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'RightArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'UpArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'DownArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'Home', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'End', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'PageUp', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'PageDown', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-        }
-        ```
+    - про **kovidgoyal's kitty** [см. выше](#kovidgoyal-kitty-keys)
+    - про **wezterm** [см. выше](#wezterm-keys)
 
 * **Стандартные фичи far** благополучно скрашивающие жизнь и в far2l:
     - **скопировать кусок экрана** в буфер обмена: `Alt-Ins` ⇒ стрелками переместится к нужной позиции ⇒ выделение при помощи `Shift`-стрелки ⇒ `Enter` или `Ctrl-Ins`
@@ -246,8 +245,6 @@ prompt to activate that backgrounded FAR2L instance.
     - **F4** или **Ctrl+Shift+F4** — Терминал->Редактор (вся история вывода терминала в Редактор)
     - **F8** — Очистка истории терминала и экрана (! будьте осторожны, очистка сразу без дополнительного подтверждения !)
 
-* **Клипборд** в **https://github.com/kovidgoyal/kitty/**, **https://github.com/wez/wezterm** и на свежем **windows terminal** (в win11 стоит из коробки, в win10 надо ставить) работает при включённой в настройках far2l опции `OSC 52` (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`)
-
 * **Разные макросы и кастомизации** (спасибо [bigvax](https://github.com/bigvax)):
     - https://github.com/elfmz/far2l/discussions/1146
     - https://github.com/elfmz/far2l/discussions/1300
@@ -263,6 +260,11 @@ prompt to activate that backgrounded FAR2L instance.
 * Ctrl-Alt-Shift — Временно убрать обе панели / текущий диалог и т.п. (работает до тех пор, пока удерживаем эти клавиши)
 
 На панелях:
+* Enter — Запуск (в консоли far), смена каталога, вход в архив
+* Shift-Enter — Запуск в отдельном окне, открытие каталога средствами оболочки
+* Ctrl-PgDn — Смена папки, вход в архив
+* Ctrl-Shift-PgDn — Смена папки, вход в архив, для symlink переход к его расположению
+* Ctrl-PgUp — Перейти в каталог уровнем выше (из корня в меню точек монтирования / плагинов)
 * Ctrl-\ — Сменить каталог на корневой
 * Ctrl-` — Сменить каталог на домашний (~)
 
@@ -272,6 +274,13 @@ prompt to activate that backgrounded FAR2L instance.
 * Ctrl-; — Вставить полное имя файла из пассивной панели (с экранированием)
 * Ctrl-Ins — Копирование имени файла из активной панели в буфер обмена
 * Ctrl-Alt-Ins — Копирование полного пути из активной панели в буфер обмена
+
+* Ctrl-E — Предыдущая команда (в командной строке)
+* Ctrl-X — Следующая команда (в командной строке)
+* Ctrl-Y — Очистить командную строку
+* Alt-F8 — Показать историю команд
+* Alt-F11 — Показать историю просмотра и редактирования
+* Alt-F12 — Показать историю папок
 
 * Ctrl-Up, Ctrl-Down — Изменить высоту панелей
                      — История в строках редактирования диалогов
@@ -287,10 +296,14 @@ prompt to activate that backgrounded FAR2L instance.
 * Alt+Shift+[стрелки / Home / End / PgUp / PgDown ] — Пометка вертикального блока (Shift нужен, если используется NumLock клавиатура)
 * Alt-BS, Ctrl-Z — Undo
 * Ctrl-Shift-Z — Redo
+* F7 — Поиск
+* Shift-F7 — Продолжить поиск
+* Alt-F7 — Продолжить поиск в обратном направлении
 * Ctrl-Shift-B — Show/Hide status line
-* Shift-F2 — Сохранить файл как (с возможностью изменить кодировку, символы конца строки и т.п.)
+* Shift-F2 — Сохранить файл как (с возможностью изменить кодировку, BOM, символы перевода строк и т.п.)
+* F5 — вкл/выкл отображения пробельных символов (пробелы, табуляции).
+* Ctrl-F5 — смена для вновь вводимых TAB режима ввода: либо остаются TAB, либо меняются на заданное число пробелов  (настраиваются через Shift-F5 или F9/Alt-Shift-F9 или на основе файлов .editorconfig)
 ```
-
 
 # Особенности работы с portable-сборками
 
