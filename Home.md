@@ -43,17 +43,24 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
         - Обсуждение portable far2l+lua: https://github.com/shmuz/far2l/discussions/22
 
-* far 2 encyclopedia: https://github.com/elfmz/far2l/issues/1135 (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.)
+* far 2 encyclopedia (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
+    + chm: https://github.com/elfmz/far2l/issues/1135
+    + online (более свежий раздел с макросами): https://api.farmanager.com/ru/macro/
 
 # <a name="tty-terminals"></a> Терминалы, поддерживающие расширенные сочетания клавиш far2l
-Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой всех клавиш** (_необходима версия far2l не старше 09.04.2023, commit [b8ac3c6](https://github.com/elfmz/far2l/commit/b8ac3c6d6ffaeba59f3fdbc56261dc7b83955355)_) работать в следующих эмуляторах терминалов (используя их расширенные возможности передачи клавиш):
-* **kovidgoyal's kitty** (Linux, macOS, *BSD): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/
+Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой всех клавиш** работать в следующих эмуляторах терминалов (используя их расширенные возможности передачи клавиш).
+
+<a name="osc52"></a> Для взаимодействия с **клипбордом** необходимо не забыть включить `OSC 52` как в **настройках far2l** (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`), так и в **настройках терминалов** необходимо разрешить `OSC 52`.
+
+Больше не надо использовать ttyxi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
+
+* <a name="kovidgoyal-kitty"></a> **kovidgoyal's kitty** (Linux, macOS, *BSD): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (_необходима версия far2l не старше 08.04.2023, commit [e1f2ee0](https://github.com/elfmz/far2l/commit/e1f2ee0ef2b8332e5fa3ad7f2e4afefe7c96fc3b)_)
     + <a name="kovidgoyal-kitty-keys"></a> чтобы https://github.com/kovidgoyal/kitty/ не перехватывал **Ctrl-Shift-стрелки**, в `~/.config/kitty/kitty.conf` (согласно [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)) допишите
         ```
         map ctrl+shift+right no_op
         map ctrl+shift+left no_op
         ```
-* **Wez's Terminal Emulator** (Windows, macOS, Linux, FreeBSD): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm
+* <a name="wezterm"></a> **Wez's Terminal Emulator** (Windows, macOS, Linux, FreeBSD): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_необходима версия far2l не старше 09.04.2023, commit [b8ac3c6](https://github.com/elfmz/far2l/commit/b8ac3c6d6ffaeba59f3fdbc56261dc7b83955355)_)
     + в macOS/Linux/FreeBSD в wezterm надо включать режим kitty: прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true` (в Windows режим kitty не работает корректно — включать не нужно)
     + <a name="wezterm-keys"></a> чтобы https://github.com/wez/wezterm не перехватывал **Ctrl-Shift-стрелки**, в `~/.wezterm.lua` (согласно [faq](https://wezfurlong.org/wezterm/config/keys.html)) допишите
         ```
@@ -69,19 +76,21 @@ _Особенность сборок под macOS (спасибо за уточ�
         }
         ```
 
-* свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить)
-    + для поддерки клавиш как в far2l, так и в самом Windows Terminal нобходимо включить режим `OSC52`
-    + (!) в Windows Terminal присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который надеемся скоро поправят в microsoft
+* свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) (_необходима версия far2l не старше конца марта 2023 года_)
+    + для взаимодействия с **клипбордом** необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом Windows Terminal
+    + (!) в Windows Terminal присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
 
-Для взаимодействия с **клипбордом** необходимо `OSC 52` в настройках far2l не забыть включить (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`).
-
-Больше не надо использовать ttyxi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
+* **iTerm2** (macOS): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (_необходима версия far2l не старше 13.04.2023, commit [36a3354](https://github.com/elfmz/far2l/commit/36a3354c29f6ed8af313f267e9a6ec181e96a230)_)
+    + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом iTerm2: откройте `настройки` / `preferences` и перейдите в `Общие настройки` / `General`; включите опцию `Приложения в терминале могут получить доступ к буферу обмена` / `Applications in terminal may access clipboard`; по умолчанию он отключен из соображений безопасности.
 
 # Дистанционный доступ к far2l на удаленном компьютере (ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l)
 Для передачи сочетаний клавиш на запущенный на удалённом компьютере far2l необходимо инициировать соединение из умеющих это клиентов.
+
+Отметим, что при **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения**, и при последующем запуске попробует **восстановиться** (поведение изменяется ключами запуска `--immortal` и `--mortal`).
+
 * Из **Linux** / ***BSD** / **macOS** для подключения к удалённому компьютеру:
-    + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#tty-terminals))
-    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#tty-terminals))
+    + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#kovidgoyal-kitty))
+    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm))
 
     + Встроенный **терминал far2l-gui**:
         + запустили графический `far2l`, в нем сделали `ssh example.com`, а там уже запустили консольный `far2l`
@@ -114,10 +123,8 @@ prompt to activate that backgrounded FAR2L instance.
 * **Windows ssh-клиенты**:
     + **putty4far2l** — fork of Putty with added far2l TTY extensions support: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
     + **cyd01's KiTTY** — another fork of Putty also have far2l TTY extensions support: https://github.com/cyd01/KiTTY
-    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#tty-terminals))
-    + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старее конца марта 2023 года; необходимо `OSC 52` в настройках far2l и самого Windows Terminal не забыть включить (присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который надеемся скоро поправят в microsoft)
-
-Отметим, что при **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения**, и при последующем запуске попробует **восстановиться** (поведение изменяется ключами запуска `--immortal` и `--mortal`).
+    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm))
+    + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старше конца марта 2023 года; необходимо `OSC 52` в настройках far2l и самого Windows Terminal не забыть включить (присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft)
 
 # Полезности
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а).
@@ -241,9 +248,9 @@ prompt to activate that backgrounded FAR2L instance.
 * **Полезности встроенного терминала** — после скрытия обоих панелей (по **Ctrl-O**) в встроенном терминале доступы различные полезности (полный список: в far2l в помощи по F1 см. раздел _Терминал_ / _Terminal_, также https://github.com/elfmz/far2l/issues/150#issuecomment-278467291 ):
     - **Tab** — Автодополнение (на основе FAR2L)
     - **Shift-Tab-Tab** — Автодополнение (на основе bash)
-    - **F3** или **Ctrl+Shift+F3** — Терминал->Просмотр (вся история терминала в Просмотр — удобно для пролистывания длинного вывода)
+    - **F3** или **Ctrl+Shift+F3** или **Ctrl+Shift+MouseScrollUp** — Терминал->Просмотр (вся история терминала в Просмотр — удобно для пролистывания длинного вывода)
     - **F4** или **Ctrl+Shift+F4** — Терминал->Редактор (вся история вывода терминала в Редактор)
-    - **F8** — Очистка истории терминала и экрана (! будьте осторожны, очистка сразу без дополнительного подтверждения !)
+    - **F8** — Очистка истории терминала и экрана
 
 * **Разные макросы и кастомизации** (спасибо [bigvax](https://github.com/bigvax)):
     - https://github.com/elfmz/far2l/discussions/1146
@@ -254,19 +261,26 @@ prompt to activate that backgrounded FAR2L instance.
 
 * Костыль подсветки как выполняемых только с атрибутом X (по умолчанию также по списку расширений): https://github.com/elfmz/far2l/issues/1377#issuecomment-1304708792
 
-* Выборочный список комбинаций клавиш far2l (подробнее см. в far2l по F1 в помощи):
+* Выборочный список **комбинаций клавиш** far2l (подробнее см. в far2l по **F1** в **помощи**):
 ```
 Везде:
-* Ctrl-Alt-Shift — Временно убрать обе панели / текущий диалог и т.п. (работает до тех пор, пока удерживаем эти клавиши)
+* Ctrl-Alt-Shift — Временно убрать обе панели / текущий диалог и т.п.
+                   (работает до тех пор, пока удерживаем эти клавиши)
+* Alt-F9 или Alt-Enter — окно во весь экран (не все терминалы поддерживают)
+* Alt-Ins — скопировать кусок экрана в буфер обмена:
+    Alt-Ins ⇒ [стрелки/Home/End/PgUp/PgDown] — переместится к нужной позиции
+            ⇒ Shift-[стрелки/Home/End/PgUp/PgDown] — выделение куска экрана
+            ⇒ Enter или Ctrl-Ins — копирование выделенного в буфер обмена
 
 На панелях:
 * Enter — Запуск (в консоли far), смена каталога, вход в архив
 * Shift-Enter — Запуск в отдельном окне, открытие каталога средствами оболочки
-* Ctrl-PgDn — Смена папки, вход в архив
-* Ctrl-Shift-PgDn — Смена папки, вход в архив, для symlink переход к его расположению
-* Ctrl-PgUp — Перейти в каталог уровнем выше (из корня в меню точек монтирования / плагинов)
 * Ctrl-\ — Сменить каталог на корневой
 * Ctrl-` — Сменить каталог на домашний (~)
+* Ctrl-PgDn — Смена каталога, вход в архив
+* Ctrl-Shift-PgDn — аналогично Ctrl-PgDn + для symlink переход к его расположению
+* Ctrl-PgUp — Перейти в каталог уровнем выше (из корня в меню точек монтирования / файловых плагинов)
+* Ctrl-Shift-PgUp — если ранее был переход по Ctrl-Shift-PgDn на symlink, то возврат к symlink
 
 * Ctrl-J, Ctrl-Enter — Вставить имя файла из активной панели (с экранированием)
 * Ctrl-Shift-Enter — Вставить имя файла из пассивной панели (с экранированием)
@@ -288,12 +302,28 @@ prompt to activate that backgrounded FAR2L instance.
 * Ctrl-Left, Ctrl-Right — Изменить ширину (при пустой командной строке)
 * Alt-Left, Alt-Right, Alt-Home, Alt-End — Прокрутка длинных имён и описаний
 
+В истории (команд, папок, просмотра/редактирования файлов),
+пользовательском меню, меню выбора точек монтирования и т.п.
+* Ctrl-Alt-F — переключение в режим быстрой фильтрации,
+               т.е. показывать только пункты, содержащие вводимый текст
+
+В встроенном терминале (после скрытия обоих панелей по Ctrl-O):
+* Tab — Автодополнение (на основе FAR2L)
+* Shift-Tab-Tab — Автодополнение (на основе bash)
+* F3 или Ctrl+Shift+F3 или Ctrl+Shift+MouseScrollUp — Терминал->Просмотр
+     (вся история терминала в Просмотр — удобно для пролистывания длинного вывода)
+* F4 или Ctrl+Shift+F4 — Терминал->Редактор
+     (вся история вывода терминала в Редактор)
+* F8 — Очистка истории терминала и экрана
+
 В редакторе:
-* Ctrl-Up или Ctrl-Down — Прокрутка экрана вверх / вниз (текст в редакторе должен быть длиннее высоты экрана)
+* Ctrl-Up или Ctrl-Down — Прокрутка экрана вверх / вниз
+                          (текст в редакторе должен быть длиннее высоты экрана)
 * Ctrl+Left и Ctrl+Right — Перескок по словам влево/вправо
 * Ctrl+Shifl+Left и Ctrl+Shift+Right — Пометка по словам влево/вправо
-* Alt+[стрелки / Home / End / PgUp / PgDown ] — Пометка вертикального блока
-* Alt+Shift+[стрелки / Home / End / PgUp / PgDown ] — Пометка вертикального блока (Shift нужен, если используется NumLock клавиатура)
+* Alt+[стрелки/Home/End/PgUp/PgDown] — Пометка вертикального блока
+* Alt+Shift+[стрелки/Home/End/PgUp/PgDown] — Пометка вертикального блока
+                                             (Shift нужен, если используется NumLock клавиатура)
 * Alt-BS, Ctrl-Z — Undo
 * Ctrl-Shift-Z — Redo
 * F7 — Поиск
@@ -302,7 +332,8 @@ prompt to activate that backgrounded FAR2L instance.
 * Ctrl-Shift-B — Show/Hide status line
 * Shift-F2 — Сохранить файл как (с возможностью изменить кодировку, BOM, символы перевода строк и т.п.)
 * F5 — вкл/выкл отображения пробельных символов (пробелы, табуляции).
-* Ctrl-F5 — смена для вновь вводимых TAB режима ввода: либо остаются TAB, либо меняются на заданное число пробелов  (настраиваются через Shift-F5 или F9/Alt-Shift-F9 или на основе файлов .editorconfig)
+* Ctrl-F5 — смена для вновь вводимых TAB режима ввода: либо остаются TAB, либо меняются на заданное число пробелов
+            (настраиваются через Shift-F5 или F9/Alt-Shift-F9 или на основе файлов .editorconfig)
 ```
 
 # Особенности работы с portable-сборками
