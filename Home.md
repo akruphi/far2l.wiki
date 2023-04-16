@@ -22,6 +22,7 @@ _Особенность сборок под macOS (спасибо за уточ�
 # Источники far2l
 * Основной проект от elfmz: https://github.com/elfmz/far2l
     + PPA (_обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
+    + Fedora and CentOS packages: https://copr.fedorainfracloud.org/coprs/polter/far2l
     + Portable сборка: https://github.com/unxed/far2l-deb/tree/master/portable
         - по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_portable_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей
@@ -35,7 +36,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + macOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
-    + Про Python plugins: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) (far2l должен быть собран с опцией `-DPYTHON=yes`)
+    + Про Python plugins: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 (far2l должен быть собран с опцией `-DPYTHON=yes`)
 
 * Форк с поддержкой Lua-плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2l
     + Плагины и макросы для Lua-форка: https://github.com/shmuz/LuaFAR-2L
@@ -86,14 +87,23 @@ _Особенность сборок под macOS (спасибо за уточ�
 # Дистанционный доступ к far2l на удаленном компьютере (ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l)
 Для передачи сочетаний клавиш на запущенный на удалённом компьютере far2l необходимо инициировать соединение из умеющих это клиентов.
 
-Отметим, что при **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения**, и при последующем запуске попробует **восстановиться** (поведение изменяется ключами запуска `--immortal` и `--mortal`).
+Отметим, что при **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения**, и при последующем запуске far2l найдёт предыдущий запущенный и попробует **восстановиться** (поведение изменяется ключами запуска `--immortal` и `--mortal`). В случае если переподключение с нового ip, а серверный sshd ещё довольно долго ждёт переподключения с того же ip и far2l не подхватывается, то следующим [скриптом](https://stackoverflow.com/a/66233757/1020550) можно грохнуть все сеансы кроме текущего, после чего старый far2l подхватывается уже нормально:
+```
+#!/bin/bash
+current=$(tty | cut -d/ -f3-)
+all=$(ps -A -o tty | grep pts/ | grep -v $current)
+for i in $all ; do
+    pkill -9 -t $i
+done
+```
+
 
 * Из **Linux** / ***BSD** / **macOS** для подключения к удалённому компьютеру:
     + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#kovidgoyal-kitty))
     + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm))
 
     + Встроенный **терминал far2l-gui**:
-        + запустили графический `far2l`, в нем сделали `ssh example.com`, а там уже запустили консольный `far2l`
+        + запускаем графический `far2l`, внутри него делаем `ssh example.com` (можно в командной строке, можно из NetRocks plugin), там запускаем удаленный `far2l` в консольном режиме
         + выдержка из помощи far2l по F1 раздел _Режимы интерфейса_ / _UI backends_:
         >    Если вы хотите запустить far2l удаленно с максимальным удобством, то рекомендуется либо запустить
 его из сессии подключения NetRocks, что позволяет использовать TTY|F режим. Если же это невозможно -
@@ -122,7 +132,9 @@ prompt to activate that backgrounded FAR2L instance.
 
 * **Windows ssh-клиенты**:
     + **putty4far2l** — fork of Putty with added far2l TTY extensions support: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
-    + **cyd01's KiTTY** — another fork of Putty also have far2l TTY extensions support: https://github.com/cyd01/KiTTY
+    + **cyd01's KiTTY** — fork of Putty also have far2l TTY extensions support: https://github.com/cyd01/KiTTY
+        - выключение перехвата клавиш Ctrl-F3...Ctrl-F3 самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла.
+    + **putty-nd**: https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd
     + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm))
     + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старше конца марта 2023 года; необходимо `OSC 52` в настройках far2l и самого Windows Terminal не забыть включить (присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft)
 
@@ -256,6 +268,8 @@ prompt to activate that backgrounded FAR2L instance.
     - https://github.com/elfmz/far2l/discussions/1146
     - https://github.com/elfmz/far2l/discussions/1300
     - костыль по вызову внешних программ сравнения выбранных на панелях файлов: https://github.com/elfmz/far2l/issues/1042#issuecomment-983533025
+
+* Клавиатурные макросы для урезанных клавиатур (например, в MacBookPro 13" клавиатура не имеет Ins и т.п.): https://github.com/corporateshark/far2l-macros/issues/6
 
 * Добавление закладок в меню точек монтирования (дисков), которое по Alt-F1/F2: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
 
