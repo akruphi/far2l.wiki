@@ -51,7 +51,7 @@ _Особенность сборок под macOS (спасибо за уточ�
 # <a name="tty-terminals"></a> Терминалы, поддерживающие расширенные сочетания клавиш far2l
 Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой всех клавиш** работать в следующих эмуляторах терминалов (используя их расширенные возможности передачи клавиш).
 
-<a name="osc52"></a> Для взаимодействия с **клипбордом** необходимо не забыть включить `OSC 52` как в **настройках far2l** (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`), так и в **настройках терминалов** необходимо разрешить `OSC 52`.
+<a name="osc52"></a> Для взаимодействия с **клипбордом** необходимо не забыть включить `OSC 52` как в **настройках far2l** (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`), так и в **настройках терминалов** необходимо разрешить [OSC 52](https://www.reddit.com/r/vim/comments/k1ydpn/a_guide_on_how_to_copy_text_from_anywhere/).
 
 Больше не надо использовать ttyxi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
 
@@ -132,9 +132,10 @@ prompt to activate that backgrounded FAR2L instance.
 
 * **Windows ssh-клиенты**:
     + **putty4far2l** — fork of Putty with added far2l TTY extensions support: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
-    + **cyd01's KiTTY** — fork of Putty also have far2l TTY extensions support: https://github.com/cyd01/KiTTY
+    + **cyd01's KiTTY** — fork of Putty also have far2l TTY extensions support: https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty
         - выключение перехвата клавиш Ctrl-F3...Ctrl-F3 самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла.
     + **putty-nd**: https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd
+        - для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
     + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm))
     + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старше конца марта 2023 года; необходимо `OSC 52` в настройках far2l и самого Windows Terminal не забыть включить (присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft)
 
@@ -223,7 +224,7 @@ prompt to activate that backgrounded FAR2L instance.
     - **Shift-F2** — пересохранение текущего документа с возможностью изменения _кодовой страницы_, _BOM_, _перевода строк_ (CR LF, CR, LF).
     - **F5** — вкл/выкл отображения пробельных символов (пробелы, табуляции).
     - **Ctrl-F5** — смена для вновь вводимых **TAB** режима ввода: либо остаются **TAB**, либо меняются на заданное число пробелов (настраиваются через **Shift-F5** или **F9**/**Alt-Shift-F9** или на основе файлов `.editorconfig` см. https://editorconfig.org/ и https://github.com/elfmz/far2l/issues/1222 ).
-    - **Работа с парными скобками в редакторе** поддерживается на уровне плагина **FarColorer** и обладает вкусными возможностями доступными изначально лишь через F11->FarColorer. Для навешивания на эти возможности комбинаций клавиш (как прописано в помощи, но не работает) добавить в `~/.config/far2l/settings/key_macros.ini` следующий код (спасибо за совет t.me/yfinkel):
+    - **Работа с парными скобками в редакторе** поддерживается на уровне плагина **FarColorer** и обладает вкусными возможностями доступными изначально лишь через F11⇒FarColorer. Для навешивания на эти возможности комбинаций клавиш (как прописано в помощи, но не работает) добавить в `~/.config/far2l/settings/key_macros.ini` следующий код (спасибо за совет t.me/yfinkel):
         ```
         [KeyMacros/Editor/Alt[]
         DisableOutput=0x1
@@ -260,8 +261,8 @@ prompt to activate that backgrounded FAR2L instance.
 * **Полезности встроенного терминала** — после скрытия обоих панелей (по **Ctrl-O**) в встроенном терминале доступы различные полезности (полный список: в far2l в помощи по F1 см. раздел _Терминал_ / _Terminal_, также https://github.com/elfmz/far2l/issues/150#issuecomment-278467291 ):
     - **Tab** — Автодополнение (на основе FAR2L)
     - **Shift-Tab-Tab** — Автодополнение (на основе bash)
-    - **F3** или **Ctrl+Shift+F3** или **Ctrl+Shift+MouseScrollUp** — Терминал->Просмотр (вся история терминала в Просмотр — удобно для пролистывания длинного вывода)
-    - **F4** или **Ctrl+Shift+F4** — Терминал->Редактор (вся история вывода терминала в Редактор)
+    - **F3** или **Ctrl+Shift+F3** или **Ctrl+Shift+MouseScrollUp** — Терминал⇒Просмотр (вся история терминала в Просмотр — удобно для пролистывания длинного вывода)
+    - **F4** или **Ctrl+Shift+F4** — Терминал⇒Редактор (вся история вывода терминала в Редактор)
     - **F8** — Очистка истории терминала и экрана
 
 * **Разные макросы и кастомизации** (спасибо [bigvax](https://github.com/bigvax)):
