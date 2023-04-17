@@ -49,20 +49,21 @@ _Особенность сборок под macOS (спасибо за уточ�
     + online (более свежий раздел с макросами): https://api.farmanager.com/ru/macro/
 
 # <a name="tty-terminals"></a> Терминалы, поддерживающие расширенные сочетания клавиш far2l
-Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой всех клавиш** работать в следующих эмуляторах терминалов (используя их расширенные возможности передачи клавиш).
+Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой почти всех клавиш** работать в следующих эмуляторах терминалов (используя их расширенные возможности передачи клавиш).
 
 <a name="osc52"></a> Для взаимодействия с **клипбордом** необходимо не забыть включить `OSC 52` как в **настройках far2l** (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`), так и в **настройках терминалов** необходимо разрешить [OSC 52](https://www.reddit.com/r/vim/comments/k1ydpn/a_guide_on_how_to_copy_text_from_anywhere/).
 
 Больше не надо использовать ttyxi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
 
 * <a name="kovidgoyal-kitty"></a> **kovidgoyal's kitty** (Linux, macOS, *BSD): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (_необходима версия far2l не старше 08.04.2023, commit [e1f2ee0](https://github.com/elfmz/far2l/commit/e1f2ee0ef2b8332e5fa3ad7f2e4afefe7c96fc3b)_)
+    + расширенное взаимодействие клавиш осуществляется с помощью https://sw.kovidgoyal.net/kitty/keyboard-protocol
     + <a name="kovidgoyal-kitty-keys"></a> чтобы https://github.com/kovidgoyal/kitty/ не перехватывал **Ctrl-Shift-стрелки**, в `~/.config/kitty/kitty.conf` (согласно [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)) допишите
         ```
         map ctrl+shift+right no_op
         map ctrl+shift+left no_op
         ```
 * <a name="wezterm"></a> **Wez's Terminal Emulator** (Windows, macOS, Linux, FreeBSD): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_необходима версия far2l не старше 09.04.2023, commit [b8ac3c6](https://github.com/elfmz/far2l/commit/b8ac3c6d6ffaeba59f3fdbc56261dc7b83955355)_)
-    + в macOS/Linux/FreeBSD в wezterm надо включать режим kitty: прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true` (в Windows режим kitty не работает корректно — включать не нужно)
+    + в macOS/Linux/FreeBSD в wezterm надо включать режим [kitty](https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol): прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true` (в Windows режим kitty не работает корректно — включать не нужно)
     + <a name="wezterm-keys"></a> чтобы https://github.com/wez/wezterm не перехватывал **Ctrl-Shift-стрелки**, в `~/.wezterm.lua` (согласно [faq](https://wezfurlong.org/wezterm/config/keys.html)) допишите
         ```
         config.keys = {
@@ -133,7 +134,7 @@ prompt to activate that backgrounded FAR2L instance.
 * **Windows ssh-клиенты**:
     + **putty4far2l** — fork of Putty with added far2l TTY extensions support: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
     + **cyd01's KiTTY** — fork of Putty also have far2l TTY extensions support: https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty
-        - выключение перехвата клавиш Ctrl-F3...Ctrl-F3 самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла.
+        - выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F3** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла.
     + **putty-nd**: https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd
         - для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
     + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm))
