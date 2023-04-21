@@ -141,7 +141,7 @@ prompt to activate that backgrounded FAR2L instance.
         - выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F3** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`).
     + **putty-nd** — have far2l TTY extensions support: https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd
         - для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
-    + не полноценно работающе клиенты:
+    + не полноценно работающие клиенты:
         + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старше конца марта 2023 года, для взаимодействия с клипбордом включить `OSC 52` (присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft)
         + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), для взаимодействия с клипбордом включить `OSC 52`; в Windows версии wezterm режим kitty не работает корректно и  без него ограничена передача части расширенных сочетаний клавиш)
 
