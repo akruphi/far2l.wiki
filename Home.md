@@ -63,7 +63,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         map ctrl+shift+right no_op
         map ctrl+shift+left no_op
         ```
-* <a name="wezterm"></a> **Wez's Terminal Emulator** (Windows, macOS, Linux, FreeBSD): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_необходима версия far2l не старше 09.04.2023, commit [b8ac3c6](https://github.com/elfmz/far2l/commit/b8ac3c6d6ffaeba59f3fdbc56261dc7b83955355)_)
+* <a name="wezterm"></a> **Wez's Terminal Emulator** (macOS, Linux, FreeBSD, Windows): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_желательна версия far2l не старше 10.04.2023, commit [97aecaa](https://github.com/elfmz/far2l/commit/97aecaaa00915c704ed27586e2aa8266b52dcfaa)_)
     + в macOS/Linux/FreeBSD в wezterm надо включать режим [kitty](https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol): прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true` (в Windows режим kitty не работает корректно — включать не нужно)
     + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом WezTerm
     + <a name="wezterm-keys"></a> чтобы https://github.com/wez/wezterm не перехватывал **Ctrl-Shift-стрелки**, в `~/.wezterm.lua` (согласно [faq](https://wezfurlong.org/wezterm/config/keys.html)) допишите
@@ -85,7 +85,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом Windows Terminal
     + (!) в Windows Terminal присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
 
-* **iTerm2** (macOS): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (_необходима версия far2l не старше 13.04.2023, commit [36a3354](https://github.com/elfmz/far2l/commit/36a3354c29f6ed8af313f267e9a6ec181e96a230)_)
+* **iTerm2** (macOS): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (_необходима версия far2l не старше 13.04.2023, commit [36a3354](https://github.com/elfmz/far2l/commit/36a3354c29f6ed8af313f267e9a6ec181e96a230) — реализация поддержки iTerm2 в far2l полностью не завершена, возможны мелкие странности_)
     + расширенное взаимодействие клавиш осуществляется с помощью [iTerm2 "raw keyboard" protocol](https://gitlab.com/gnachman/iterm2/-/issues/7440#note_129307021)
     + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом iTerm2: откройте `настройки` / `preferences` и перейдите в `Общие настройки` / `General`; включите опцию `Приложения в терминале могут получить доступ к буферу обмена` / `Applications in terminal may access clipboard`.
 
@@ -141,8 +141,9 @@ prompt to activate that backgrounded FAR2L instance.
         - выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F3** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`).
     + **putty-nd** — have far2l TTY extensions support: https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd
         - для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
-    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), для взаимодействия с клипбордом включить `OSC 52`)
-    + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старше конца марта 2023 года, для взаимодействия с клипбордом включить `OSC 52` (присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft)
+    + не полноценно работающе клиенты:
+        + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старше конца марта 2023 года, для взаимодействия с клипбордом включить `OSC 52` (присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft)
+        + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), для взаимодействия с клипбордом включить `OSC 52`; в Windows версии wezterm режим kitty не работает корректно и  без него ограничена передача части расширенных сочетаний клавиш)
 
 # Полезности
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а).
@@ -211,7 +212,7 @@ prompt to activate that backgrounded FAR2L instance.
 * **Использование в качестве unix-редактора "по умолчанию"** (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)):
     - far2l можно прописать в переменной оболочки `EDITOR`, после чего far2l будет использоваться вместо стандартного `vi` при вызове всяких команд типа `crontab -e` или `vipw` (а также для редактирования описания при вызове `git commit` :)
     - для большинства программ достаточно указать `EDITOR="far2l -e"`
-    - нюанс: `mc` не использует при вызове редактора ключ `-e` и в итоге просто запускает фар (возможно есть и другие такие исключения), поэтому на far2l можно сделать симлинк с именем `far2ledit`, и прописывать в переменной его, так он будет работать редактором без дополнительных ключей (при установке far2l из пакетов симлинк `far2ledit` автоматически не создаётся - _проверить_).
+    - нюанс: `mc` не использует при вызове редактора ключ `-e` и в итоге просто запускает фар (возможно есть и другие такие исключения), поэтому на far2l можно сделать симлинк с именем `far2ledit`, и прописывать в переменной его, так он будет работать редактором без дополнительных ключей (при сборке или установке far2l из пакетов симлинк `far2ledit` автоматически не создаётся).
 
 * **Выбор кодовых страниц по F8 в редакторе и просмоторщике**. Переключаемые по F8 OEM и ANSI кодовые страницы определяются на основе файла `~/.config/far2l/cp` (первая строка — OEM, вторая — ANSI) или, при его отсутствии, переменной среды `LC_CTYPE` (см. `DeduceCodepages()` в [WinPort/src/APIStringCodepages.cpp](https://github.com/elfmz/far2l/tree/master/WinPort/src/APIStringCodepages.cpp))
     - Способ 1: согласно https://github.com/shmuz/far2l/issues/16#issuecomment-1351763055 
