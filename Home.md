@@ -43,10 +43,13 @@ _Особенность сборок под macOS (спасибо за уточ�
     + PPA: https://launchpad.net/~far2l-team/+archive/ubuntu/lua
     + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
         - Обсуждение portable far2l+lua: https://github.com/shmuz/far2l/discussions/22
+    + Manuals (в формате CHM): https://github.com/shmuz/far2l/tree/master/luafar/manuals
 
 * far 2 encyclopedia (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
     + chm: https://github.com/elfmz/far2l/issues/1135
     + online (более свежий раздел с макросами): https://api.farmanager.com/ru/macro/
+
+<sub>_Note: смотреть CHM в Linux, например, через [xCHM](https://github.com/rzvncj/xCHM) (наиболее корректно) или через [Okular](https://ru.wikipedia.org/wiki/Okular) — просмотр CHM как подряд идущих страниц, но возможны сбои рендеринга текста ссылок и области щелчка по ним._</sub>
 
 # <a name="tty-terminals"></a> Терминалы, поддерживающие расширенные сочетания клавиш far2l
 Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой почти всех клавиш** работать в следующих эмуляторах терминалов, используя их расширенные возможности передачи клавиш (по ссылке [история и технические подробности](https://github.com/elfmz/far2l/issues/1575)).
@@ -85,9 +88,11 @@ _Особенность сборок под macOS (спасибо за уточ�
     + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом Windows Terminal
     + (!) в Windows Terminal присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
 
-* **iTerm2** (macOS): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (_желательна версия far2l не старше 21.04.2023, commit [65b964c](https://github.com/elfmz/far2l/commit/65b964c97a2f278394a04fffdd06d7d1d35beedc) — реализация поддержки iTerm2 в far2l полностью не завершена, возможны мелкие странности_)
+* **iTerm2** (macOS): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (_желательна версия far2l не старше 21.04.2023, commit [65b964c](https://github.com/elfmz/far2l/commit/65b964c97a2f278394a04fffdd06d7d1d35beedc)_)
     + расширенное взаимодействие клавиш осуществляется с помощью [iTerm2 "raw keyboard" protocol](https://gitlab.com/gnachman/iterm2/-/issues/7440#note_129307021)
-    + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом iTerm2: откройте `настройки` / `preferences` и перейдите в `Общие настройки` / `General`; включите опцию `Приложения в терминале могут получить доступ к буферу обмена` / `Applications in terminal may access clipboard`.
+    + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом iTerm2: откройте `настройки` / `preferences` и перейдите в `Общие настройки` / `General`; включите опцию `Приложения в терминале могут получить доступ к буферу обмена` / `Applications in terminal may access clipboard`
+    + _реализация поддержки iTerm2 в far2l полностью не завершена, возможны мелкие странности_, в частности известно:
+        - после Paste режим расширенной поддержки клавиатуры включается не сразу, а после первого нажатия любой кнопки из тех, что работают в классическом терминальном режиме.
 
 # Дистанционный доступ к far2l на удаленном компьютере (ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l)
 Для передачи расширенных сочетаний клавиш на запущенный на удалённом компьютере far2l необходимо инициировать соединение из умеющих это клиентов.
