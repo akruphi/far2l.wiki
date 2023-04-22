@@ -85,7 +85,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом Windows Terminal
     + (!) в Windows Terminal присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
 
-* **iTerm2** (macOS): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (_необходима версия far2l не старше 13.04.2023, commit [36a3354](https://github.com/elfmz/far2l/commit/36a3354c29f6ed8af313f267e9a6ec181e96a230) — реализация поддержки iTerm2 в far2l полностью не завершена, возможны мелкие странности_)
+* **iTerm2** (macOS): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (_желательна версия far2l не старше 21.04.2023, commit [65b964c](https://github.com/elfmz/far2l/commit/65b964c97a2f278394a04fffdd06d7d1d35beedc) — реализация поддержки iTerm2 в far2l полностью не завершена, возможны мелкие странности_)
     + расширенное взаимодействие клавиш осуществляется с помощью [iTerm2 "raw keyboard" protocol](https://gitlab.com/gnachman/iterm2/-/issues/7440#note_129307021)
     + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом iTerm2: откройте `настройки` / `preferences` и перейдите в `Общие настройки` / `General`; включите опцию `Приложения в терминале могут получить доступ к буферу обмена` / `Applications in terminal may access clipboard`.
 
