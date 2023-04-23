@@ -46,7 +46,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Manuals (в формате CHM): https://github.com/shmuz/far2l/tree/master/luafar/manuals
 
 * far 2 encyclopedia (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
-    + chm: https://github.com/elfmz/far2l/issues/1135
+    + CHM: https://github.com/elfmz/far2l/issues/1135
     + online (более свежий раздел с макросами): https://api.farmanager.com/ru/macro/
 
 <sub>_Note: смотреть CHM в Linux, например, через [xCHM](https://github.com/rzvncj/xCHM) (наиболее корректно) или через [Okular](https://ru.wikipedia.org/wiki/Okular) — просмотр CHM как подряд идущих страниц, но возможны сбои рендеринга текста ссылок и области щелчка по ним._</sub>
@@ -67,19 +67,25 @@ _Особенность сборок под macOS (спасибо за уточ�
         map ctrl+shift+left no_op
         ```
 * <a name="wezterm"></a> **Wez's Terminal Emulator** (macOS, Linux, FreeBSD, Windows): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_желательна версия far2l не старше 10.04.2023, commit [97aecaa](https://github.com/elfmz/far2l/commit/97aecaaa00915c704ed27586e2aa8266b52dcfaa)_)
-    + в macOS/Linux/FreeBSD в wezterm надо включать режим [kitty](https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol): прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true` (в Windows режим kitty не работает корректно — включать не нужно)
+    + в macOS/Linux/FreeBSD в wezterm надо включать режим [kitty](https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol): прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true`
+        - в macOS похоже режим kitty не работает корректно (_уточнить что работает, а что нет у wezterm в macOS!!!_)
+        - в Windows режим kitty не работает корректно — включать не нужно (_вроде бы часть расширенных сочетаний клавиш работают без него???_)
     + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом WezTerm
-    + <a name="wezterm-keys"></a> чтобы https://github.com/wez/wezterm не перехватывал **Ctrl-Shift-стрелки**, в `~/.wezterm.lua` (согласно [faq](https://wezfurlong.org/wezterm/config/keys.html)) допишите
+    + <a name="wezterm-keys"></a> чтобы https://github.com/wez/wezterm не перехватывал **Ctrl/Shift-PgUp/PgDn** и **Ctrl-Shift-стрелки**, в `~/.wezterm.lua` (согласно [faq](https://wezfurlong.org/wezterm/config/keys.html)) допишите
         ```
         config.keys = {
-          {key = 'LeftArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'PageUp',     mods = 'CTRL',  action = wezterm.action.DisableDefaultAssignment },
+          {key = 'PageDown',   mods = 'CTRL',  action = wezterm.action.DisableDefaultAssignment },
+          {key = 'PageUp',     mods = 'SHIFT', action = wezterm.action.DisableDefaultAssignment },
+          {key = 'PageDown',   mods = 'SHIFT', action = wezterm.action.DisableDefaultAssignment },
+          {key = 'LeftArrow',  mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
           {key = 'RightArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'UpArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'DownArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'Home', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'End', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'PageUp', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
-          {key = 'PageDown', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'UpArrow',    mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'DownArrow',  mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'Home',       mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'End',        mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'PageUp',     mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'PageDown',   mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
         }
         ```
 
@@ -88,7 +94,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом Windows Terminal
     + (!) в Windows Terminal присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
 
-* **iTerm2** (macOS): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (_желательна версия far2l не старше 21.04.2023, commit [65b964c](https://github.com/elfmz/far2l/commit/65b964c97a2f278394a04fffdd06d7d1d35beedc)_)
+* <a name="iTerm2"></a> **iTerm2** (macOS): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (_желательна версия far2l не старше 21.04.2023, commit [65b964c](https://github.com/elfmz/far2l/commit/65b964c97a2f278394a04fffdd06d7d1d35beedc)_)
     + расширенное взаимодействие клавиш осуществляется с помощью [iTerm2 "raw keyboard" protocol](https://gitlab.com/gnachman/iterm2/-/issues/7440#note_129307021)
     + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом iTerm2: откройте `настройки` / `preferences` и перейдите в `Общие настройки` / `General`; включите опцию `Приложения в терминале могут получить доступ к буферу обмена` / `Applications in terminal may access clipboard`
     + _реализация поддержки iTerm2 в far2l полностью не завершена, возможны мелкие странности_, в частности известно:
@@ -107,10 +113,10 @@ for i in $all ; do
 done
 ```
 
-
 * Из **Linux** / ***BSD** / **macOS** для подключения к удалённому компьютеру:
     + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#kovidgoyal-kitty), клавиши через kovidgoyal's kitty keyboard protocol, для взаимодействия с клипбордом включить `OSC 52`)
     + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через kovidgoyal's kitty keyboard protocol, для взаимодействия с клипбордом включить `OSC 52`)
+    + **iTerm2** (_только macOS_): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (необходим свежий far2l, подробности [выше](#iTerm2), клавиши через iTerm2 "raw keyboard" protocol, для взаимодействия с клипбордом включить `OSC 52`)
 
     + Встроенный **терминал far2l-gui** (общение через far2l TTY extensions support):
         + запускаем графический `far2l`, внутри него делаем `ssh example.com` (лучше из NetRocks plugin, но можно и просто в командной строке), там запускаем удаленный `far2l` в консольном режиме
@@ -181,7 +187,8 @@ prompt to activate that backgrounded FAR2L instance.
     - про **wezterm** [см. выше](#wezterm-keys)
 
 * Особенность **вставки** в **терминалах**:
-    - Есть комбинация **вставки терминала** (терминалка имитирует ввод с клавиатуры) и есть **вставка самого фара** (сам far2l делает paste). В версии без ttyx вставка самого фара использует его внутренний буфер, а вставка терминала — системный. При этом комбинация вставки терминала в разных терминалах разная (и может перекрывать стандартные клавиши вставки far2l **Shift-Ins** или **Ctrl-V**).
+    - Есть комбинация **вставки терминала** (терминалка имитирует ввод с клавиатуры) и есть **вставка самого фара** (сам far2l делает paste). При этом комбинация вставки терминала в разных терминалах разная (и может перекрывать стандартные клавиши вставки far2l **Shift-Ins** или **Ctrl-V**).
+    - В версии без ttyx (и без включенной поддержки `OSC 52` как в far2l, так и в терминале) вставка самого фара использует его внутренний буфер, а вставка терминала — системный.
 
 * **Стандартные фичи far** благополучно скрашивающие жизнь и в far2l:
     - **скопировать кусок экрана** в буфер обмена: `Alt-Ins` ⇒ стрелками переместится к нужной позиции ⇒ выделение при помощи `Shift`-стрелки ⇒ `Enter` или `Ctrl-Ins`
