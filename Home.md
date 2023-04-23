@@ -66,7 +66,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         map ctrl+shift+right no_op
         map ctrl+shift+left no_op
         ```
-* <a name="wezterm"></a> **Wez's Terminal Emulator** (macOS, Linux, FreeBSD, Windows): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_желательна версия far2l не старше 10.04.2023, commit [97aecaa](https://github.com/elfmz/far2l/commit/97aecaaa00915c704ed27586e2aa8266b52dcfaa)_)
+* <a name="wezterm"></a> **Wez's Terminal Emulator** (Linux, FreeBSD, macOS, Windows): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_желательна версия far2l не старше 10.04.2023, commit [97aecaa](https://github.com/elfmz/far2l/commit/97aecaaa00915c704ed27586e2aa8266b52dcfaa)_)
     + в macOS/Linux/FreeBSD в wezterm надо включать режим [kitty](https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol): прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true`
         - в macOS похоже режим kitty не работает корректно (_уточнить что работает, а что нет у wezterm в macOS!!!_)
         - в Windows режим kitty не работает корректно — включать не нужно (_вроде бы часть расширенных сочетаний клавиш работают без него???_)
@@ -114,14 +114,11 @@ done
 ```
 
 * Из **Linux** / ***BSD** / **macOS** для подключения к удалённому компьютеру:
-    + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#kovidgoyal-kitty), клавиши через kovidgoyal's kitty keyboard protocol, для взаимодействия с клипбордом включить `OSC 52`)
-    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через kovidgoyal's kitty keyboard protocol, для взаимодействия с клипбордом включить `OSC 52`)
-    + **iTerm2** (_только macOS_): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (необходим свежий far2l, подробности [выше](#iTerm2), клавиши через iTerm2 "raw keyboard" protocol, для взаимодействия с клипбордом включить `OSC 52`)
 
     + Встроенный **терминал far2l-gui** (общение через far2l TTY extensions support):
         + запускаем графический `far2l`, внутри него делаем `ssh example.com` (лучше из NetRocks plugin, но можно и просто в командной строке), там запускаем удаленный `far2l` в консольном режиме
         + выдержка из помощи far2l по F1 раздел _Режимы интерфейса_ / _UI backends_:
-        >    Если вы хотите запустить far2l удаленно с максимальным удобством, то рекомендуется либо запустить
+            > Если вы хотите запустить far2l удаленно с максимальным удобством, то рекомендуется либо запустить
 его из сессии подключения NetRocks, что позволяет использовать TTY|F режим. Если же это невозможно -
 рекомендуется запускать far2l в SSH сессии с включенным доверенным форвардингом протокола X11 и
 сжатием (ssh -Y -C ...) что позволяет использовать режим TTY|Xi или хотябы TTY|X. При этом крайне не
@@ -131,7 +128,7 @@ done
 Таким образом, TTY|F режим является единственным безопасным методом удаленного запуска far2l на не
 доверенном сервере с поддержкой всех привычных клавиатурных сочетаний и прочих удобств.
         + выдержка из помощи far2l по F1 _NetRocks plugin_ раздел _Command line and remote FAR2L_:
-        > When entering commands in command line when panel displays usual files list you can open connection
+            > When entering commands in command line when panel displays usual files list you can open connection
 by typing NetRocks-supported protocol URL, like sftp://192.168.1.15 or alternatively you can open
 preconfigured site by invoking its name between triangle brackets and prefixed with net: prefix,
 like: net:<SITE>
@@ -145,6 +142,10 @@ keyboard support, clipboard sharing, desktop notifications) as well as being sur
 suddenly drops - remote work will not be killed instantly, since remote terminal-based FAR2L will
 remain alive and active in background and next time you will reconnect and re-launch far2l - it will
 prompt to activate that backgrounded FAR2L instance.
+
+    + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#kovidgoyal-kitty), клавиши через kovidgoyal's kitty keyboard protocol, для взаимодействия с клипбордом включить `OSC 52`)
+    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через kovidgoyal's kitty keyboard protocol, для взаимодействия с клипбордом включить `OSC 52`)
+    + **iTerm2** (_только macOS_): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (необходим свежий far2l, подробности [выше](#iTerm2), клавиши через iTerm2 "raw keyboard" protocol, для взаимодействия с клипбордом включить `OSC 52`)
 
 * **Windows ssh-клиенты**:
     + **putty4far2l** — fork of Putty with added far2l TTY extensions support: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
