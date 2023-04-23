@@ -324,7 +324,7 @@ prompt to activate that backgrounded FAR2L instance.
 * Ctrl-\ — Сменить каталог на корневой
 * Ctrl-` — Сменить каталог на домашний (~)
 * Ctrl-PgDn — Смена каталога, вход в архив
-* Ctrl-Shift-PgDn — аналогично Ctrl-PgDn + для symlink переход к его расположению
+* Ctrl-Shift-PgDn — аналогично Ctrl-PgDn + для symlink переход к расположению оригинального файла
 * Ctrl-PgUp — Перейти в каталог уровнем выше (из корня в меню точек монтирования / файловых плагинов)
 * Ctrl-Shift-PgUp — если ранее был переход по Ctrl-Shift-PgDn на symlink, то возврат к symlink
 
