@@ -36,7 +36,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + macOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
-    + Про Python plugins: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 (far2l должен быть собран с опцией `-DPYTHON=yes`)
+    + Про Python plugins: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 & https://github.com/elfmz/far2l/issues/1261 (far2l должен быть собран с опцией `-DPYTHON=yes`)
 
 * Форк с поддержкой Lua-плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2l
     + Плагины и макросы для Lua-форка: https://github.com/shmuz/LuaFAR-2L
