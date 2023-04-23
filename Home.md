@@ -150,7 +150,7 @@ prompt to activate that backgrounded FAR2L instance.
 * **Windows ssh-клиенты**:
     + **putty4far2l** — fork of Putty with added far2l TTY extensions support: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
     + **cyd01's KiTTY** — fork of Putty also have far2l TTY extensions support: https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty
-        - выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F3** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`).
+        - выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`).
     + **putty-nd** — have far2l TTY extensions support: https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd
         - для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
     + не полноценно работающие клиенты:
