@@ -184,8 +184,8 @@ prompt to activate that backgrounded FAR2L instance.
                                     (настраиваются через F9->Команды->Закладки на папки)
         - cp — принудительное выставление OEM и ANSI кодировок, переключаемых по **F8** для просмоторщика и редактора
         - ~/.config/far2l/plugins — настройки плагинов
-            - `~/.config/far2l/plugins/NetRocks/sites.cfg` — NetRocks sites
-            - `~/.config/far2l/plugins/multiarc/custom.ini` — добавление архиваторов командной строки
+            - ~/.config/far2l/plugins/NetRocks/sites.cfg — NetRocks sites
+            - ~/.config/far2l/plugins/multiarc/custom.ini — добавление архиваторов командной строки
         ```
         - про `cp` подробнее [ниже](#cp)
         - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
@@ -313,6 +313,12 @@ prompt to activate that backgrounded FAR2L instance.
     - **F3** или **Ctrl+Shift+F3** или **Ctrl+Shift+MouseScrollUp** — Терминал⇒Просмотр (вся история терминала в Просмотр — удобно для пролистывания длинного вывода)
     - **F4** или **Ctrl+Shift+F4** — Терминал⇒Редактор (вся история вывода терминала в Редактор)
     - **F8** — Очистка истории терминала и экрана
+    - _выделение мышью_ — сразу выделить и в буфер обмена
+     (внимание! в отличии от **Alt-Ins** не требует дальнейших действий,
+      а сразу при отпускании мыши закидывает в буфер обмена выделенный фрагмент
+      ⇒ может быть нежданное затирание  данных в буфере обмена)
+
+* **Исключение команд из сохранения в истории**: F9⇒Параметры⇒Настройки автозавершения. Например, чтобы аналогично bash начинающееся с пробела не попдало в историю допишите `" *"` ([источник](https://github.com/elfmz/far2l/issues/1626#issuecomment-1519181941))
 
 * **Разные макросы и кастомизации** (спасибо [bigvax](https://github.com/bigvax)):
     - https://github.com/elfmz/far2l/discussions/1146
@@ -418,6 +424,10 @@ prompt to activate that backgrounded FAR2L instance.
 * F4 или Ctrl+Shift+F4 — Терминал->Редактор
      (вся история вывода терминала в Редактор)
 * F8 — Очистка истории терминала и экрана
+* выделение мышью — сразу выделить и в буфер обмена
+   (внимание! в отличии от Alt-Ins не требует дальнейших действий, 
+    а сразу при отпускании мыши закидывает в буфер обмена выделенный фрагмент
+    ⇒ может быть нежданное затирание  данных в буфере обмена)
 
 В редакторе:
 * Ctrl-Up или Ctrl-Down — Прокрутка экрана вверх / вниз
