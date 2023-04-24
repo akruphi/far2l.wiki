@@ -54,7 +54,7 @@ _Особенность сборок под macOS (спасибо за уточ�
 # <a name="tty-terminals"></a> Терминалы, поддерживающие расширенные сочетания клавиш far2l
 Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой почти всех клавиш** работать в следующих эмуляторах терминалов, используя их расширенные возможности передачи клавиш (по ссылке [история и технические подробности](https://github.com/elfmz/far2l/issues/1575)).
 
-<a name="osc52"></a> Для взаимодействия с **клипбордом** необходимо не забыть включить `OSC 52` как в **настройках far2l** (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`), так и в **настройках терминалов** необходимо разрешить [OSC 52](https://www.reddit.com/r/vim/comments/k1ydpn/a_guide_on_how_to_copy_text_from_anywhere/) (по умолчанию `OSC 52` обычно отключен в терминалах из соображений безопасности).
+<a name="osc52"></a> Для взаимодействия с **клипбордом** необходимо не забыть включить `OSC 52` как в **настройках far2l** (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`), так и в **настройках терминалов** необходимо разрешить [OSC 52](https://www.reddit.com/r/vim/comments/k1ydpn/a_guide_on_how_to_copy_text_from_anywhere/) (по умолчанию `OSC 52` отключен в части терминалов из соображений безопасности).
 
 Больше не надо использовать ttyxi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
 
@@ -102,9 +102,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         - после Paste режим расширенной поддержки клавиатуры включается не сразу, а после первого нажатия любой кнопки из тех, что работают в классическом терминальном режиме.
 
 # Дистанционный доступ к far2l на удаленном компьютере (ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l)
-Для передачи расширенных сочетаний клавиш на запущенный на удалённом компьютере far2l необходимо инициировать соединение из умеющих это клиентов.
-
-Отметим, что при **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения** (поведение изменяется ключами запуска `--immortal` и `--mortal`), и при последующем запуске far2l найдёт предыдущий запущенный и попробует **восстановиться**. В случае если переподключение с нового ip, а серверный sshd ещё довольно долго ждёт переподключения с того же ip и far2l не подхватывается, то следующим [скриптом](https://stackoverflow.com/a/66233757/1020550) можно грохнуть все сеансы кроме текущего, после чего старый far2l подхватывается уже нормально:
+При **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения** (поведение изменяется ключами запуска `--immortal` и `--mortal`), и при последующем запуске far2l найдёт предыдущий запущенный и попробует **восстановиться**. В случае если переподключение с нового ip, а серверный sshd ещё довольно долго ждёт переподключения с того же ip и far2l не подхватывается, то следующим [скриптом](https://stackoverflow.com/a/66233757/1020550) можно грохнуть все сеансы кроме текущего, после чего старый far2l подхватывается уже нормально:
 ```
 #!/bin/bash
 current=$(tty | cut -d/ -f3-)
@@ -114,9 +112,11 @@ for i in $all ; do
 done
 ```
 
+Для передачи расширенных сочетаний клавиш на запущенный на удалённом компьютере far2l необходимо инициировать соединение из умеющих это клиентов.
+
 * Из **Linux** / ***BSD** / **macOS** для подключения к удалённому компьютеру:
 
-    + Встроенный **терминал far2l-gui** (клавиши и буфер обмена через far2l TTY extensions support):
+    + Встроенный **терминал far2l-gui** (клавиши и буфер обмена через _far2l TTY extensions support_):
         + запускаем графический `far2l`, внутри него делаем `ssh example.com` (лучше из NetRocks plugin, но можно и просто в командной строке), там запускаем удаленный `far2l` в консольном режиме
         + выдержка из помощи far2l по F1 раздел _Режимы интерфейса_ / _UI backends_:
             > Если вы хотите запустить far2l удаленно с максимальным удобством, то рекомендуется либо запустить
@@ -144,19 +144,19 @@ suddenly drops - remote work will not be killed instantly, since remote terminal
 remain alive and active in background and next time you will reconnect and re-launch far2l - it will
 prompt to activate that backgrounded FAR2L instance.
 
-    + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#kovidgoyal-kitty), клавиши через kovidgoyal's kitty keyboard protocol, для взаимодействия с клипбордом включить [OSC 52](#osc52))
-    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через kovidgoyal's kitty keyboard protocol, для взаимодействия с клипбордом включить [OSC 52](#osc52))
-    + **iTerm2** (_только macOS_): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (необходим свежий far2l, подробности [выше](#iTerm2), клавиши через iTerm2 "raw keyboard" protocol, для взаимодействия с клипбордом включить [OSC 52](#osc52))
+    + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#kovidgoyal-kitty), клавиши через _kovidgoyal's kitty keyboard protocol_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
+    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через _kovidgoyal's kitty keyboard protocol_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
+    + **iTerm2** (_только macOS_): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (необходим свежий far2l, подробности [выше](#iTerm2), клавиши через _iTerm2 "raw keyboard" protocol_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
 
 * **Windows ssh-клиенты**:
-    + **putty4far2l**: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases (клавиши и буфер обмена через far2l TTY extensions support)
-    + **cyd01's KiTTY**: https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty (клавиши и буфер обмена через far2l TTY extensions support)
+    + **putty4far2l**: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases (клавиши и буфер обмена через _far2l TTY extensions support_)
+    + **cyd01's KiTTY**: https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty (клавиши и буфер обмена через _far2l TTY extensions support_)
         - выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`).
-    + **putty-nd**: https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd (клавиши и буфер обмена через far2l TTY extensions support)
+    + **putty-nd**: https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd (клавиши и буфер обмена через _far2l TTY extensions support_)
         - для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
-    + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старше конца марта 2023 года, клавиши через win32-input-mode, для взаимодействия с клипбордом включить [OSC 52](#osc52)
+    + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старше конца марта 2023 года, клавиши через _win32-input-mode_, для взаимодействия с клипбордом включить [OSC 52](#osc52)
         - присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
-    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через win32-input-mode, для взаимодействия с клипбордом включить [OSC 52](#osc52))
+    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через _win32-input-mode_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
 
 # Полезности
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а).
@@ -171,19 +171,24 @@ prompt to activate that backgrounded FAR2L instance.
 * Расположение **персональных настроек far2l** и истории
     - по умолчанию far2l работает с настройками хранящимися в `~/.config/far2l`
         - при запуске ключ `-u` позволяет указать путь к произвольному расположению настроек
-    - ныне все настройки хранятся в `.ini`-файлах (ранее настройки вслед за windows хранились в псевдореестре в каталогах `~/.config/far2l/REG`; компиляции с ключом `-DLEGACY=yes` добавляет код, который при старте far2l конвертирует настройки из REG в .ini)
-    - некоторые файлы настроек (могу отсутствовать):
-        - `settings/config.ini` — основной конфиг
-        - `palette.ini` — расцветка панелей
-        - `settings/colors.ini` — расцветка и подсветка
-        - `settings/key_macros.ini` — клавиатурные макросы
-        - `settings/user_menu.ini` — меню пользователя
-        - `settings/associations.ini` — ассоциации файлов
-        - `settings/bookmarks.ini` — закладки на каталоги для быстрого перехода по **RCtrl-0...9** или  **Ctrl-Alt-0...9**
-        - `cp` — принудительное выставление OEM и ANSI кодировок, переключаемых по **F8** для просмоторщика и редактора (подробнее [ниже](#cp))
-        - `~/.config/far2l/plugins` — настройки плагинов
+    - ныне все настройки хранятся в `.ini`-файлах <sub>(ранее настройки вслед за windows хранились в псевдореестре в каталогах `~/.config/far2l/REG`; компиляция с ключом `-DLEGACY=yes` добавляет код, который при старте far2l конвертирует настройки из REG в .ini)</sub>
+    - некоторые файлы настроек (могут отсутствовать):
+        ```
+        - settings/config.ini — основной конфиг
+        - palette.ini — расцветка панелей
+        - settings/colors.ini — расцветка и подсветка
+        - settings/key_macros.ini — клавиатурные макросы
+        - settings/user_menu.ini — меню пользователя (настраиваются через F9->Команды->Меню пользователя)
+        - settings/associations.ini — ассоциации файлов (настраиваются через F9->Команды->Ассоциации файлов)
+        - settings/bookmarks.ini — закладки на каталоги для быстрого перехода по RCtrl-0...9 или Ctrl-Alt-0...9
+                                    (настраиваются через F9->Команды->Закладки на папки)
+        - cp — принудительное выставление OEM и ANSI кодировок, переключаемых по **F8** для просмоторщика и редактора
+        - ~/.config/far2l/plugins — настройки плагинов
             - `~/.config/far2l/plugins/NetRocks/sites.cfg` — NetRocks sites
-            - `~/.config/far2l/plugins/multiarc/custom.ini` — добавление архиваторов командной строки ([инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini))
+            - `~/.config/far2l/plugins/multiarc/custom.ini` — добавление архиваторов командной строки
+        ```
+        - про `cp` подробнее [ниже](#cp)
+        - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
 
 <sub>_Note: редактировать файлы конфигов при **отключенном автосохранении** настроек в FAR'а или FAR должен быть не запущен_</sub>
 
@@ -211,15 +216,15 @@ prompt to activate that backgrounded FAR2L instance.
 
 * Особенность **вставки** в **терминалах**:
     - Есть комбинация **вставки терминала** (терминалка имитирует ввод с клавиатуры) и есть **вставка самого фара** (сам far2l делает paste). При этом комбинация вставки терминала в разных терминалах разная (и может перекрывать стандартные клавиши вставки far2l **Shift-Ins** или **Ctrl-V**).
-    - В версии без ttyx (и без включенной поддержки `OSC 52` как в far2l, так и в терминале) вставка самого фара использует его внутренний буфер, а вставка терминала — системный.
+    - В версии без ttyx (и без включенной поддержки `OSC 52` как в far2l, так и в терминале) вставка самого фара использует его **внутренний буфер**, а вставка терминала — **системный**.
 
 * **Стандартные фичи far** благополучно скрашивающие жизнь и в far2l:
-    - **скопировать кусок экрана** в буфер обмена: `Alt-Ins` ⇒ стрелками переместится к нужной позиции ⇒ выделение при помощи `Shift`-стрелки ⇒ `Enter` или `Ctrl-Ins`
+    - **скопировать кусок экрана** в буфер обмена: `Alt-Ins` ⇒ стрелками переместится к нужной позиции ⇒ выделение при помощи `Shift`-стрелки (или мышью) ⇒ `Enter` или `Ctrl-Ins`
     - **эскалация привилегий** — редактируешь конфиг в /etc, а при сохранении far2l если нужно запросит права рута (не надо заранее помнить и делать sudo).
 
 * Получить **имя/путь к файлу** с панелей:
     - вставка с **экранированием `\` в командную строку**:
-        + **Ctrl-Enter** — _имя файла_ или **Ctrl-F** — _полный путь к файлу_ из активной панели, **Ctrl-Shit-Enter** — _имя файла_ или **Ctrl-;** — _полный путь к файлу_ из пассивной панели;
+        + **Ctrl-Enter** — _имя файла_ или **Ctrl-F** — _полный путь к файлу_ из активной панели, **Ctrl-Shit-Enter** — _имя файла_ или **Ctrl-;** — _полный путь к файлу_ из пассивной панели, **Ctrl-[** и **Ctrl-]** — _полный путь к каталогу_ из левой или правой панели;
         + если в имени/пути есть пробелы, кавычки и прочие подобные символы, то они экранируются слешом `\`, т.к. в Linux (в отличии от Windows) в именах допустимы любые символы (в том числе кавычки `"`) кроме `/`;
     - копирование **в буфер обмена без экранирования обратным слешом** в far2l:
         + **Ctrl-Ins** — _имя файла_ и **Ctrl-Alt-Ins** — _полный путь файла_ с активной панели (ну а затем куда угодно можно вставить через **Shift-Ins** или **Ctrl-V**).
@@ -315,27 +320,29 @@ prompt to activate that backgrounded FAR2L instance.
     - костыль по вызову внешних программ сравнения выбранных на панелях файлов: https://github.com/elfmz/far2l/issues/1042#issuecomment-983533025
 
 * Клавиатурные макросы для урезанных клавиатур (например, в MacBookPro 13" клавиатура не имеет Ins и т.п.): https://github.com/corporateshark/far2l-macros/issues/6
-    - для маков вместо **Ins**: добавить в `~/.config/far2l/settings/key_macros.ini` следующий код
-        - использовать **пробел** (только на панелях)
-            ```
-            [KeyMacros/Shell/Space]
-            DisableOutput=0x1
-            EmptyCommandLine=0x1
-            NoSendKeysToPlugins=0x1
-            Sequence=Num0
-            ```
-        - использовать **Ctrl-T** (везде, в том числе и в меню по **F2**)
-            ```
-            [KeyMacros/Common/CtrlT]
-            DisableOutput=0x1
-            Sequence=Ins
-            ```
+
+* для маков вместо **Ins**: добавить в `~/.config/far2l/settings/key_macros.ini` следующий код
+    - вместо **Ins** использовать **пробел** (только на панелях)
+        ```
+        [KeyMacros/Shell/Space]
+        DisableOutput=0x1
+        EmptyCommandLine=0x1
+        NoSendKeysToPlugins=0x1
+        Sequence=Num0
+        ```
+    - вместо **Ins** использовать **Ctrl-T** (везде, в том числе и в меню по **F2**)
+        ```
+        [KeyMacros/Common/CtrlT]
+        DisableOutput=0x1
+        Sequence=Ins
+        ```
 
 * Добавление закладок в меню точек монтирования (дисков), которое по Alt-F1/F2: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
 
 * Костыль подсветки как выполняемых только с атрибутом X (по умолчанию также по списку расширений): https://github.com/elfmz/far2l/issues/1377#issuecomment-1304708792
 
-* Выборочный список **комбинаций клавиш** far2l (подробнее см. в far2l по **F1** в **помощи**):
+# <a name="keys"></a> Выборочный список **комбинаций клавиш** far2l
+(подробнее см. в far2l по **F1** в **помощи**)
 ```
 Везде:
 * Ctrl-Alt-Shift — Временно убрать обе панели / текущий диалог и т.п.
@@ -343,7 +350,7 @@ prompt to activate that backgrounded FAR2L instance.
 * Alt-F9 или Alt-Enter — окно во весь экран (не все терминалы поддерживают)
 * Alt-Ins — скопировать кусок экрана в буфер обмена:
     Alt-Ins ⇒ [стрелки/Home/End/PgUp/PgDown] — переместится к нужной позиции
-            ⇒ Shift-[стрелки/Home/End/PgUp/PgDown] — выделение куска экрана
+            ⇒ Shift-[стрелки/Home/End/PgUp/PgDown] (или мышью) — выделение куска экрана
             ⇒ Enter или Ctrl-Ins — копирование выделенного в буфер обмена
 * F1 — помощь
 
@@ -371,6 +378,8 @@ prompt to activate that backgrounded FAR2L instance.
 
 * Ctrl-J, Ctrl-Enter — Вставить имя файла из активной панели (с экранированием)
 * Ctrl-Shift-Enter — Вставить имя файла из пассивной панели (с экранированием)
+* Ctrl-[ и Ctrl-] — Вставить полный путь к текущему каталогу из левой или правой панели (с экранированием)
+                    [действуют также в редакторе и диалоговых окнах]
 * Ctrl-F — Вставить полное имя файла из активной панели (с экранированием)
 * Ctrl-; — Вставить полное имя файла из пассивной панели (с экранированием)
 * Ctrl-Ins — Копирование имени файла из активной панели в буфер обмена
@@ -423,6 +432,8 @@ prompt to activate that backgrounded FAR2L instance.
 * Ctrl-F5 — смена для вновь вводимых TAB режима ввода:
             либо остаются TAB, либо меняются на заданное число пробелов
             (настраиваются через Shift-F5 или F9/Alt-Shift-F9 или на основе файлов .editorconfig)
+* Ctrl-F — Вставить полное имя редактируемого файла (без экранирования)
+* Ctrl-[ и Ctrl-] — Вставить полный путь к текущему каталогу из левой или правой панели (с экранированием)
 ```
 
 # Особенности работы с portable-сборками
