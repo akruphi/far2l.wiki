@@ -184,17 +184,16 @@ prompt to activate that backgrounded FAR2L instance.
         - settings/bookmarks.ini — закладки на каталоги для быстрого перехода по RCtrl-0...9 или Ctrl-Alt-0...9
                                     (настраиваются через F9->Команды->Закладки на папки)
         - favorites — закладки в меню точек монтирования (дисков), которое по Alt-F1/F2
-        - cp — принудительное выставление OEM и ANSI кодировок, переключаемых по **F8** для просмоторщика и редактора
-        - ~/.config/far2l/plugins — настройки плагинов
-            - ~/.config/far2l/plugins/NetRocks/sites.cfg — NetRocks sites
-            - ~/.config/far2l/plugins/multiarc/custom.ini — добавление архиваторов командной строки
+        - cp — принудительное выставление OEM и ANSI кодировок, переключаемых по F8 для просмоторщика и редактора
+        - plugins — настройки плагинов
+            - plugins/NetRocks/sites.cfg — NetRocks sites
+            - plugins/multiarc/custom.ini — добавление архиваторов командной строки
         ```
         - про `favorites` см.: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
         - про `cp` подробнее [ниже](#cp)
         - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
 
 <sub>_Note: редактировать файлы конфигов при **отключенном автосохранении** настроек в FAR'а или FAR должен быть не запущен_</sub>
-
 
 
 * Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек.
@@ -219,7 +218,7 @@ prompt to activate that backgrounded FAR2L instance.
 
 * Особенность **вставки** в **терминалах**:
     - Есть комбинация **вставки терминала** (терминал имитирует ввод с клавиатуры) и есть **вставка самого фара** (сам far2l делает paste). При этом комбинация вставки терминала в разных терминалах разная (и может перекрывать стандартные клавиши вставки far2l **Shift-Ins** или **Ctrl-V**).
-    - В версии без ttyx (и без включенной поддержки `OSC 52` как в far2l, так и в терминале) вставка самого фара использует его **внутренний буфер**, а вставка терминала — **системный**.
+    - В версии без ttyx (и без включенной поддержки `OSC 52` как в far2l, так и в терминале) вставка самого фара использует его **внутренний буфер**, а вставка терминала — **системный буфер обмена**.
 
 * **Стандартные фичи far** благополучно скрашивающие жизнь и в far2l:
     - **скопировать кусок экрана** в буфер обмена: `Alt-Ins` ⇒ стрелками переместится к нужной позиции ⇒ выделение при помощи `Shift`-стрелки (или мышью) ⇒ `Enter` или `Ctrl-Ins`
@@ -330,8 +329,8 @@ prompt to activate that backgrounded FAR2L instance.
 
 * Клавиатурные макросы для урезанных клавиатур (например, в MacBookPro 13" клавиатура не имеет Ins и т.п.): https://github.com/corporateshark/far2l-macros/issues/6
 
-* для маков вместо **Ins**: добавить в `~/.config/far2l/settings/key_macros.ini` следующий код
-    - вместо **Ins** использовать **пробел** (только на панелях)
+* для маков в качестве **Ins**: добавить в `~/.config/far2l/settings/key_macros.ini` следующий код
+    - в качестве **Ins** использовать **пробел** (только на панелях)
         ```
         [KeyMacros/Shell/Space]
         DisableOutput=0x1
@@ -339,7 +338,7 @@ prompt to activate that backgrounded FAR2L instance.
         NoSendKeysToPlugins=0x1
         Sequence=Num0
         ```
-    - вместо **Ins** использовать **Ctrl-T** (везде, в том числе и в меню по **F2**)
+    - в качестве **Ins** использовать **Ctrl-T** (везде, в том числе и в меню по **F2**)
         ```
         [KeyMacros/Common/CtrlT]
         DisableOutput=0x1
