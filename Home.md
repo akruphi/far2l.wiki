@@ -44,6 +44,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
         - Обсуждение portable far2l+lua: https://github.com/shmuz/far2l/discussions/22
     + Manuals (в формате CHM): https://github.com/shmuz/far2l/tree/master/luafar/manuals
+    + Классический формат макросов far2 (из файла `~/.config/far2l/settings/key_macros.ini`) игнорируется. Работают только Lua-макросы как в far3 (лежат в `~/.config/far2l/Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2l/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
 * far 2 encyclopedia (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
     + CHM: https://github.com/elfmz/far2l/issues/1135
@@ -169,7 +170,7 @@ prompt to activate that backgrounded FAR2L instance.
     - https://habr.com/ru/post/593451/
     - https://habr.com/ru/post/524370/
 
-* Расположение **персональных настроек far2l** и истории
+* <a name="config"></a> Расположение **персональных настроек far2l** и истории
     - по умолчанию far2l работает с настройками хранящимися в `~/.config/far2l`
         - при запуске ключ `-u` позволяет указать путь к произвольному расположению настроек
     - ныне все настройки хранятся в `.ini`-файлах <sub>(ранее настройки вслед за windows хранились в псевдореестре в каталогах `~/.config/far2l/REG`; компиляция с ключом `-DLEGACY=yes` добавляет код, который при старте far2l конвертирует настройки из REG в .ini)</sub>
@@ -178,7 +179,7 @@ prompt to activate that backgrounded FAR2L instance.
         - settings/config.ini — основной конфиг
         - palette.ini — расцветка панелей
         - settings/colors.ini — расцветка и подсветка
-        - settings/key_macros.ini — клавиатурные макросы
+        - settings/key_macros.ini — клавиатурные макросы [только для версии от elfmz]
         - settings/user_menu.ini — меню пользователя (настраиваются через F9->Команды->Меню пользователя)
         - settings/associations.ini — ассоциации файлов (настраиваются через F9->Команды->Ассоциации файлов)
         - settings/bookmarks.ini — закладки на каталоги для быстрого перехода по RCtrl-0...9 или Ctrl-Alt-0...9
@@ -192,6 +193,7 @@ prompt to activate that backgrounded FAR2L instance.
         - про `favorites` см.: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
         - про `cp` подробнее [ниже](#cp)
         - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
+        - в форке far2l-lua классический формат макросов far2 (из файла `settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3 (лежат в `Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2l/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
 <sub>_Note: редактировать файлы конфигов при **отключенном автосохранении** настроек в FAR'а или FAR должен быть не запущен_</sub>
 
