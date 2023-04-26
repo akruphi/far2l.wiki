@@ -37,6 +37,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
     + Про Python plugins: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 & https://github.com/elfmz/far2l/issues/1261 (far2l должен быть собран с опцией `-DPYTHON=yes`)
+        - про python-плагин для доступ к андроиду из фара: https://github.com/elfmz/far2l/issues/1207#issuecomment-1523735293
 
 * Форк с поддержкой Lua-плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2l
     + Плагины и макросы для Lua-форка: https://github.com/shmuz/LuaFAR-2L
@@ -193,7 +194,7 @@ prompt to activate that backgrounded FAR2L instance.
         - про `favorites` см.: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
         - про `cp` подробнее [ниже](#cp)
         - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
-        - в форке far2l-lua классический формат макросов far2 (из файла `settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3 (лежат в `Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2l/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
+        - в shmuz форке far2l-lua классический формат макросов far2 (из файла `settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3 (лежат в `Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2l/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
 <sub>_Note: редактировать файлы конфигов при **отключенном автосохранении** настроек в FAR'а или FAR должен быть не запущен_</sub>
 
