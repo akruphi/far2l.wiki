@@ -185,7 +185,8 @@ prompt to activate that backgrounded FAR2L instance.
         - palette.ini — расцветка панелей
         - settings/colors.ini — расцветка и подсветка
         - settings/key_macros.ini — клавиатурные макросы [только для версии от elfmz]
-        - settings/user_menu.ini — меню пользователя (настраиваются через F9->Команды->Меню пользователя)
+        - settings/user_menu.ini — меню пользователя (настраиваются через F9->Команды->Меню пользователя;
+                                                      формат отличается от FarMenu.ini из windows-версий)
         - settings/associations.ini — ассоциации файлов (настраиваются через F9->Команды->Ассоциации файлов)
         - settings/bookmarks.ini — закладки на каталоги для быстрого перехода по RCtrl-0...9 или Ctrl-Alt-0...9
                                     (настраиваются через F9->Команды->Закладки на папки)
@@ -195,6 +196,7 @@ prompt to activate that backgrounded FAR2L instance.
             - plugins/NetRocks/sites.cfg — NetRocks sites
             - plugins/multiarc/custom.ini — добавление архиваторов командной строки
         ```
+        - про формат ini-файлов: https://github.com/elfmz/far2l/wiki/INI-files-format
         - про `favorites` см.: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
         - про `cp` подробнее [ниже](#cp)
         - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
