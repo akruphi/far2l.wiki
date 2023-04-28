@@ -21,7 +21,7 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 _Особенность сборок под macOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTYXi — наиболее "жирный" вариант, потому что требует иксы._
 
 # Источники far2l
-* Основной проект от elfmz: https://github.com/elfmz/far2l
+* **far2l** — основной проект от elfmz: https://github.com/elfmz/far2l
     + PPA (_обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
     + Fedora and CentOS packages: https://copr.fedorainfracloud.org/coprs/polter/far2l
     + Portable сборка: https://github.com/unxed/far2l-deb/tree/master/portable
@@ -39,17 +39,17 @@ _Особенность сборок под macOS (спасибо за уточ�
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
     + Про Python plugins: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 & https://github.com/elfmz/far2l/issues/1261 (far2l должен быть собран с опцией `-DPYTHON=yes`)
         - про python-плагин для доступ к андроиду из фара: https://github.com/elfmz/far2l/issues/1207#issuecomment-1523735293
-    + Разные полезные плагины/макросы:
+    + Разные полезные макросы/плагины:
         - Far2l net interfaces configuration plugin: https://github.com/VPROFi/netcfgplugin
         - Set of scripts for EXIF timestamps manipulation: https://github.com/russiandesman/exif-tools
 
-* Форк с поддержкой Lua-плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2l
-    + Плагины и макросы для Lua-форка: https://github.com/shmuz/LuaFAR-2L
+* **far2m** — форк с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
+    + Макросы и плагины для Lua-форка: https://github.com/shmuz/LuaFAR-2L
     + PPA: https://launchpad.net/~far2l-team/+archive/ubuntu/lua
     + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
-        - Обсуждение portable far2l+lua: https://github.com/shmuz/far2l/discussions/22
-    + Manuals (в формате CHM): https://github.com/shmuz/far2l/tree/master/luafar/manuals
-    + Классический формат макросов far2 (из файла `~/.config/far2l/settings/key_macros.ini`) игнорируется. Работают только Lua-макросы как в far3 (лежат в `~/.config/far2l/Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2l/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
+        - Обсуждение portable far2l+lua: https://github.com/shmuz/far2m/discussions/22
+    + Manuals (в формате CHM): https://github.com/shmuz/far2m/tree/master/luafar/manuals
+    + Классический формат макросов far2 (из файла `~/.config/far2m/settings/key_macros.ini`) игнорируется. Работают только Lua-макросы как в far3 (лежат в `~/.config/far2m/Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
 * far 2 encyclopedia (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
     + CHM: https://github.com/elfmz/far2l/issues/1135
@@ -200,7 +200,7 @@ prompt to activate that backgrounded FAR2L instance.
         - про `favorites` см.: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
         - про `cp` подробнее [ниже](#cp)
         - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
-        - в shmuz форке far2l-lua классический формат макросов far2 (из файла `settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3 (лежат в `Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2l/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
+        - в shmuz форке far2m классический формат макросов far2 (из файла `settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3 (лежат в `Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
 <sub>_Note: редактировать файлы конфигов при **отключенном автосохранении** настроек в FAR'а или FAR должен быть не запущен_</sub>
 
@@ -269,7 +269,7 @@ prompt to activate that backgrounded FAR2L instance.
     - нюанс: `mc` не использует при вызове редактора ключ `-e` и в итоге просто запускает фар (возможно есть и другие такие исключения), поэтому на far2l можно сделать симлинк с именем `far2ledit`, и прописывать в переменной его, так он будет работать редактором без дополнительных ключей (при сборке или установке far2l из пакетов симлинк `far2ledit` автоматически не создаётся).
 
 * <a name="cp"></a> **Выбор кодовых страниц по F8 в редакторе и просмоторщике**. Переключаемые по F8 OEM и ANSI кодовые страницы определяются на основе файла `~/.config/far2l/cp` (первая строка — OEM, вторая — ANSI) или, при его отсутствии, переменной среды `LC_CTYPE` (см. `DeduceCodepages()` в [WinPort/src/APIStringCodepages.cpp](https://github.com/elfmz/far2l/tree/master/WinPort/src/APIStringCodepages.cpp))
-    - Способ 1: согласно https://github.com/shmuz/far2l/issues/16#issuecomment-1351763055 
+    - Способ 1: согласно https://github.com/shmuz/far2m/issues/16#issuecomment-1351763055
         > Создайте файл `~/.config/far2l/cp`, в нём поместите 2 строчки:
         > `866`
         > `1251`
