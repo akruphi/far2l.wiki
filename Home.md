@@ -13,9 +13,10 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 При сборке вручную `-DUSEWX=no` отключает сборку GUI бекенда. Если wxWidgets не установлены, тоже будет собираться без него. Будет ли собираться модуль TTYXi, зависит от наличия в системе пакетов libx11-dev и libxi-dev. TTY версия собирается всегда. Подробности: https://github.com/elfmz/far2l#additional-build-configuration-options
 
 При установке из [PPA](https://launchpad.net/~far2l-team) пакеты называются так:
-* **far2l-gui** — отдельно бекенд GUI;
-* **far2l-ttyx** — отдельно бекенд TTYXi;
-* **far2l** — базовая версия, только TTY бекенд.
+* **far2l** — базовая версия, только TTY бекенд;
+* **far2l-gui** — отдельно бекенд GUI (_ставить в довесок поверх базовой far2l_);
+* **far2l-ttyx** — отдельно бекенд TTYXi (_ставить в довесок поверх базовой far2l_);
+* **far2l-tiny** — compact version (no GUI, no plugins, no manuals, only English).
 
 _Особенность сборок под macOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTYXi — наиболее "жирный" вариант, потому что требует иксы._
 
@@ -38,6 +39,9 @@ _Особенность сборок под macOS (спасибо за уточ�
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
     + Про Python plugins: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 & https://github.com/elfmz/far2l/issues/1261 (far2l должен быть собран с опцией `-DPYTHON=yes`)
         - про python-плагин для доступ к андроиду из фара: https://github.com/elfmz/far2l/issues/1207#issuecomment-1523735293
+    + Разные полезные плагины/макросы:
+        - Far2l net interfaces configuration plugin: https://github.com/VPROFi/netcfgplugin
+        - Set of scripts for EXIF timestamps manipulation: https://github.com/russiandesman/exif-tools
 
 * Форк с поддержкой Lua-плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2l
     + Плагины и макросы для Lua-форка: https://github.com/shmuz/LuaFAR-2L
@@ -49,7 +53,7 @@ _Особенность сборок под macOS (спасибо за уточ�
 
 * far 2 encyclopedia (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
     + CHM: https://github.com/elfmz/far2l/issues/1135
-    + online (более свежий раздел с макросами): https://api.farmanager.com/ru/macro/
+    + Online (более свежий раздел с макросами): https://api.farmanager.com/ru/macro/
 
 <sub>_Note: смотреть CHM в Linux, например, через [xCHM](https://github.com/rzvncj/xCHM) (наиболее корректно) или через [Okular](https://ru.wikipedia.org/wiki/Okular) — просмотр CHM как подряд идущих страниц, но возможны сбои рендеринга текста ссылок и области щелчка по ним._</sub>
 
@@ -77,10 +81,10 @@ _Особенность сборок под macOS (спасибо за уточ�
     + <a name="wezterm-keys"></a> чтобы https://github.com/wez/wezterm не перехватывал **Ctrl/Shift-PgUp/PgDn** и **Ctrl-Shift-стрелки**, в `~/.wezterm.lua` (согласно [faq](https://wezfurlong.org/wezterm/config/keys.html)) допишите
         ```
         config.keys = {
-          {key = 'PageUp',     mods = 'CTRL',  action = wezterm.action.DisableDefaultAssignment },
-          {key = 'PageDown',   mods = 'CTRL',  action = wezterm.action.DisableDefaultAssignment },
-          {key = 'PageUp',     mods = 'SHIFT', action = wezterm.action.DisableDefaultAssignment },
-          {key = 'PageDown',   mods = 'SHIFT', action = wezterm.action.DisableDefaultAssignment },
+          {key = 'PageUp',     mods = 'CTRL',  action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'PageDown',   mods = 'CTRL',  action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'PageUp',     mods = 'SHIFT', action = wezterm.action.DisableDefaultAssignment,},
+          {key = 'PageDown',   mods = 'SHIFT', action = wezterm.action.DisableDefaultAssignment,},
           {key = 'LeftArrow',  mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
           {key = 'RightArrow', mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
           {key = 'UpArrow',    mods = 'SHIFT|CTRL', action = wezterm.action.DisableDefaultAssignment,},
