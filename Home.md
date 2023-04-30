@@ -43,7 +43,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Разные полезные макросы/плагины:
         - Far2l net interfaces configuration plugin (**netcfg**): https://github.com/VPROFi/netcfgplugin (не входит в far2l от elfmz, может быть собран отдельно и положен в каталог плагинов установленного far2l `/usr/lib/far2l/Plugins` или добавлен в исходные коды и собран сразу вместе с far2l)
         - Set of scripts for EXIF timestamps manipulation: https://github.com/russiandesman/exif-tools (не входит в far2l от elfmz, ставится отдельно + прописывается вызов через [user_menu.ini](https://github.com/russiandesman/exif-tools/blob/master/FAR_menuconfigs/Linux/user_menu.ini))
-    + Wiki с разными полезностями: https://github.com/shmuz/far2l/wiki
+    + Wiki с разными полезностями: https://github.com/elfmz/far2l/wiki
 
 * **far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
     + Макросы и плагины для Lua-форка: https://github.com/shmuz/LuaFAR-2M
