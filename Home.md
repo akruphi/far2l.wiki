@@ -43,6 +43,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Разные полезные макросы/плагины:
         - Far2l net interfaces configuration plugin (**netcfg**): https://github.com/VPROFi/netcfgplugin (не входит в far2l от elfmz, может быть собран отдельно и положен в каталог плагинов установленного far2l `/usr/lib/far2l/Plugins` или добавлен в исходные коды и собран сразу вместе с far2l)
         - Set of scripts for EXIF timestamps manipulation: https://github.com/russiandesman/exif-tools (не входит в far2l от elfmz, ставится отдельно + прописывается вызов через [user_menu.ini](https://github.com/russiandesman/exif-tools/blob/master/FAR_menuconfigs/Linux/user_menu.ini))
+    + Wiki с разными полезностями: https://github.com/shmuz/far2l/wiki
 
 * **far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
     + Макросы и плагины для Lua-форка: https://github.com/shmuz/LuaFAR-2M
@@ -50,6 +51,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
         - Обсуждение portable far2m (far2l+lua): https://github.com/shmuz/far2m/discussions/22
     + Manuals (в формате CHM): https://github.com/shmuz/far2m/tree/master/luafar/manuals
+    + Wiki с разными полезностями: https://github.com/shmuz/far2m/wiki
     + Классический формат макросов far2 (из файла `~/.config/far2m/settings/key_macros.ini`) игнорируется. Работают только Lua-макросы как в far3 (лежат в `~/.config/far2m/Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
 * far 2 encyclopedia (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
