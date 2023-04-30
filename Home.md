@@ -8,21 +8,21 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 * **TTYXi** — работает в консоли, зависимости буквально от пары иксовых либ (для поддержки всех-всех сочетаний клавиш и буфера обмена), почти идеальный UX;
 * **TTY** — чистая консоль, никаких иксовых зависимостей, UX с некоторыми ограничениями (теперь полноценно работает при запуске в соответствующих [эмуляторах терминалов](#tty-terminals), используя их расширенные возможности передачи клавиш).
 
-В [дебиан](https://packages.debian.org/unstable/utils/far2l) и в [portable](https://github.com/unxed/far2l-deb/tree/master/portable) пошёл вариант **TTYXi**.
+В [Debian](https://packages.debian.org/unstable/utils/far2l) и в [portable](https://github.com/unxed/far2l-deb/tree/master/portable) пошёл вариант **TTYXi**.
 
 При сборке вручную `-DUSEWX=no` отключает сборку GUI бекенда. Если wxWidgets не установлены, тоже будет собираться без него. Будет ли собираться модуль TTYXi, зависит от наличия в системе пакетов libx11-dev и libxi-dev. TTY версия собирается всегда. Подробности: https://github.com/elfmz/far2l#additional-build-configuration-options
 
-При установке из [PPA](https://launchpad.net/~far2l-team) пакеты называются так:
+_Особенность сборок под macOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTYXi — наиболее "жирный" вариант, потому что требует иксы._
+
+При установке из [PPA](https://launchpad.net/~far2l-team) (deb-пакеты для семейства Ubuntu) пакеты называются так:
 * **far2l** — базовая версия, только TTY бекенд;
 * **far2l-gui** — отдельно бекенд GUI (_ставить в довесок поверх базовой far2l_);
 * **far2l-ttyx** — отдельно бекенд TTYXi (_ставить в довесок поверх базовой far2l_);
 * **far2l-tiny** — compact version (no GUI, no plugins, no manuals, only English).
 
-_Особенность сборок под macOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTYXi — наиболее "жирный" вариант, потому что требует иксы._
-
 # Источники far2l
 * **far2l** — основной проект от elfmz: https://github.com/elfmz/far2l
-    + PPA (_обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
+    + PPA (deb-пакеты для семейства Ubuntu, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
     + Fedora and CentOS packages: https://copr.fedorainfracloud.org/coprs/polter/far2l
     + Portable сборка: https://github.com/unxed/far2l-deb/tree/master/portable
         - по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
@@ -37,17 +37,18 @@ _Особенность сборок под macOS (спасибо за уточ�
     + macOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
-    + Про Python plugins: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 & https://github.com/elfmz/far2l/issues/1261 (far2l должен быть собран с опцией `-DPYTHON=yes`)
-        - про python-плагин для доступ к андроиду из фара: https://github.com/elfmz/far2l/issues/1207#issuecomment-1523735293
+    + Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 & https://github.com/elfmz/far2l/issues/1261 (входят в far2l от elfmz, но far2l должен быть собран с опцией `-DPYTHON=yes`)
+        - про python-плагин **uadb** для доступа к андроиду из фара: https://github.com/elfmz/far2l/issues/1207#issuecomment-1523735293
+        - про python-плагин **udocker** для доступа к docker из фара: https://github.com/elfmz/far2l/issues/1500#issuecomment-1528872903
     + Разные полезные макросы/плагины:
-        - Far2l net interfaces configuration plugin: https://github.com/VPROFi/netcfgplugin
-        - Set of scripts for EXIF timestamps manipulation: https://github.com/russiandesman/exif-tools
+        - Far2l net interfaces configuration plugin (**netcfg**): https://github.com/VPROFi/netcfgplugin (не входит в far2l от elfmz, может быть собран отдельно и положен в каталог плагинов установленного far2l `/usr/lib/far2l/Plugins` или добавлен в исходные коды и собран сразу вместе с far2l)
+        - Set of scripts for EXIF timestamps manipulation: https://github.com/russiandesman/exif-tools (не входит в far2l от elfmz, ставится отдельно + прописывается вызов через [user_menu.ini](https://github.com/russiandesman/exif-tools/blob/master/FAR_menuconfigs/Linux/user_menu.ini))
 
-* **far2m** — форк с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
+* **far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
     + Макросы и плагины для Lua-форка: https://github.com/shmuz/LuaFAR-2L
     + PPA: https://launchpad.net/~far2l-team/+archive/ubuntu/lua
     + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
-        - Обсуждение portable far2l+lua: https://github.com/shmuz/far2m/discussions/22
+        - Обсуждение portable far2m (far2l+lua): https://github.com/shmuz/far2m/discussions/22
     + Manuals (в формате CHM): https://github.com/shmuz/far2m/tree/master/luafar/manuals
     + Классический формат макросов far2 (из файла `~/.config/far2m/settings/key_macros.ini`) игнорируется. Работают только Lua-макросы как в far3 (лежат в `~/.config/far2m/Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
@@ -109,24 +110,24 @@ _Особенность сборок под macOS (спасибо за уточ�
         - после Paste режим расширенной поддержки клавиатуры включается не сразу, а после **первого нажатия** любой кнопки из тех, что работают в **классическом терминальном режиме**.
 
 # Дистанционный доступ к far2l на удаленном компьютере (ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l)
-При **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения** (поведение изменяется ключами запуска `--immortal` и `--mortal`), и при последующем запуске far2l найдёт предыдущий запущенный и попробует **восстановиться**. В случае если переподключение с нового ip, а серверный sshd ещё довольно долго ждёт переподключения с того же ip и far2l не подхватывается, то следующим [скриптом](https://stackoverflow.com/a/66233757/1020550) можно грохнуть все сеансы кроме текущего, после чего старый far2l подхватывается уже нормально:
-```
-#!/bin/bash
-current=$(tty | cut -d/ -f3-)
-all=$(ps -A -o tty | grep pts/ | grep -v $current)
-for i in $all ; do
-    pkill -9 -t $i
-done
-```
+* При **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения** (поведение изменяется ключами запуска `--immortal` и `--mortal`), и при последующем запуске far2l найдёт предыдущий запущенный и попробует **восстановиться**. В случае если переподключение с нового ip, а серверный sshd ещё довольно долго ждёт переподключения с того же ip и far2l не подхватывается, то следующим [скриптом](https://stackoverflow.com/a/66233757/1020550) можно грохнуть все сеансы кроме текущего, после чего старый far2l подхватывается уже нормально:
+    ```
+    #!/bin/bash
+    current=$(tty | cut -d/ -f3-)
+    all=$(ps -A -o tty | grep pts/ | grep -v $current)
+    for i in $all ; do
+        pkill -9 -t $i
+    done
+    ```
 
-Для передачи расширенных сочетаний клавиш на запущенный на удалённом компьютере far2l необходимо инициировать соединение из умеющих это клиентов.
+* Для передачи на запущенный на удалённом компьютере far2l **расширенных сочетаний клавиш** и **буфера обмена** необходимо инициировать соединение из **умеющих это клиентов**.
 
-* Из **Linux** / ***BSD** / **macOS** для подключения к удалённому компьютеру:
+    * Из **Linux** / ***BSD** / **macOS** для подключения к удалённому компьютеру:
 
-    + Встроенный **терминал far2l-gui** (клавиши и буфер обмена через _far2l TTY extensions support_):
-        + запускаем графический `far2l`, внутри него делаем `ssh example.com` (лучше из NetRocks plugin, но можно и просто в командной строке), там запускаем удаленный `far2l` в консольном режиме
-        + выдержка из помощи far2l по F1 раздел _Режимы интерфейса_ / _UI backends_:
-            > Если вы хотите запустить far2l удаленно с максимальным удобством, то рекомендуется либо запустить
+        + Встроенный **терминал far2l-gui** (клавиши и буфер обмена через _far2l TTY extensions support_):
+            - запускаем графический `far2l`, внутри него делаем `ssh example.com` (лучше из NetRocks plugin, но можно и просто в командной строке), там запускаем удаленный `far2l` в консольном режиме
+            - выдержка из помощи far2l по F1 раздел _Режимы интерфейса_ / _UI backends_:
+                > Если вы хотите запустить far2l удаленно с максимальным удобством, то рекомендуется либо запустить
 его из сессии подключения NetRocks, что позволяет использовать TTY|F режим. Если же это невозможно -
 рекомендуется запускать far2l в SSH сессии с включенным доверенным форвардингом протокола X11 и
 сжатием (ssh -Y -C ...) что позволяет использовать режим TTY|Xi или хотябы TTY|X. При этом крайне не
@@ -135,8 +136,8 @@ done
 прослушивания ваших клавиатурных нажатий, копирования содержимого буфера обмена и скриншотов окон.
 Таким образом, TTY|F режим является единственным безопасным методом удаленного запуска far2l на не
 доверенном сервере с поддержкой всех привычных клавиатурных сочетаний и прочих удобств.
-        + выдержка из помощи far2l по F1 _NetRocks plugin_ раздел _Command line and remote FAR2L_:
-            > When entering commands in command line when panel displays usual files list you can open connection
+            - выдержка из помощи far2l по F1 _NetRocks plugin_ раздел _Command line and remote FAR2L_:
+                > When entering commands in command line when panel displays usual files list you can open connection
 by typing NetRocks-supported protocol URL, like sftp://192.168.1.15 or alternatively you can open
 preconfigured site by invoking its name between triangle brackets and prefixed with net: prefix,
 like: net:<SITE>
@@ -151,19 +152,19 @@ suddenly drops - remote work will not be killed instantly, since remote terminal
 remain alive and active in background and next time you will reconnect and re-launch far2l - it will
 prompt to activate that backgrounded FAR2L instance.
 
-    + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#kovidgoyal-kitty), клавиши через _kovidgoyal's kitty keyboard protocol_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
-    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через _kovidgoyal's kitty keyboard protocol_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
-    + **iTerm2** (_только macOS_): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (необходим свежий far2l, подробности [выше](#iTerm2), клавиши через _iTerm2 "raw keyboard" protocol_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
+        + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#kovidgoyal-kitty), клавиши через _kovidgoyal's kitty keyboard protocol_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
+        + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через _kovidgoyal's kitty keyboard protocol_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
+        + **iTerm2** (_только macOS_): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (необходим свежий far2l, подробности [выше](#iTerm2), клавиши через _iTerm2 "raw keyboard" protocol_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
 
-* **Windows ssh-клиенты**:
-    + **putty4far2l**: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases (клавиши и буфер обмена через _far2l TTY extensions support_)
-    + **cyd01's KiTTY**: https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty (клавиши и буфер обмена через _far2l TTY extensions support_)
-        - выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`).
-    + **putty-nd**: https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd (клавиши и буфер обмена через _far2l TTY extensions support_)
-        - для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
-    + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старше конца марта 2023 года, клавиши через _win32-input-mode_, для взаимодействия с клипбордом включить [OSC 52](#osc52)
-        - присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
-    + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через _win32-input-mode_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
+    * **Windows ssh-клиенты**:
+        + **putty4far2l**: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases (клавиши и буфер обмена через _far2l TTY extensions support_)
+        + **cyd01's KiTTY**: https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty (клавиши и буфер обмена через _far2l TTY extensions support_)
+            - выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`).
+        + **putty-nd**: https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd (клавиши и буфер обмена через _far2l TTY extensions support_)
+            - для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
+        + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старше конца марта 2023 года, клавиши через _win32-input-mode_, для взаимодействия с клипбордом включить [OSC 52](#osc52)
+            - присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
+        + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через _win32-input-mode_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
 
 # Полезности
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а).
@@ -205,7 +206,7 @@ prompt to activate that backgrounded FAR2L instance.
 <sub>_Note: редактировать файлы конфигов при **отключенном автосохранении** настроек в FAR'а или FAR должен быть не запущен_</sub>
 
 
-* Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек.
+* <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек.
     - При переключении языка по **Ctrl-Shift** может не работать пометка в редакторе по словам из-за перехвата оболочкой.
     - **Alt-F1** в GNOME открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
     - На внешних клавиатурах macOS меняет местами **Alt** и **Win** (считая что ближняя к пробелу клавиша слева — это **Command**, как на клавиатуре макбука).
@@ -218,14 +219,19 @@ prompt to activate that backgrounded FAR2L instance.
         Если строки не удалить, а только снять с них галки в xfce4-keyboard-settings - счастья не будет.
         ```
 
-*  **Эмуляторы терминалов** также часто не передают запущенным в них консольным приложениям часть комбинаций клавиш, или не различают нажатие различных комбинаций модификаторов (Ctrl, Alt и т.п.).
+* <a name="keysterms"></a>**Эмуляторы терминалов** также часто не передают запущенным в них консольным приложениям часть комбинаций клавиш, или не различают нажатие различных комбинаций модификаторов (Ctrl, Alt и т.п.).
     - стандартный **gnome-terminal** в Ubuntu перехватывает **F10** (настраивается 
 ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png)
  ⇒ Preferences ⇒ General: Uncheck "`Enable the accelerator key (F10 by default)`"), остальные комбинации клавиш настраиваются ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png) ⇒ Preferences ⇒ Shortcuts.
     - про **kovidgoyal's kitty** [см. выше](#kovidgoyal-kitty-keys)
     - про **wezterm** [см. выше](#wezterm-keys)
 
-* Особенность **вставки** в **терминалах**:
+* <a name="wayland"></a>Для адекватной работы в **Wayland** (и в **Win11 wslg**) запускать в режиме [xWayland](https://wiki.archlinux.org/title/Wayland_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)#XWayland), указав переменную среды `GDK_BACKEND=x11`, т.к. _far2l (режимы gui и ttyxi) использует возможности X11 для работы с буфером обмена и получения расширенных сочетаний клавиш, которые в таком виде ограничены или недоступны в чистом wayland'е_:
+    - запуск из консоли: `GDK_BACKEND=x11 far2l`;
+    - внутри ярлыка `/usr/share/applications/far2l.desktop` заменить `Exec=far2l` на `Exec=env GDK_BACKEND=x11 far2l`
+    - подробности: https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658
+
+* <a name="termpaste"></a>Особенность **вставки** в **терминалах**:
     - Есть комбинация **вставки терминала** (терминал имитирует ввод с клавиатуры) и есть **вставка самого фара** (сам far2l делает paste). При этом комбинация вставки терминала в разных терминалах разная (и может перекрывать стандартные клавиши вставки far2l **Shift-Ins** или **Ctrl-V**).
     - В версии без ttyx (и без включенной поддержки `OSC 52` как в far2l, так и в терминале) вставка самого фара использует его **внутренний буфер**, а вставка терминала — **системный буфер обмена**.
 
