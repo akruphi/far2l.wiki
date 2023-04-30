@@ -45,7 +45,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         - Set of scripts for EXIF timestamps manipulation: https://github.com/russiandesman/exif-tools (не входит в far2l от elfmz, ставится отдельно + прописывается вызов через [user_menu.ini](https://github.com/russiandesman/exif-tools/blob/master/FAR_menuconfigs/Linux/user_menu.ini))
 
 * **far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
-    + Макросы и плагины для Lua-форка: https://github.com/shmuz/LuaFAR-2L
+    + Макросы и плагины для Lua-форка: https://github.com/shmuz/LuaFAR-2M
     + PPA: https://launchpad.net/~far2l-team/+archive/ubuntu/lua
     + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
         - Обсуждение portable far2m (far2l+lua): https://github.com/shmuz/far2m/discussions/22
@@ -218,6 +218,7 @@ prompt to activate that backgrounded FAR2L instance.
         После этого вернутся Ctrl+F7 и прочие мелкие радости.
         Если строки не удалить, а только снять с них галки в xfce4-keyboard-settings - счастья не будет.
         ```
+    - Комбинация записи макроса **Ctrl-.** с недавнего времени перехватывается ([подробности](https://askubuntu.com/questions/1372781/new-ctrl-period-key-sequence-default-in-21-10)), но т.к. на русской раскладке точка на другой клавише, то на русскуй запуск записи макроса отрабатывает (начало записи макроса по **Ctrl-.**; то, что запись макроса идёт, видно по букве **R** в верхнем левом углу; окончание записи макроса по **Ctrl-.** и затем ввод комбинации клавиш, навешваемой на запуск макроса).
 
 * <a name="keysterms"></a>**Эмуляторы терминалов** также часто не передают запущенным в них консольным приложениям часть комбинаций клавиш, или не различают нажатие различных комбинаций модификаторов (Ctrl, Alt и т.п.).
     - стандартный **gnome-terminal** в Ubuntu перехватывает **F10** (настраивается 
