@@ -246,18 +246,28 @@ prompt to activate that backgrounded FAR2L instance.
     - копирование **в буфер обмена без экранирования обратным слешом** в far2l:
         + **Ctrl-Ins** — _имя файла_ и **Ctrl-Alt-Ins** — _полный путь файла_ с активной панели (ну а затем куда угодно можно вставить через **Shift-Ins** или **Ctrl-V**).
 
-* **Ctrl-Alt-F** — в истории (команд, папок, просмотра/редактирования файлов), пользовательском меню, меню выбора точек монтирования и т.п. — переключение в режим _быстрой фильтрации_, т.е. показывать только пункты, содержащие вводимый текст (_после включения режима фильтра в меню клавиши перестают выбирать пункты по выставленным hotkeys_).
+* <a name="filter"></a>**Ctrl-Alt-F** — в истории (команд, папок, просмотра/редактирования файлов), пользовательском меню, меню выбора точек монтирования и т.п. — переключение в режим _быстрой фильтрации_, т.е. показывать только пункты, содержащие вводимый текст (_после включения режима фильтра в меню клавиши перестают выбирать пункты по выставленным hotkeys_).
     - для автоматического включения фильтрации в истории команд, папок, просмотра/редактирования файлов можно использовать следующие макросы (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)):
-        ```
-        [KeyMacros/Shell/AltF8]
-        Sequence=AltF8 CtrlAltF
+        + классические макросы для  far2l (класть в `~/.config/far2lsettings/key_macros.ini`):
+            ```
+            [KeyMacros/Shell/AltF8]
+            Sequence=AltF8 CtrlAltF
 
-        [KeyMacros/Shell/AltF11]
-        Sequence=AltF11 CtrlAltF
+            [KeyMacros/Shell/AltF11]
+            Sequence=AltF11 CtrlAltF
 
-        [KeyMacros/Shell/AltF12]
-        Sequence=AltF12 CtrlAltF
-        ```
+            [KeyMacros/Shell/AltF12]
+            Sequence=AltF12 CtrlAltF
+            ```
+        + lua-макросы для far2m (класть в `~/.config/far2m/Macros/scripts`):
+            ```
+            Macro { description="Turn filter on in command/view/edit/folders histories";
+              area="Shell Info Tree"; key="AltF8 AltF11 AltF12";
+              action = function()
+                Keys(mf.akey(1,1).." CtrlAltF")
+              end;
+            }
+            ```
 
 * **Запуск из консоли**:
     - `far2l` — если установлен far2l-gui, то даже при запуске из эмулятора-терминала в графической среде запустится wx-версия;
