@@ -202,6 +202,7 @@ prompt to activate that backgrounded FAR2L instance.
         - про формат ini-файлов: https://github.com/elfmz/far2l/wiki/INI-files-format
         - про `favorites` см.: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
         - про `cp` подробнее [ниже](#cp)
+        - про `plugins/NetRocks/sites.cfg` см.: https://github.com/elfmz/far2l/issues/874#issuecomment-758384645
         - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
         - в shmuz форке far2m классический формат макросов far2 (из файла `settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3 (лежат в `Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
@@ -209,7 +210,7 @@ prompt to activate that backgrounded FAR2L instance.
 
 
 * <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек.
-    - При переключении языка по **Ctrl-Shift** может не работать пометка в редакторе по словам из-за перехвата оболочкой.
+    - При переключении языка по **Ctrl-Shift** из-за перехвата оболочкой могут не работать все комбинации с ней (**Ctrl-Shift-стрелки** — пометка в редакторе по словам,  **Ctrl-Shift-PgDn** — переход на symlink и т.п.).
     - **Alt-F1** в GNOME открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
     - На внешних клавиатурах macOS меняет местами **Alt** и **Win** (считая что ближняя к пробелу клавиша слева — это **Command**, как на клавиатуре макбука).
     - В Xfce очень нетривиально привязки кнопок отключаются, в гуевом туле натыкиваешь, а все равно не работает, лечится конфигом; выдержка из https://russiandesman.dreamwidth.org/2742.html про кейбайндинги:
@@ -220,7 +221,7 @@ prompt to activate that backgrounded FAR2L instance.
         После этого вернутся Ctrl+F7 и прочие мелкие радости.
         Если строки не удалить, а только снять с них галки в xfce4-keyboard-settings - счастья не будет.
         ```
-    - Комбинация записи макроса **Ctrl-.** с 2021 перехватывается оболочкой ([подробности](https://askubuntu.com/questions/1372781/new-ctrl-period-key-sequence-default-in-21-10)), но т.к. на русской раскладке точка на другой клавише, то на русской запуск записи макроса отрабатывает (начало записи макроса по **Ctrl-.**; то, что запись макроса идёт, видно по букве **R** в верхнем левом углу; окончание записи макроса по **Ctrl-.** и затем ввод комбинации клавиш, навешиваемой на запуск макроса).
+    - Комбинация записи макроса **Ctrl-.** с 2021 перехватывается оболочкой ([подробности и вариант отключения](https://askubuntu.com/questions/1372781/new-ctrl-period-key-sequence-default-in-21-10)), но т.к. на русской раскладке точка на другой клавише, то на русской запуск записи макроса отрабатывает (начало записи макроса по **Ctrl-.**; то, что запись макроса идёт, видно по букве **R** в верхнем левом углу; окончание записи макроса по **Ctrl-.** и затем ввод комбинации клавиш, навешиваемой на запуск макроса).
 
 * <a name="keysterms"></a>**Эмуляторы терминалов** также часто не передают запущенным в них консольным приложениям часть комбинаций клавиш, или не различают нажатие различных комбинаций модификаторов (Ctrl, Alt и т.п.).
     - стандартный **gnome-terminal** в Ubuntu перехватывает **F10** (настраивается 
