@@ -353,6 +353,11 @@ prompt to activate that backgrounded FAR2L instance.
     - в far2l история работает как [bash `$HISTCONTROL`](https://blog.programs74.ru/configure-history-in-linux/) с опциями `ignoredups` (не сохранять дубликаты подряд) и `erasedups` (вообще удалять дубликаты из истории);
     - для работы как `ignorespace` (начинающееся с пробела не попадает в историю) допишите `;" *"` в **F9⇒Параметры⇒Настройки автозавершения** ([источник](https://github.com/elfmz/far2l/issues/1626#issuecomment-1519181941))
 
+* <a name="PCRE"></a>Использование **регулярных выражений** ([PCRE](https://www.opennet.ru/base/dev/pcre_perl_intro.txt.html)) в группах файловых масок (доступны везде, где маски, в том числе и поиске файлов по **Alt-F7**): начиная с [#1395](https://github.com/elfmz/far2l/pull/1395) в группах файловых масок корректно работают регулярные выражения. Пример использования регистронезависимого расширения для картинок:
+
+    ![изображение](https://user-images.githubusercontent.com/92621645/236518468-2b30aab2-0ccf-4192-adb7-45d1ac84c582.png)
+
+
 * **Разные макросы и кастомизации** (спасибо [bigvax](https://github.com/bigvax)):
     - https://github.com/elfmz/far2l/discussions/1146
     - https://github.com/elfmz/far2l/discussions/1300
