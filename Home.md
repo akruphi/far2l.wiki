@@ -37,12 +37,17 @@ _Особенность сборок под macOS (спасибо за уточ�
     + macOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
-    + Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 & https://github.com/elfmz/far2l/issues/1261 (входят в far2l от elfmz, но far2l должен быть собран с опцией `-DPYTHON=yes`)
+    + Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 & https://github.com/elfmz/far2l/issues/1261
+        - Python plugins входят в far2l от elfmz, по умолчанию отключены. Для использования far2l должен быть собран:
+            - с опцией `-DPYTHON=yes` — far2l собирается с python через `virtualenv`
+            - с опцией `-DVIRTUAL_PYTHON=python3` — в cmake и в пакет уже ничего лишнего не попадает, используется системный python, но в системе тогда нужны установленные python-пакеты `cffi`, `pcpp` (необходимы для сборки) и `debugpy`, `adbutils` (необходимы для работы плагинов написанных на пайтоне); актуальный список нужных пакетов см. в [prebuild.sh](https://github.com/elfmz/far2l/blob/master/python/src/prebuild.sh)
         - про python-плагин **uadb** для доступа к андроиду из фара: https://github.com/elfmz/far2l/issues/1207#issuecomment-1523735293
         - про python-плагин **udocker** для доступа к docker из фара: https://github.com/elfmz/far2l/issues/1500#issuecomment-1528872903
     + Разные полезные макросы/плагины:
-        - Far2l net interfaces configuration plugin (**netcfg**): https://github.com/VPROFi/netcfgplugin (не входит в far2l от elfmz, может быть собран отдельно и положен в каталог плагинов установленного far2l `/usr/lib/far2l/Plugins` или добавлен в исходные коды и собран сразу вместе с far2l)
-        - Set of scripts for EXIF timestamps manipulation: https://github.com/russiandesman/exif-tools (не входит в far2l от elfmz, ставится отдельно + прописывается вызов через [user_menu.ini](https://github.com/russiandesman/exif-tools/blob/master/FAR_menuconfigs/Linux/user_menu.ini))
+        - Far2l net interfaces configuration plugin (**netcfg**): https://github.com/VPROFi/netcfgplugin
+            - не входит в far2l от elfmz, может быть собран отдельно и положен в каталог плагинов установленного far2l (`/usr/lib/far2l/Plugins`) или добавлен в исходные коды и собран сразу вместе с far2l
+        - Set of scripts for EXIF timestamps manipulation: https://github.com/russiandesman/exif-tools
+            - не входит в far2l от elfmz, ставится отдельно + прописывается вызов через [user_menu.ini](https://github.com/russiandesman/exif-tools/blob/master/FAR_menuconfigs/Linux/user_menu.ini)
     + Wiki от elfmz: https://github.com/elfmz/far2l/wiki
 
 * **far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
@@ -357,7 +362,7 @@ prompt to activate that backgrounded FAR2L instance.
 
     ![изображение](https://user-images.githubusercontent.com/92621645/236518468-2b30aab2-0ccf-4192-adb7-45d1ac84c582.png)
 
-    Синтаксис регулярных выражений почти полностью совпадает с перловыми регэкспами, подробнее см. в разделе помощи [Регулярные выражения для поиска](https://github.com/elfmz/far2l/blob/master/far2l/bootstrap/scripts/FarRus.hlf.m4#L4193) и [Regular expressions](https://github.com/elfmz/far2l/blob/master/far2l/bootstrap/scripts/FarEng.hlf.m4#L4045).
+    Синтаксис регулярных выражений почти полностью совпадает с перловыми регэкспами, подробнее см. в разделе помощи [Регулярные выражения для поиска](https://github.com/elfmz/far2l/blob/0c2a4226c263e8da3a6baba85464bb80649319b4/far2l/bootstrap/scripts/FarRus.hlf.m4#L4193) и [Regular expressions](https://github.com/elfmz/far2l/blob/0c2a4226c263e8da3a6baba85464bb80649319b4/far2l/bootstrap/scripts/FarEng.hlf.m4#L4045).
 
 
 * **Разные макросы и кастомизации** (спасибо [bigvax](https://github.com/bigvax)):
