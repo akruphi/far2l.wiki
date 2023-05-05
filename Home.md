@@ -357,6 +357,8 @@ prompt to activate that backgrounded FAR2L instance.
 
     ![изображение](https://user-images.githubusercontent.com/92621645/236518468-2b30aab2-0ccf-4192-adb7-45d1ac84c582.png)
 
+    Синтаксис регулярных выражений почти полностью совпадает с перловыми регэкспами, подробнее см. в разделе помощи [Регулярные выражения для поиска](https://github.com/elfmz/far2l/blob/master/far2l/bootstrap/scripts/FarRus.hlf.m4#L4193) и [Regular expressions](https://github.com/elfmz/far2l/blob/master/far2l/bootstrap/scripts/FarEng.hlf.m4#L4045).
+
 
 * **Разные макросы и кастомизации** (спасибо [bigvax](https://github.com/bigvax)):
     - https://github.com/elfmz/far2l/discussions/1146
