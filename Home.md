@@ -178,7 +178,7 @@ prompt to activate that backgrounded FAR2L instance.
         + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через _win32-input-mode_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
 
 # Полезности
-* **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а).
+* **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а; [про артефакты и опечатки](https://github.com/elfmz/far2l/discussions/1249)).
 
 * Серия (еже/полу)годовых обзоров достижений far2l от [unxed](https://github.com/unxed):
     - https://habr.com/ru/post/724118/
@@ -204,7 +204,8 @@ prompt to activate that backgrounded FAR2L instance.
                                     (настраиваются через F9->Команды->Закладки на папки)
         - favorites — закладки в меню точек монтирования (дисков), которое по Alt-F1/F2
         - cp — принудительное выставление OEM и ANSI кодировок, переключаемых по F8 для просмоторщика и редактора
-        - plugins — настройки плагинов
+        - plugins — плагины
+            - plugins/state.ini — кэш плагинов
             - plugins/NetRocks/sites.cfg — NetRocks sites
             - plugins/multiarc/custom.ini — добавление архиваторов командной строки
         ```
@@ -370,8 +371,8 @@ prompt to activate that backgrounded FAR2L instance.
 
 
 * **Разные макросы и кастомизации** (спасибо [bigvax](https://github.com/bigvax)):
-    - https://github.com/elfmz/far2l/discussions/1146
-    - https://github.com/elfmz/far2l/discussions/1300
+    - привычные Macros: https://github.com/elfmz/far2l/discussions/1146
+    - альтернативный режим панели файлов: https://github.com/elfmz/far2l/discussions/1300
     - костыль по вызову внешних программ сравнения выбранных на панелях файлов: https://github.com/elfmz/far2l/issues/1042#issuecomment-983533025
 
 * Клавиатурные макросы для урезанных клавиатур (например, в MacBookPro 13" клавиатура не имеет Ins и т.п.): https://github.com/corporateshark/far2l-macros/issues/6
@@ -415,6 +416,10 @@ prompt to activate that backgrounded FAR2L instance.
         DisableOutput=0x1
         Sequence=Alt0 BS
         ```
+
+* Изменение шрифта far2l:
+    - F9⇒Параметры⇒Настройки интерфейса⇒Выбрать шрифт (F9⇒Options⇒Interface settings⇒Change font)
+    - Шрифт ttf 10x18 "FAR как в консоли windows": https://github.com/elfmz/far2l/issues/886
 
 # <a name="keys"></a> Выборочный список **комбинаций клавиш** far2l
 (подробнее см. в far2l по **F1** в **помощи**)
