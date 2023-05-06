@@ -37,17 +37,21 @@ _Особенность сборок под macOS (спасибо за уточ�
     + macOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
-    + Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 & https://github.com/elfmz/far2l/issues/1261
-        - Python plugins входят в far2l от elfmz, по умолчанию отключены. Для использования far2l должен быть собран:
+    + <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 & https://github.com/elfmz/far2l/issues/1261
+        - _Python plugins **входят** в far2l от elfmz_, **по умолчанию отключены**; для использования far2l должен быть собран:
             - с опцией `-DPYTHON=yes` — far2l собирается с python через `virtualenv`
             - с опцией `-DVIRTUAL_PYTHON=python3` — в cmake и в пакет уже ничего лишнего не попадает, используется системный python, но в системе тогда нужны установленные python-пакеты `cffi`, `pcpp` (необходимы для сборки) и `debugpy`, `adbutils` (необходимы для работы плагинов написанных на пайтоне); актуальный список нужных пакетов см. в [prebuild.sh](https://github.com/elfmz/far2l/blob/master/python/src/prebuild.sh)
         - про python-плагин **uadb** для доступа к андроиду из фара: https://github.com/elfmz/far2l/issues/1207#issuecomment-1523735293
         - про python-плагин **udocker** для доступа к docker из фара: https://github.com/elfmz/far2l/issues/1500#issuecomment-1528872903
-    + Разные полезные макросы/плагины:
-        - Far2l net interfaces configuration plugin (**netcfg**): https://github.com/VPROFi/netcfgplugin
-            - не входит в far2l от elfmz, может быть собран отдельно и положен в каталог плагинов установленного far2l (`/usr/lib/far2l/Plugins`) или добавлен в исходные коды и собран сразу вместе с far2l
+    + <a name="plugins_ext"></a>Разные полезные **внешние плагины/макросы** (плагины _**не входят** в far2l от elfmz_, могут быть собраны либо отдельно и положены в каталог плагинов установленного far2l, обычно `/usr/lib/far2l/Plugins`, или добавлены в локальный каталог исходных кодов far2l и собраны сразу вместе с far2l, по желанию можно прописать быстрый вызов через `key_macros.ini`):
+        - **jumpword** (far2l editor plugin for quick searching the word under cursor): https://github.com/axxie/far2l-jumpword/
+        - **netcfg** (far2l net interfaces configuration plugin): https://github.com/VPROFi/netcfgplugin
+        - **EditWrap** (port of EditWrap plugin for far2l Linux Far Manager fork): https://github.com/unxed/far2l-EditWrap
+        - **far2l-fuse** (far2l plugin to ease sshfs/curlftpfs FUSE mounts): https://github.com/unxed/far2l-fuse
+        - **far-gvfs** (far2l plugin to work with Gnome VFS): https://github.com/cycleg/far-gvfs
+        - **xTRD-xSCL-far2l** (far2l version of xTRD and xSCL plugins for ZX Spectrum TR-DOS disk images): https://github.com/atsidaev/xTRD-xSCL-far2l
         - Set of scripts for EXIF timestamps manipulation: https://github.com/russiandesman/exif-tools
-            - не входит в far2l от elfmz, ставится отдельно + прописывается вызов через [user_menu.ini](https://github.com/russiandesman/exif-tools/blob/master/FAR_menuconfigs/Linux/user_menu.ini)
+            - _**не входит** в far2l от elfmz_, ставится отдельно + прописывается вызов через [user_menu.ini](https://github.com/russiandesman/exif-tools/blob/master/FAR_menuconfigs/Linux/user_menu.ini)
     + Wiki от elfmz: https://github.com/elfmz/far2l/wiki
 
 * **far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
@@ -235,7 +239,7 @@ prompt to activate that backgrounded FAR2L instance.
     - про **kovidgoyal's kitty** [см. выше](#kovidgoyal-kitty-keys)
     - про **wezterm** [см. выше](#wezterm-keys)
 
-* <a name="wayland"></a>Для адекватной работы в **Wayland** (и в **Win11 wslg**) запускать в режиме [xWayland](https://wiki.archlinux.org/title/Wayland_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)#XWayland), указав переменную среды `GDK_BACKEND=x11`, т.к. _far2l (режимы gui и ttyxi) использует возможности X11 для работы с буфером обмена и получения расширенных сочетаний клавиш, которые в таком виде ограничены или недоступны в чистом wayland'е_:
+* <a name="wayland"></a>Для адекватной работы в **Wayland** (и в **Win11 wslg**) возможно запускать в режиме [xWayland](https://wiki.archlinux.org/title/Wayland_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)#XWayland), указав переменную среды `GDK_BACKEND=x11`, т.к. _far2l (режимы gui и ttyxi) использует возможности X11 для работы с буфером обмена и получения расширенных сочетаний клавиш, которые в таком виде ограничены или недоступны в чистом wayland'е_:
     - запуск из консоли: `GDK_BACKEND=x11 far2l`;
     - внутри ярлыка `/usr/share/applications/far2l.desktop` заменить `Exec=far2l` на `Exec=env GDK_BACKEND=x11 far2l`
     - подробности: https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658
@@ -389,6 +393,28 @@ prompt to activate that backgrounded FAR2L instance.
         ```
 
 * Костыль подсветки как выполняемых только с атрибутом X (по умолчанию также по списку расширений): https://github.com/elfmz/far2l/issues/1377#issuecomment-1304708792
+
+* Ещё немного разных макросов (добавлять в `~/.config/far2l/settings/key_macros.ini`):
+    - Переход на неактивной панели не только в тот же каталог, но и позиционирование курсора на тот же файл, что и в исходной панели (в примере навешено на **Alt-]**)
+        ```
+        [KeyMacros/Shell/Alt]]
+        DisableOutput=0x1
+        Sequence=Tab Ctrl\ CtrlPgUp - Tab $If (((APanel.Bof && APanel.Root) || ! APanel.Bof) && PPanel.Visible) Panel.SetPath(1,PPanel.Path,APanel.Current) $Else $End
+        ```
+
+    - Пример вызова плагина по имени (к сожалению GUID плагина добавлены только с far3)
+        ```
+        [KeyMacros/Shell/AltC]
+        DisableOutput=0x1
+        Sequence=F11 $If (Menu.Select("Advanced compare",3) || Menu.Select("Расширенное сравнение",3)) Enter $Else Esc MsgBox("Warning","Advanced compare plugin is not installed!",1) $End
+        ```
+
+    - Поиск в панелях аналогично MC по нажатию **Ctrl-S**
+        ```
+        [KeyMacros/Shell/CtrlS]
+        DisableOutput=0x1
+        Sequence=Alt0 BS
+        ```
 
 # <a name="keys"></a> Выборочный список **комбинаций клавиш** far2l
 (подробнее см. в far2l по **F1** в **помощи**)
