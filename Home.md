@@ -14,7 +14,7 @@ Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elf
 
 _Особенность сборок под macOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTYXi — наиболее "жирный" вариант, потому что требует иксы._
 
-При установке из [PPA](https://launchpad.net/~far2l-team) (deb-пакеты для семейства Ubuntu) пакеты называются так:
+При установке из [PPA](https://launchpad.net/~far2l-team/+archive/ubuntu/ppa/+packages) (deb-пакеты для семейства Ubuntu) пакеты называются так:
 * **far2l** — базовая версия, только TTY бекенд;
 * **far2l-gui** — отдельно бекенд GUI (_ставить в довесок поверх базовой far2l_);
 * **far2l-ttyx** — отдельно бекенд TTYXi (_ставить в довесок поверх базовой far2l_);
@@ -37,25 +37,29 @@ _Особенность сборок под macOS (спасибо за уточ�
     + macOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
-    + <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & https://github.com/elfmz/far2l/issues/982 & https://github.com/elfmz/far2l/issues/1261
+    + <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & [#694](https://github.com/elfmz/far2l/issues/694) & [#982](https://github.com/elfmz/far2l/issues/982) & [#1261](https://github.com/elfmz/far2l/issues/1261)
         - _Python plugins **входят** в far2l от elfmz_, **по умолчанию отключены**; для использования far2l должен быть собран:
             - с опцией `-DPYTHON=yes` — far2l собирается с python через `virtualenv`
             - с опцией `-DVIRTUAL_PYTHON=python3` — в cmake и в пакет уже ничего лишнего не попадает, используется системный python, но в системе тогда нужны установленные python-пакеты `cffi`, `pcpp` (необходимы для сборки) и `debugpy`, `adbutils` (необходимы для работы плагинов написанных на пайтоне); актуальный список нужных пакетов см. в [prebuild.sh](https://github.com/elfmz/far2l/blob/master/python/src/prebuild.sh)
         - про python-плагин **uadb** для доступа к андроиду из фара: https://github.com/elfmz/far2l/issues/1207#issuecomment-1523735293
         - про python-плагин **udocker** для доступа к docker из фара: https://github.com/elfmz/far2l/issues/1500#issuecomment-1528872903
-    + <a name="plugins_ext"></a>Разные полезные **внешние плагины/макросы** (плагины _**не входят** в far2l от elfmz_, могут быть собраны либо отдельно и положены в каталог плагинов установленного far2l, обычно `/usr/lib/far2l/Plugins`, или добавлены в локальный каталог исходных кодов far2l и собраны сразу вместе с far2l, по желанию можно прописать быстрый вызов через `key_macros.ini`):
-        - **jumpword** (far2l editor plugin for quick searching the word under cursor): https://github.com/axxie/far2l-jumpword/
-        - **netcfg** (far2l net interfaces configuration plugin): https://github.com/VPROFi/netcfgplugin
-        - **EditWrap** (port of EditWrap plugin for far2l Linux Far Manager fork): https://github.com/unxed/far2l-EditWrap
-        - **far2l-fuse** (far2l plugin to ease sshfs/curlftpfs FUSE mounts): https://github.com/unxed/far2l-fuse
-        - **far-gvfs** (far2l plugin to work with Gnome VFS): https://github.com/cycleg/far-gvfs
-        - **xTRD-xSCL-far2l** (far2l version of xTRD and xSCL plugins for ZX Spectrum TR-DOS disk images): https://github.com/atsidaev/xTRD-xSCL-far2l
-        - Set of scripts for EXIF timestamps manipulation: https://github.com/russiandesman/exif-tools
-            - _**не входит** в far2l от elfmz_, ставится отдельно + прописывается вызов через [user_menu.ini](https://github.com/russiandesman/exif-tools/blob/master/FAR_menuconfigs/Linux/user_menu.ini)
     + Wiki от elfmz: https://github.com/elfmz/far2l/wiki
+
+* <a name="plugins_ext"></a>**Внешние плагины/макросы** (внешние плагины _**не входят** в far2l от elfmz_; могут быть собраны либо отдельно и положены в каталог плагинов установленного far2l, обычно `/usr/lib/far2l/Plugins`; или добавлены в локальный каталог исходных кодов far2l, прописаны в CMakeLists.txt и собраны сразу вместе с far2l):
+    + **jumpword** (far2l editor plugin for quick searching the word under cursor): https://github.com/axxie/far2l-jumpword/ (в описании пример прописывания в `key_macros.ini` быстрого вызова через комбиначии клавиш)
+    + **netcfg** (far2l net interfaces configuration plugin): https://github.com/VPROFi/netcfgplugin
+    + **far2l-EditWrap** (port of EditWrap plugin for far2l Linux Far Manager fork): https://github.com/unxed/far2l-EditWrap
+    + **far2l-fuse** (far2l plugin to ease sshfs/curlftpfs FUSE mounts): https://github.com/unxed/far2l-fuse
+    + **gvfspanel** (far2l plugin to work with Gnome VFS): https://github.com/cycleg/far-gvfs
+    + **xTRD-xSCL-far2l** (far2l version of xTRD and xSCL plugins for ZX Spectrum TR-DOS disk images): https://github.com/atsidaev/xTRD-xSCL-far2l
+    + **exif-tools** (set of scripts for EXIF timestamps manipulation): https://github.com/russiandesman/exif-tools (независимый набор скриптов, ставится отдельно + прописывается вызов из far2l через [user_menu.ini](https://github.com/russiandesman/exif-tools/blob/master/FAR_menuconfigs/Linux/user_menu.ini))
+    + **far2l-fpc-helloworld** (пример портирования pascal-плагинов с использованием FreePascal): https://github.com/unxed/far2l-fpc-helloworld
 
 * **far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
     + Макросы и плагины для Lua-форка: https://github.com/shmuz/LuaFAR-2M
+        - если far2m установлен не стандартно, то перед компиляцией уточните путь `FARSOURCE` в `config.mak`
+        - для сразу всех плагинов выполните: компиляция `make`; установка в far2m: `sudo make install=1`
+        - для только одного плагина (например `lfsearch`) выполните: компиляция `make lfsearch`; установка в far2m: `sudo make lfsearch install=1`
     + PPA: https://launchpad.net/~far2l-team/+archive/ubuntu/lua
     + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
         - Обсуждение portable far2m (far2l+lua): https://github.com/shmuz/far2m/discussions/22
@@ -63,7 +67,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Wiki от shmuz: https://github.com/shmuz/far2m/wiki
     + Классический формат макросов far2 (из файла `~/.config/far2m/settings/key_macros.ini`) игнорируется. Работают только Lua-макросы как в far3 (лежат в `~/.config/far2m/Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
-* far 2 encyclopedia (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
+* **far 2 encyclopedia** (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
     + CHM: https://github.com/elfmz/far2l/issues/1135
     + Online (более свежий раздел с макросами): https://api.farmanager.com/ru/macro/
 
@@ -177,6 +181,39 @@ prompt to activate that backgrounded FAR2L instance.
             - присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
         + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через _win32-input-mode_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
 
+# Перехват комбинаций клавиш оболочками и особенности far2l в терминалах и под Wayland
+* <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек.
+    - При переключении языка по **Ctrl-Shift** из-за перехвата оболочкой могут не работать все комбинации с ней (**Ctrl-Shift-стрелки** — пометка в редакторе по словам,  **Ctrl-Shift-PgDn** — переход на symlink и т.п.).
+    - **Alt-F1** в GNOME открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
+    - На внешних клавиатурах macOS меняет местами **Alt** и **Win** (считая что ближняя к пробелу клавиша слева — это **Command**, как на клавиатуре макбука).
+    - В Xfce очень нетривиально привязки кнопок отключаются, в гуевом туле натыкиваешь, а все равно не работает, лечится конфигом; выдержка из https://russiandesman.dreamwidth.org/2742.html про кейбайндинги:
+        ```
+        ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
+        Удалить или закомментировать строки вида:
+            <property name="&lt;Primary&gt;F6" ...      <property name="&lt;Control&gt;F6" ...
+        После этого вернутся Ctrl+F7 и прочие мелкие радости.
+        Если строки не удалить, а только снять с них галки в xfce4-keyboard-settings - счастья не будет.
+        ```
+    - Комбинация записи макроса **Ctrl-.** с 2021 перехватывается оболочкой ([подробности и вариант отключения](https://askubuntu.com/questions/1372781/new-ctrl-period-key-sequence-default-in-21-10)), но т.к. на русской раскладке точка на другой клавише, то на русской запуск записи макроса отрабатывает (начало записи макроса по **Ctrl-.**; то, что запись макроса идёт, видно по букве **R** в верхнем левом углу; окончание записи макроса по **Ctrl-.** и затем ввод комбинации клавиш, навешиваемой на запуск макроса).
+
+* <a name="keysterms"></a>**Эмуляторы терминалов** также часто не передают запущенным в них консольным приложениям часть комбинаций клавиш, или не различают нажатие различных комбинаций модификаторов (Ctrl, Alt и т.п.).
+    - стандартный **gnome-terminal** в Ubuntu перехватывает **F10** (настраивается 
+![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png)
+ ⇒ Preferences ⇒ General: Uncheck "`Enable the accelerator key (F10 by default)`"), остальные комбинации клавиш настраиваются ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png) ⇒ Preferences ⇒ Shortcuts.
+    - про **kovidgoyal's kitty** [см. выше](#kovidgoyal-kitty-keys)
+    - про **wezterm** [см. выше](#wezterm-keys)
+
+* <a name="wayland"></a>Для адекватной работы в **Wayland** (и в **Win11 wslg**) помогает запустить в режиме [xWayland](https://wiki.archlinux.org/title/Wayland_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)#XWayland), указав переменную среды `GDK_BACKEND=x11`, т.к. _far2l (режимы gui и ttyxi) для работы с буфером обмена и получения расширенных сочетаний клавиш использует возможности X11, которые в таком виде ограничены или недоступны или несовместимы в чистом Wayland'е_:
+    - запуск из консоли: `GDK_BACKEND=x11 far2l`;
+    - внутри ярлыка `/usr/share/applications/far2l.desktop` заменить `Exec=far2l` на `Exec=env GDK_BACKEND=x11 far2l`
+    - подробности: https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658
+
+* <a name="termpaste"></a>Особенность **вставки** в **терминалах**:
+    - Есть комбинация **вставки терминала** (терминал имитирует ввод с клавиатуры) и есть **вставка самого фара** (сам far2l делает paste). При этом комбинация вставки терминала в разных терминалах разная (и может перекрывать стандартные клавиши вставки far2l **Shift-Ins** или **Ctrl-V**).
+    - В версии без ttyx (и без включенной поддержки `OSC 52` как в far2l, так и в терминале) вставка самого фара использует его **внутренний буфер** (т.к. far2l не получает доступ к системному буферу обмена), а вставка терминала — **системный буфер обмена**.
+    - Ни гном, ни кде не хотят `OSC 52` целиком поддерживать из соображений безопасности: записать в клипборд — пожалуйста, а вот читать оттуда — ни-ни (см. в [#1110](https://github.com/elfmz/far2l/issues/1110#issuecomment-948434163)).
+
+
 # Полезности
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а; [про артефакты и опечатки](https://github.com/elfmz/far2l/discussions/1249)).
 
@@ -217,37 +254,6 @@ prompt to activate that backgrounded FAR2L instance.
         - в shmuz форке far2m классический формат макросов far2 (из файла `settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3 (лежат в `Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
 <sub>_Note: редактировать файлы конфигов при **отключенном автосохранении** настроек в FAR'а или FAR должен быть не запущен_</sub>
-
-
-* <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек.
-    - При переключении языка по **Ctrl-Shift** из-за перехвата оболочкой могут не работать все комбинации с ней (**Ctrl-Shift-стрелки** — пометка в редакторе по словам,  **Ctrl-Shift-PgDn** — переход на symlink и т.п.).
-    - **Alt-F1** в GNOME открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
-    - На внешних клавиатурах macOS меняет местами **Alt** и **Win** (считая что ближняя к пробелу клавиша слева — это **Command**, как на клавиатуре макбука).
-    - В Xfce очень нетривиально привязки кнопок отключаются, в гуевом туле натыкиваешь, а все равно не работает, лечится конфигом; выдержка из https://russiandesman.dreamwidth.org/2742.html про кейбайндинги:
-        ```
-        ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
-        Удалить или закомментировать строки вида:
-            <property name="&lt;Primary&gt;F6" ...      <property name="&lt;Control&gt;F6" ...
-        После этого вернутся Ctrl+F7 и прочие мелкие радости.
-        Если строки не удалить, а только снять с них галки в xfce4-keyboard-settings - счастья не будет.
-        ```
-    - Комбинация записи макроса **Ctrl-.** с 2021 перехватывается оболочкой ([подробности и вариант отключения](https://askubuntu.com/questions/1372781/new-ctrl-period-key-sequence-default-in-21-10)), но т.к. на русской раскладке точка на другой клавише, то на русской запуск записи макроса отрабатывает (начало записи макроса по **Ctrl-.**; то, что запись макроса идёт, видно по букве **R** в верхнем левом углу; окончание записи макроса по **Ctrl-.** и затем ввод комбинации клавиш, навешиваемой на запуск макроса).
-
-* <a name="keysterms"></a>**Эмуляторы терминалов** также часто не передают запущенным в них консольным приложениям часть комбинаций клавиш, или не различают нажатие различных комбинаций модификаторов (Ctrl, Alt и т.п.).
-    - стандартный **gnome-terminal** в Ubuntu перехватывает **F10** (настраивается 
-![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png)
- ⇒ Preferences ⇒ General: Uncheck "`Enable the accelerator key (F10 by default)`"), остальные комбинации клавиш настраиваются ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png) ⇒ Preferences ⇒ Shortcuts.
-    - про **kovidgoyal's kitty** [см. выше](#kovidgoyal-kitty-keys)
-    - про **wezterm** [см. выше](#wezterm-keys)
-
-* <a name="wayland"></a>Для адекватной работы в **Wayland** (и в **Win11 wslg**) возможно запускать в режиме [xWayland](https://wiki.archlinux.org/title/Wayland_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)#XWayland), указав переменную среды `GDK_BACKEND=x11`, т.к. _far2l (режимы gui и ttyxi) использует возможности X11 для работы с буфером обмена и получения расширенных сочетаний клавиш, которые в таком виде ограничены или недоступны в чистом wayland'е_:
-    - запуск из консоли: `GDK_BACKEND=x11 far2l`;
-    - внутри ярлыка `/usr/share/applications/far2l.desktop` заменить `Exec=far2l` на `Exec=env GDK_BACKEND=x11 far2l`
-    - подробности: https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658
-
-* <a name="termpaste"></a>Особенность **вставки** в **терминалах**:
-    - Есть комбинация **вставки терминала** (терминал имитирует ввод с клавиатуры) и есть **вставка самого фара** (сам far2l делает paste). При этом комбинация вставки терминала в разных терминалах разная (и может перекрывать стандартные клавиши вставки far2l **Shift-Ins** или **Ctrl-V**).
-    - В версии без ttyx (и без включенной поддержки `OSC 52` как в far2l, так и в терминале) вставка самого фара использует его **внутренний буфер**, а вставка терминала — **системный буфер обмена**.
 
 * **Стандартные фичи far** благополучно скрашивающие жизнь и в far2l:
     - **скопировать кусок экрана** в буфер обмена: `Alt-Ins` ⇒ стрелками переместится к нужной позиции ⇒ выделение при помощи `Shift`-стрелки (или мышью) ⇒ `Enter` или `Ctrl-Ins`
@@ -370,54 +376,53 @@ prompt to activate that backgrounded FAR2L instance.
     Синтаксис регулярных выражений почти полностью совпадает с перловыми регэкспами, подробнее см. в разделе помощи [Регулярные выражения для поиска](https://github.com/elfmz/far2l/blob/0c2a4226c263e8da3a6baba85464bb80649319b4/far2l/bootstrap/scripts/FarRus.hlf.m4#L4193) и [Regular expressions](https://github.com/elfmz/far2l/blob/0c2a4226c263e8da3a6baba85464bb80649319b4/far2l/bootstrap/scripts/FarEng.hlf.m4#L4045).
 
 
-* **Разные макросы и кастомизации** (спасибо [bigvax](https://github.com/bigvax)):
-    - привычные Macros: https://github.com/elfmz/far2l/discussions/1146
-    - альтернативный режим панели файлов: https://github.com/elfmz/far2l/discussions/1300
-    - костыль по вызову внешних программ сравнения выбранных на панелях файлов: https://github.com/elfmz/far2l/issues/1042#issuecomment-983533025
+* **Разные макросы и кастомизации** (клавиатурные макросы дописывать в файл `~/.config/far2l/settings/key_macros.ini`):
+    - костыль по вызову внешних программ сравнения выбранных на панелях файлов (спасибо [bigvax](https://github.com/bigvax)): https://github.com/elfmz/far2l/issues/1042#issuecomment-983533025
+    - костыль подсветки как выполняемых только с атрибутом X (по умолчанию также по списку расширений): https://github.com/elfmz/far2l/issues/1377#issuecomment-1304708792
+    - альтернативный режим панели файлов (спасибо [bigvax](https://github.com/bigvax)): https://github.com/elfmz/far2l/discussions/1300
 
-* Клавиатурные макросы для урезанных клавиатур (например, в MacBookPro 13" клавиатура не имеет Ins и т.п.): https://github.com/corporateshark/far2l-macros/issues/6
+    - Lynx style motion и разные макросы от [bigvax](https://github.com/bigvax): https://github.com/elfmz/far2l/discussions/1146
 
-* для маков в качестве **Ins**: добавить в `~/.config/far2l/settings/key_macros.ini` следующий код
-    - в качестве **Ins** использовать **пробел** (только на панелях)
-        ```
-        [KeyMacros/Shell/Space]
-        DisableOutput=0x1
-        EmptyCommandLine=0x1
-        NoSendKeysToPlugins=0x1
-        Sequence=Num0
-        ```
-    - в качестве **Ins** использовать **Ctrl-T** (везде, в том числе и в меню по **F2**)
-        ```
-        [KeyMacros/Common/CtrlT]
-        DisableOutput=0x1
-        Sequence=Ins
-        ```
+    - клавиатурные макросы для урезанных клавиатур (например, в MacBookPro 13" клавиатура не имеет **Ins** и т.п.)
+        - https://github.com/corporateshark/far2l-macros/issues/6
 
-* Костыль подсветки как выполняемых только с атрибутом X (по умолчанию также по списку расширений): https://github.com/elfmz/far2l/issues/1377#issuecomment-1304708792
+        - в качестве **Ins** использовать **пробел** (только на панелях)
+            ```
+            [KeyMacros/Shell/Space]
+            DisableOutput=0x1
+            EmptyCommandLine=0x1
+            NoSendKeysToPlugins=0x1
+            Sequence=Num0
+            ```
+        - в качестве **Ins** использовать **Ctrl-T** (везде, в том числе и в меню по **F2**)
+            ```
+            [KeyMacros/Common/CtrlT]
+            DisableOutput=0x1
+            Sequence=Ins
+            ```
 
-* Ещё немного разных макросов (добавлять в `~/.config/far2l/settings/key_macros.ini`):
-    - Переход на неактивной панели не только в тот же каталог, но и позиционирование курсора на тот же файл, что и в исходной панели (в примере навешено на **Alt-]**)
+    - переход на неактивной панели не только в тот же каталог, но и позиционирование курсора на тот же файл, что и в исходной панели (в примере навешено на **Alt-]**)
         ```
         [KeyMacros/Shell/Alt]]
         DisableOutput=0x1
         Sequence=Tab Ctrl\ CtrlPgUp - Tab $If (((APanel.Bof && APanel.Root) || ! APanel.Bof) && PPanel.Visible) Panel.SetPath(1,PPanel.Path,APanel.Current) $Else $End
         ```
 
-    - Пример вызова плагина по имени (к сожалению GUID плагина добавлены только с far3)
+    - пример вызова плагина по имени (к сожалению GUID плагина добавлены только с far3)
         ```
         [KeyMacros/Shell/AltC]
         DisableOutput=0x1
         Sequence=F11 $If (Menu.Select("Advanced compare",3) || Menu.Select("Расширенное сравнение",3)) Enter $Else Esc MsgBox("Warning","Advanced compare plugin is not installed!",1) $End
         ```
 
-    - Поиск в панелях аналогично MC по нажатию **Ctrl-S**
+    - поиск в панелях аналогично MC по нажатию **Ctrl-S**
         ```
         [KeyMacros/Shell/CtrlS]
         DisableOutput=0x1
         Sequence=Alt0 BS
         ```
 
-* Изменение шрифта far2l:
+* **Изменение шрифта** far2l:
     - F9⇒Параметры⇒Настройки интерфейса⇒Выбрать шрифт (F9⇒Options⇒Interface settings⇒Change font)
     - Шрифт ttf 10x18 "FAR как в консоли windows": https://github.com/elfmz/far2l/issues/886
 
