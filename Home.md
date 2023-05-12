@@ -65,7 +65,8 @@ _Особенность сборок под macOS (спасибо за уточ�
         - Обсуждение portable far2m (far2l+lua): https://github.com/shmuz/far2m/discussions/22
     + Manuals (в формате CHM): https://github.com/shmuz/far2m/tree/master/luafar/manuals
     + Wiki от shmuz: https://github.com/shmuz/far2m/wiki
-    + Классический формат макросов far2 (из файла `~/.config/far2m/settings/key_macros.ini`) игнорируется. Работают только Lua-макросы как в far3 (лежат в `~/.config/far2m/Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
+    + Классический формат макросов far2 (из файла `~/.config/far2m/settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3
+    + Lua-макросы размещать в каталоге `~/.config/far2m/Macros/scripts` или создавая там подкаталоги (с любой глубиной вложенности); имена самих файлов с макросами - на усмотрение пользователя, только расширение должно быть правильное; каждый файл может содержать произвольное количество макросов (подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
 * **far 2 encyclopedia** (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
     + CHM: https://github.com/elfmz/far2l/issues/1135
