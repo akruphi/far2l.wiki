@@ -34,6 +34,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Appimage (_совсем редко обновляется_): https://github.com/area-of-dev/Far2l.AppImage/releases
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
     + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
+    + Спеки сборок под разные системы: https://github.com/elfmz/far2l/tree/master/packaging
     + macOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
@@ -46,13 +47,13 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Wiki от elfmz: https://github.com/elfmz/far2l/wiki
 
 * <a name="plugins_ext"></a>**Внешние плагины/макросы** (внешние плагины _**не входят** в far2l от elfmz_; могут быть собраны либо отдельно и положены в каталог плагинов установленного far2l, обычно `/usr/lib/far2l/Plugins`; или добавлены в локальный каталог исходных кодов far2l, прописаны в CMakeLists.txt и собраны сразу вместе с far2l):
-    + **jumpword** (far2l editor plugin for quick searching the word under cursor): https://github.com/axxie/far2l-jumpword/ (в описании пример прописывания в `key_macros.ini` быстрого вызова через комбиначии клавиш)
+    + **jumpword** (far2l editor plugin for quick searching the word under cursor): https://github.com/axxie/far2l-jumpword/ <sub>(в описании пример прописывания в `key_macros.ini` быстрого вызова через комбиначии клавиш)</sub>
     + **netcfg** (far2l net interfaces configuration plugin): https://github.com/VPROFi/netcfgplugin
-    + **far2l-EditWrap** (port of EditWrap plugin for far2l Linux Far Manager fork): https://github.com/unxed/far2l-EditWrap
-    + **far2l-fuse** (far2l plugin to ease sshfs/curlftpfs FUSE mounts): https://github.com/unxed/far2l-fuse
+    + **far2l-fuse** (far2l plugin to ease sshfs/curlftpfs FUSE mounts): https://github.com/unxed/far2l-fuse <sub>(требуетя сборка far2l с ключом `-DLEGACY=yes`)</sub>
     + **gvfspanel** (far2l plugin to work with Gnome VFS): https://github.com/cycleg/far-gvfs
     + **xTRD-xSCL-far2l** (far2l version of xTRD and xSCL plugins for ZX Spectrum TR-DOS disk images): https://github.com/atsidaev/xTRD-xSCL-far2l
     + **exif-tools** (set of scripts for EXIF timestamps manipulation): https://github.com/russiandesman/exif-tools (независимый набор скриптов, ставится отдельно + прописывается вызов из far2l через [user_menu.ini](https://github.com/russiandesman/exif-tools/blob/master/FAR_menuconfigs/Linux/user_menu.ini))
+    + **far2l-EditWrap** (port of EditWrap plugin for far2l Linux Far Manager fork): https://github.com/unxed/far2l-EditWrap <sub>(по сравнению с встроенным плагином **Align block** ничего существенного не добавляет, интересен как пример портирования плагинов)</sub>
     + **far2l-fpc-helloworld** (пример портирования pascal-плагинов с использованием FreePascal): https://github.com/unxed/far2l-fpc-helloworld
 
 * **far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
@@ -60,13 +61,13 @@ _Особенность сборок под macOS (спасибо за уточ�
         - если far2m установлен не стандартно, то перед компиляцией уточните путь `FARSOURCE` в `config.mak`
         - для сразу всех плагинов выполните: компиляция `make`; установка в far2m: `sudo make install=1`
         - для только одного плагина (например `lfsearch`) выполните: компиляция `make lfsearch`; установка в far2m: `sudo make lfsearch install=1`
-    + PPA: https://launchpad.net/~far2l-team/+archive/ubuntu/lua
+    + PPA (deb-пакеты для семейства Ubuntu, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/lua
     + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
         - Обсуждение portable far2m (far2l+lua): https://github.com/shmuz/far2m/discussions/22
     + Manuals (в формате CHM): https://github.com/shmuz/far2m/tree/master/luafar/manuals
     + Wiki от shmuz: https://github.com/shmuz/far2m/wiki
     + Классический формат макросов far2 (из файла `~/.config/far2m/settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3
-    + Lua-макросы размещать в каталоге `~/.config/far2m/Macros/scripts` или создавая там подкаталоги (с любой глубиной вложенности); имена самих файлов с макросами - на усмотрение пользователя, только расширение должно быть правильное; каждый файл может содержать произвольное количество макросов (подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
+    + Lua-макросы (подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm)) размещать в каталоге `~/.config/far2m/Macros/scripts` или создавая там подкаталоги (с любой глубиной вложенности); имена самих файлов с макросами - на усмотрение пользователя, только расширение должно быть правильное (`.lua` или `.moon`); каждый файл может содержать произвольное количество макросов
 
 * **far 2 encyclopedia** (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
     + CHM: https://github.com/elfmz/far2l/issues/1135
@@ -186,7 +187,6 @@ prompt to activate that backgrounded FAR2L instance.
 * <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек.
     - При переключении языка по **Ctrl-Shift** из-за перехвата оболочкой могут не работать все комбинации с ней (**Ctrl-Shift-стрелки** — пометка в редакторе по словам,  **Ctrl-Shift-PgDn** — переход на symlink и т.п.).
     - **Alt-F1** в GNOME открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
-    - На внешних клавиатурах macOS меняет местами **Alt** и **Win** (считая что ближняя к пробелу клавиша слева — это **Command**, как на клавиатуре макбука).
     - В Xfce очень нетривиально привязки кнопок отключаются, в гуевом туле натыкиваешь, а все равно не работает, лечится конфигом; выдержка из https://russiandesman.dreamwidth.org/2742.html про кейбайндинги:
         ```
         ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
@@ -196,6 +196,8 @@ prompt to activate that backgrounded FAR2L instance.
         Если строки не удалить, а только снять с них галки в xfce4-keyboard-settings - счастья не будет.
         ```
     - Комбинация записи макроса **Ctrl-.** с 2021 перехватывается оболочкой ([подробности и вариант отключения](https://askubuntu.com/questions/1372781/new-ctrl-period-key-sequence-default-in-21-10)), но т.к. на русской раскладке точка на другой клавише, то на русской запуск записи макроса отрабатывает (начало записи макроса по **Ctrl-.**; то, что запись макроса идёт, видно по букве **R** в верхнем левом углу; окончание записи макроса по **Ctrl-.** и затем ввод комбинации клавиш, навешиваемой на запуск макроса).
+
+* На внешних клавиатурах macOS меняет местами **Alt** и **Win** (считая что ближняя к пробелу клавиша слева — это **Command**, как на клавиатуре макбука).
 
 * <a name="keysterms"></a>**Эмуляторы терминалов** также часто не передают запущенным в них консольным приложениям часть комбинаций клавиш, или не различают нажатие различных комбинаций модификаторов (Ctrl, Alt и т.п.).
     - стандартный **gnome-terminal** в Ubuntu перехватывает **F10** (настраивается 
