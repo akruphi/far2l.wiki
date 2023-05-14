@@ -183,7 +183,7 @@ prompt to activate that backgrounded FAR2L instance.
             - присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
         + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через _win32-input-mode_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
 
-# Перехват комбинаций клавиш оболочками и особенности far2l в терминалах и под Wayland
+# Перехват комбинаций клавиш оболочками и особенности far2l в терминалах и под Wayland, проблемы буфера обмена
 * <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек.
     - При переключении языка по **Ctrl-Shift** из-за перехвата оболочкой могут не работать все комбинации с ней (**Ctrl-Shift-стрелки** — пометка в редакторе по словам,  **Ctrl-Shift-PgDn** — переход на symlink и т.п.).
     - **Alt-F1** в GNOME открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
@@ -206,6 +206,16 @@ prompt to activate that backgrounded FAR2L instance.
     - про **kovidgoyal's kitty** [см. выше](#kovidgoyal-kitty-keys)
     - про **wezterm** [см. выше](#wezterm-keys)
 
+* **Запуск из консоли**:
+    - `far2l` — если установлен far2l-gui, то даже при запуске из эмулятора-терминала в графической среде запустится wx-версия;
+    - `far2l --tty` — запуск в консоли всегда именно консольной версии;
+    - `far2l --tty --ee` — запуск консольной версии и обработка ESC expiration to avoid need for double ESC presses (`--ee` valid only in TTY mode without FAR2L extensions);
+    - `far2l --help` — список ключей запуска, в том числе и FAR2L backend-specific options.
+    - Запуск из консоли и **открытие** на панели **текущей директории**:
+        + (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)): в `~/.config/far2l/settings/panel.ini` в секции `[Panel/Left]` или `[Panel/Right]` прописать `Folder=$PWD` (!) внимание: любое сохранение настроек перезапишет этот пункт и надо будет прописывать заново;
+        + (спасибо за совет [unxed](https://github.com/unxed)): `far2l .` или `far2l --tty --ee .` или `far2l --tty -cd .` (можно сделать короткий alias, например, `alias f='far2l --tty --ee -cd .'` и дальше запускать просто по команде `f`).
+    - Запуск **портабельной версии** надо с **двойным указанием первого параметра**, то есть `far2l_portable_<что-то-там>.run -- --tty -cd .` (первый пустой параметр `--`, относится к самому архиву, а затем уже указываются последующие ключи, передающиеся внутрь в far2l).
+
 * <a name="wayland"></a>Для адекватной работы в **Wayland** (и в **Win11 wslg**) помогает запустить в режиме [xWayland](https://wiki.archlinux.org/title/Wayland_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)#XWayland), указав переменную среды `GDK_BACKEND=x11`, т.к. _far2l (режимы gui и ttyxi) для работы с буфером обмена и получения расширенных сочетаний клавиш использует возможности X11, которые в таком виде ограничены или недоступны или несовместимы в чистом Wayland'е_:
     - запуск из консоли: `GDK_BACKEND=x11 far2l`;
     - внутри ярлыка `/usr/share/applications/far2l.desktop` заменить `Exec=far2l` на `Exec=env GDK_BACKEND=x11 far2l`
@@ -216,15 +226,10 @@ prompt to activate that backgrounded FAR2L instance.
     - В версии без ttyx (и без включенной поддержки `OSC 52` как в far2l, так и в терминале) вставка самого фара использует его **внутренний буфер** (т.к. far2l не получает доступ к системному буферу обмена), а вставка терминала — **системный буфер обмена**.
     - Ни гном, ни кде не хотят `OSC 52` целиком поддерживать из соображений безопасности: записать в клипборд — пожалуйста, а вот читать оттуда — ни-ни (см. в [#1110](https://github.com/elfmz/far2l/issues/1110#issuecomment-948434163)).
 
-* **Запуск из консоли**:
-    - `far2l` — если установлен far2l-gui, то даже при запуске из эмулятора-терминала в графической среде запустится wx-версия;
-    - `far2l --tty` — запуск в консоли всегда именно консольной версии;
-    - `far2l --tty --ee` — запуск консольной версии и обработка ESC expiration to avoid need for double ESC presses (`--ee` valid only in TTY mode without FAR2L extensions);
-    - `far2l --help` — список ключей запуска, в том числе и FAR2L backend-specific options.
-    - Запуск из консоли и **открытие** на панели **текущей директории**:
-        + (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)): в `~/.config/far2l/settings/panel.ini` в секции `[Panel/Left]` или `[Panel/Right]` прописать `Folder=$PWD` (!) внимание: любое сохранение настроек перезапишет этот пункт и надо будет прописывать заново;
-        + (спасибо за совет [unxed](https://github.com/unxed)): `far2l .` или `far2l --tty --ee .` или `far2l --tty -cd .` (можно сделать короткий alias, например, `alias f='far2l --tty --ee -cd .'` и дальше запускать просто по команде `f`).
-    - Запуск **портабельной версии** надо с **двойным указанием первого параметра**, то есть `far2l_portable_<что-то-там>.run -- --tty -cd .` (первый пустой параметр `--`, относится к самому архиву, а затем уже указываются последующие ключи, передающиеся внутрь в far2l).
+* <a name="clipboard_workaround"></a>Костыль решения **проблем с буфером обмена** (использования внешних консольных утилит для работы с буфером обмена) — решение, если встроенные средства почему-то не получают доступ к буферу обмена (замечено в не X11-средах: wayland и wslg):
+    - `~/.config/far2l/clipboard` — bash-скрипт (должен иметь права выполнения chmod +x) для работы с буфером обмена, если встроенные средства почему-то не получают доступ (также можно указывать разово на произвольный файл скрипта через аргумент командной строки `--clipboard`)
+    - Подробнее: https://github.com/elfmz/far2l/issues/1658#issuecomment-1546638648 и [commit от 13.05.23](https://github.com/elfmz/far2l/commit/f87b91e3d8326ce4970de9b8238c69c6d8d2850b)
+    - Варианты скриптов для не X11 сред: https://github.com/elfmz/far2l/issues/1520
 
 
 # Полезности
@@ -258,12 +263,15 @@ prompt to activate that backgrounded FAR2L instance.
             - plugins/state.ini — кэш плагинов
             - plugins/NetRocks/sites.cfg — NetRocks sites
             - plugins/multiarc/custom.ini — добавление архиваторов командной строки
+        - clipboard — bash-скрипт (должен иметь права выполнения chmod +x) для работы с буфером обмена,
+                      если встроенные средста почему-то не получают доступ
         ```
         - про формат ini-файлов: https://github.com/elfmz/far2l/wiki/INI-files-format
         - про `favorites` см.: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
         - про `cp` подробнее [ниже](#cp)
         - про `plugins/NetRocks/sites.cfg` см.: https://github.com/elfmz/far2l/issues/874#issuecomment-758384645
         - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
+        - про `clipboard` подробности [выше](#clipboard_workaround)
         - в shmuz форке far2m классический формат макросов far2 (из файла `settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3 (лежат в `Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
 <sub>_Note: редактировать файлы конфигов при **отключенном автосохранении** настроек в FAR'а или FAR должен быть не запущен_</sub>
