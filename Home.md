@@ -47,7 +47,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Wiki от elfmz: https://github.com/elfmz/far2l/wiki
 
 * <a name="plugins_ext"></a>**Внешние плагины/макросы** (внешние плагины _**не входят** в far2l от elfmz_; могут быть собраны либо отдельно и положены в каталог плагинов установленного far2l, обычно `/usr/lib/far2l/Plugins`; или добавлены в локальный каталог исходных кодов far2l, прописаны в CMakeLists.txt и собраны сразу вместе с far2l):
-    + **jumpword** (far2l editor plugin for quick searching the word under cursor): https://github.com/axxie/far2l-jumpword/ <sub>(в описании пример прописывания в `key_macros.ini` быстрого вызова через комбиначии клавиш)</sub>
+    + **jumpword** (far2l editor plugin for quick searching the word under cursor): https://github.com/axxie/far2l-jumpword/ <sub>(в описании пример прописывания в `key_macros.ini` быстрого вызова через комбинации клавиш)</sub>
     + **netcfg** (far2l net interfaces configuration plugin): https://github.com/VPROFi/netcfgplugin
     + **far2l-fuse** (far2l plugin to ease sshfs/curlftpfs FUSE mounts): https://github.com/unxed/far2l-fuse <sub>(требуется сборка far2l с ключом `-DLEGACY=yes`)</sub>
     + **gvfspanel** (far2l plugin to work with Gnome VFS): https://github.com/cycleg/far-gvfs
@@ -147,7 +147,7 @@ _Особенность сборок под macOS (спасибо за уточ�
                 > Если вы хотите запустить far2l удаленно с максимальным удобством, то рекомендуется либо запустить
 его из сессии подключения NetRocks, что позволяет использовать TTY|F режим. Если же это невозможно -
 рекомендуется запускать far2l в SSH сессии с включенным доверенным форвардингом протокола X11 и
-сжатием (ssh -Y -C ...) что позволяет использовать режим TTY|Xi или хотябы TTY|X. При этом крайне не
+сжатием (ssh -Y -C ...) что позволяет использовать режим TTY|Xi или хотя бы TTY|X. При этом крайне не
 рекомендуется использовать доверенный форвардинг X11 при подключении к не доверенному серверу,
 поскольку это открывает коду, исполняемому на удаленном сервере, неконтролируемую возможность
 прослушивания ваших клавиатурных нажатий, копирования содержимого буфера обмена и скриншотов окон.
@@ -251,7 +251,7 @@ prompt to activate that backgrounded FAR2L instance.
         - settings/config.ini — основной конфиг
         - palette.ini — расцветка панелей
         - settings/colors.ini — расцветка и подсветка
-        - settings/key_macros.ini — клавиатурные макросы [только для версии от elfmz]
+        - settings/key_macros.ini — клавиатурные макросы [только far2l, в far2m вместо него Lua-макросы]
         - settings/user_menu.ini — меню пользователя (настраиваются через F9->Команды->Меню пользователя;
                                                       формат отличается от FarMenu.ini из windows-версий)
         - settings/associations.ini — ассоциации файлов (настраиваются через F9->Команды->Ассоциации файлов)
@@ -264,7 +264,7 @@ prompt to activate that backgrounded FAR2L instance.
             - plugins/NetRocks/sites.cfg — NetRocks sites
             - plugins/multiarc/custom.ini — добавление архиваторов командной строки
         - clipboard — bash-скрипт (должен иметь права выполнения chmod +x) для работы с буфером обмена,
-                      если встроенные средста почему-то не получают доступ
+                      если встроенные средства почему-то не получают доступ
         ```
         - про формат ini-файлов: https://github.com/elfmz/far2l/wiki/INI-files-format
         - про `favorites` см.: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
@@ -322,8 +322,7 @@ prompt to activate that backgrounded FAR2L instance.
         > `1251`
         > Перезапустите Фар.
     - Способ 2: переопределить до запуска far переменную среды `LANG`
-        - для запуска через ярлык — в файле `/usr/share/applications/far2l.desktop` отредактируйте строку `Exec=far2l` например для русских ANSI=1251 и OEM=866 на `Exec=env LANG=ru_RU.UTF8 far2l`
-    - к сожалению, по **F8** сейчас нельзя поставить многобайтовые кодировки (пример ограничения: https://github.com/elfmz/far2l/issues/1179#issuecomment-1006749668 ), поэтому переключение на UTF8 сейчас только через **Shift-F8**.
+        - для запуска через ярлык — в файле `/usr/share/applications/far2l.desktop` отредактируйте строку `Exec=far2l` например для русских ANSI=1251 и OEM=866 на `Exec=env LANG=ru_RU.UTF8 far2l`.
 
 * **Полезности редактора** (подробности: в far2l в помощи по F1 см. раздел _Редактор_ / _Editor_)
     - **Alt-Клав.курсора** — пометка вертикального блока.
