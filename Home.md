@@ -26,7 +26,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Fedora and CentOS packages: https://copr.fedorainfracloud.org/coprs/polter/far2l
     + Portable сборка: https://github.com/unxed/far2l-deb/tree/master/portable
         - по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
-`./far2l_portable_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей
+`./far2l_portable_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
     + Custom `.deb's`: https://github.com/unxed/far2l-deb/
     + Debian unstable/sid (_редко обновляется_):
         - https://packages.debian.org/unstable/utils/far2l
@@ -56,7 +56,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + **far2l-EditWrap** (port of EditWrap plugin for far2l Linux Far Manager fork): https://github.com/unxed/far2l-EditWrap <sub>(по сравнению с встроенным плагином **Align block** ничего существенного не добавляет, интересен как пример портирования плагинов)</sub>
     + **far2l-fpc-helloworld** (пример портирования pascal-плагинов с использованием FreePascal): https://github.com/unxed/far2l-fpc-helloworld
 
-* **far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
+* <a name="far2m"></a>**far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
     + Макросы и плагины для Lua-форка: https://github.com/shmuz/LuaFAR-2M
         - если far2m установлен не стандартно, то перед компиляцией уточните путь `FARSOURCE` в `config.mak`
         - для сразу всех плагинов выполните: компиляция `make`; установка в far2m: `sudo make install=1`
@@ -244,7 +244,7 @@ prompt to activate that backgrounded FAR2L instance.
 
 * <a name="config"></a> Расположение **персональных настроек far2l** и истории
     - по умолчанию far2l работает с настройками хранящимися в `~/.config/far2l`
-        - при запуске ключ `-u` позволяет указать путь к произвольному расположению настроек
+        - при запуске ключ `-u` позволяет указать путь к произвольному расположению настроек (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
     - ныне все настройки хранятся в `.ini`-файлах <sub>(ранее настройки вслед за windows хранились в псевдореестре в каталогах `~/.config/far2l/REG`; компиляция с ключом `-DLEGACY=yes` добавляет код, который при старте far2l конвертирует настройки из REG в .ini)</sub>
     - некоторые файлы настроек (могут отсутствовать):
         ```
@@ -551,6 +551,7 @@ prompt to activate that backgrounded FAR2L instance.
             (настраиваются через Shift-F5 или F9/Alt-Shift-F9 или на основе файлов .editorconfig)
 * Ctrl-F — Вставить полное имя редактируемого файла (без экранирования)
 * Ctrl-[ и Ctrl-] — Вставить полный путь к текущему каталогу из левой или правой панели (с экранированием)
+* Ctrl-F10 — Позиционировать на активной панели в каталог и текущий редактируемый файл (без выхода из редактора)
 ```
 
 # Особенности работы с portable-сборками
