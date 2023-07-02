@@ -1,4 +1,6 @@
-Far2l is Linux fork of FAR Manager v2 developed by elfmz: https://github.com/elfmz/far2l
+**far2l** is Linux port of FAR Manager v2 _developed by elfmz_: https://github.com/elfmz/far2l
+
+**far2m** is Linux port of FAR2 with FAR3 macro system and extended plugins' API _developed by shmuz_: https://github.com/shmuz/far2m 
 
 Данное wiki наполняется на основе обсуждений/разъяснений в дружном https://t.me/far2l_ru
 
@@ -313,7 +315,7 @@ prompt to activate that backgrounded FAR2L instance.
 * **Использование в качестве unix-редактора "по умолчанию"** (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)):
     - far2l можно прописать в переменной оболочки `EDITOR`, после чего far2l будет использоваться вместо стандартного `vi` при вызове всяких команд типа `crontab -e` или `vipw` (а также для редактирования описания при вызове `git commit` :)
     - для большинства программ достаточно указать `EDITOR="far2l -e"`
-    - нюанс: `mc` не использует при вызове редактора ключ `-e` и в итоге просто запускает фар (возможно есть и другие такие исключения), поэтому на far2l можно сделать симлинк с именем `far2ledit`, и прописывать в переменной его, так он будет работать редактором без дополнительных ключей (при сборке или установке far2l из пакетов симлинк `far2ledit` автоматически не создаётся).
+    - нюанс: `mc` не использует при вызове редактора ключ `-e` и в итоге просто запускает фар (возможно есть и другие такие исключения), поэтому на far2l можно использовать (или самостоятельно сделать) симлинк с именем `far2ledit`, и прописывать в переменной его, так он будет работать редактором без дополнительных ключей.
 
 * <a name="cp"></a> **Выбор кодовых страниц по F8 в редакторе и просмоторщике**. Переключаемые по F8 OEM и ANSI кодовые страницы определяются на основе файла `~/.config/far2l/cp` (первая строка — OEM, вторая — ANSI) или, при его отсутствии, переменной среды `LC_CTYPE` (см. `DeduceCodepages()` в [WinPort/src/APIStringCodepages.cpp](https://github.com/elfmz/far2l/tree/master/WinPort/src/APIStringCodepages.cpp))
     - Способ 1: согласно https://github.com/shmuz/far2m/issues/16#issuecomment-1351763055
