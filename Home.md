@@ -37,6 +37,10 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
     + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
     + Спеки сборок под разные системы: https://github.com/elfmz/far2l/tree/master/packaging
+        - buildroot-скрипты для сборки под embedded платформы, такие как OpenWRT или DDWRT  — теперь можно запустить far2l даже на роутере
+        - Debian
+        - openSUSE
+        - OS X / macOS
     + macOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
