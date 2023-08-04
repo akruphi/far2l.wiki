@@ -41,6 +41,8 @@ _Особенность сборок под macOS (спасибо за уточ�
         - Debian
         - openSUSE
         - OS X / macOS
+    + FAR2L OpenWrt repo: https://github.com/spvkgn/far2l-openwrt
+    + far2l-termux: https://github.com/spvkgn/far2l-termux
     + macOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
@@ -81,12 +83,55 @@ _Особенность сборок под macOS (спасибо за уточ�
 
 <sub>_Note: смотреть CHM в Linux, например, через [xCHM](https://github.com/rzvncj/xCHM) (наиболее корректно) или через [Okular](https://ru.wikipedia.org/wiki/Okular) — просмотр CHM как подряд идущих страниц, но возможны сбои рендеринга текста ссылок и области щелчка по ним._</sub>
 
-# <a name="tty-terminals"></a> Терминалы, поддерживающие расширенные сочетания клавиш far2l
+# Дистанционный доступ к far2l на удаленном компьютере (ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l)
+* При **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения** (поведение изменяется ключами запуска `--immortal` и `--mortal`), и при последующем запуске far2l найдёт предыдущий запущенный и попробует **восстановиться**. В случае если переподключение с нового ip, а серверный sshd ещё довольно долго ждёт переподключения с того же ip и far2l не подхватывается, то следующим [скриптом](https://stackoverflow.com/a/66233757/1020550) можно грохнуть все сеансы кроме текущего, после чего старый far2l подхватывается уже нормально:
+    ```
+    #!/bin/bash
+    current=$(tty | cut -d/ -f3-)
+    all=$(ps -A -o tty | grep pts/ | grep -v $current)
+    for i in $all ; do
+        pkill -9 -t $i
+    done
+    ```
+
+* Для передачи на запущенный на удалённом компьютере far2l **расширенных сочетаний клавиш** и **буфера обмена** необходимо инициировать соединение из **умеющих это клиентов** ([см. ниже](#tty-terminals)).
+
+
+# <a name="tty-terminals"></a> Терминалы  и ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l для чистой терминальной версии far2l TTY
 Теперь даже минимальная **TTY** версия far2l умеет **с поддержкой почти всех клавиш** работать в следующих эмуляторах терминалов, используя их расширенные возможности передачи клавиш (по ссылке [история и технические подробности](https://github.com/elfmz/far2l/issues/1575)).
 
-<a name="osc52"></a> Для взаимодействия с **клипбордом** необходимо не забыть включить `OSC 52` как в **настройках far2l** (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`), так и в **настройках терминалов** необходимо разрешить [OSC 52](https://www.reddit.com/r/vim/comments/k1ydpn/a_guide_on_how_to_copy_text_from_anywhere/) (по умолчанию `OSC 52` отключен в части терминалов из соображений безопасности; `OSC 52` в куче терминалов реализован только для режима copy, а paste из терминала идёт через т.н. [bracketed paste mode](https://en.wikipedia.org/wiki/Bracketed-paste)).
+<a name="osc52"></a> Для взаимодействия с **клипбордом** в части из них необходимо не забыть включить `OSC 52` как в **настройках far2l** (опция `OSC 52` видна в `Menu->Options->Interface settings`, только когда все остальные варианты поддержки клипборда недоступны; так что если не видна, надо запустить far2l так: `far2l --tty --nodetect`), так и в **настройках терминалов** необходимо разрешить [OSC 52](https://www.reddit.com/r/vim/comments/k1ydpn/a_guide_on_how_to_copy_text_from_anywhere/) (по умолчанию `OSC 52` отключен в части терминалов из соображений безопасности; `OSC 52` в куче терминалов реализован только для режима copy, а paste из терминала идёт через т.н. [bracketed paste mode](https://en.wikipedia.org/wiki/Bracketed-paste)).
 
 Больше не надо использовать ttyxi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
+
+* Встроенный **терминал far2l-gui** (_Linux_, _macOS_, _*BSD_):
+    + клавиши и буфер обмена через _far2l TTY extensions support_
+    + запускаем графический `far2l`, внутри него делаем `ssh example.com` (лучше из NetRocks plugin, но можно и просто в командной строке), там запускаем удаленный `far2l` в консольном режиме
+    + выдержка из помощи far2l по F1 раздел _Режимы интерфейса_ / _UI backends_:
+        > Если вы хотите запустить far2l удаленно с максимальным удобством, то рекомендуется либо запустить
+его из сессии подключения NetRocks, что позволяет использовать TTY|F режим. Если же это невозможно -
+рекомендуется запускать far2l в SSH сессии с включенным доверенным форвардингом протокола X11 и
+сжатием (ssh -Y -C ...) что позволяет использовать режим TTY|Xi или хотя бы TTY|X. При этом крайне не
+рекомендуется использовать доверенный форвардинг X11 при подключении к не доверенному серверу,
+поскольку это открывает коду, исполняемому на удаленном сервере, неконтролируемую возможность
+прослушивания ваших клавиатурных нажатий, копирования содержимого буфера обмена и скриншотов окон.
+Таким образом, TTY|F режим является единственным безопасным методом удаленного запуска far2l на не
+доверенном сервере с поддержкой всех привычных клавиатурных сочетаний и прочих удобств.
+    + выдержка из помощи far2l по F1 _NetRocks plugin_ раздел _Command line and remote FAR2L_:
+        > When entering commands in command line when panel displays usual files list you can open connection
+by typing NetRocks-supported protocol URL, like sftp://192.168.1.15 or alternatively you can open
+preconfigured site by invoking its name between triangle brackets and prefixed with net: prefix,
+like: net:<SITE>
+When entering commands in command line when panel displays active NetRocks connection of SFTP and SCP
+protocols - NetRocks will execute them directly on remote host, opening full-featured pseudoterminal
+for controlling remotely-executed commands. This essentially allows using NetRocks as SSH client with
+FAR2L-extended pseudoterminal.
+If you're working in GUI-based FAR2L you can run remote TTY-mode FAR2L directly in NetRocks SFTP/SCP
+connected panel and work in that remote FAR2L with user experience of local GUI-based version (full
+keyboard support, clipboard sharing, desktop notifications) as well as being sure that if connection
+suddenly drops - remote work will not be killed instantly, since remote terminal-based FAR2L will
+remain alive and active in background and next time you will reconnect and re-launch far2l - it will
+prompt to activate that backgrounded FAR2L instance.
 
 * <a name="kovidgoyal-kitty"></a> **kovidgoyal's kitty** (_Linux_, _macOS_, _*BSD_): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (_необходима версия far2l не старше 08.04.2023, commit [e1f2ee0](https://github.com/elfmz/far2l/commit/e1f2ee0ef2b8332e5fa3ad7f2e4afefe7c96fc3b)_)
     + расширенное взаимодействие клавиш осуществляется с помощью https://sw.kovidgoyal.net/kitty/keyboard-protocol
@@ -96,11 +141,11 @@ _Особенность сборок под macOS (спасибо за уточ�
         map ctrl+shift+right no_op
         map ctrl+shift+left no_op
         ```
-* <a name="wezterm"></a> **Wez's Terminal Emulator** (_Linux_, _FreeBSD_, _macOS_, _Windows_): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_желательна версия far2l не старше 10.04.2023, commit [97aecaa](https://github.com/elfmz/far2l/commit/97aecaaa00915c704ed27586e2aa8266b52dcfaa)_)
+* <a name="wezterm"></a> **Wez's Terminal Emulator** (_Linux_, _FreeBSD_, _Windows_): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_желательна версия far2l не старше 10.04.2023, commit [97aecaa](https://github.com/elfmz/far2l/commit/97aecaaa00915c704ed27586e2aa8266b52dcfaa)_)
     + расширенное взаимодействие клавиш осуществляется
-        - в _Linux/FreeBSD/macOS_ через режим [kitty](https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol), который в wezterm надо включать вручную: прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true`
-            - в _macOS_ похоже в wezterm режим kitty не работает корректно (_!!! уточнить что работает, а что нет у wezterm в macOS !!!_)
+        - в _Linux/FreeBSD_ через режим [kitty](https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol), который в wezterm надо включать вручную: прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true`
         - в _Windows_ через [win32-input-mode](https://wezfurlong.org/wezterm/config/key-encoding.html#windows), который включен по умолчанию (в Windows режим kitty похоже сломан и его включать ни в коем случае не нужно)
+        - в _macOS_ похоже в wezterm режим kitty не работает корректно (_!!! уточнить что работает, а что нет у wezterm в macOS !!!_)
     + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52)
     + <a name="wezterm-keys"></a> чтобы https://github.com/wez/wezterm не перехватывал **Ctrl/Shift-PgUp/PgDn** и **Ctrl-Shift-стрелки**, в `~/.wezterm.lua` (согласно [faq](https://wezfurlong.org/wezterm/config/keys.html)) допишите
         ```
@@ -120,11 +165,6 @@ _Особенность сборок под macOS (спасибо за уточ�
         }
         ```
 
-* свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) (_необходима версия far2l не старше конца марта 2023 года_)
-    + расширенное взаимодействие клавиш осуществляется с помощью [win32-input-mode](https://github.com/microsoft/terminal/pull/6309)
-    + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52)
-    + (!) в Windows Terminal присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
-
 * <a name="iTerm2"></a> **iTerm2** (_macOS_): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (_желательна версия far2l не старше 21.04.2023, commit [65b964c](https://github.com/elfmz/far2l/commit/65b964c97a2f278394a04fffdd06d7d1d35beedc)_)
     + расширенное взаимодействие клавиш осуществляется с помощью [iTerm2 "raw keyboard" protocol](https://gitlab.com/gnachman/iterm2/-/issues/7440#note_129307021)
     + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом iTerm2: откройте `настройки` / `preferences` и перейдите в `Общие настройки` / `General`; включите опцию `Приложения в терминале могут получить доступ к буферу обмена` / `Applications in terminal may access clipboard`
@@ -132,62 +172,21 @@ _Особенность сборок под macOS (спасибо за уточ�
         - правый **Option** (версия **Alt** на маках) трактуется  как правый **Control**, т.к. правый **Control** есть не на всех мак-клавиатурах (**Command** использовать нельзя — он занят хоткеями самого терминала, а правый **Alt** в far2l всё равно не используется);
         - после Paste режим расширенной поддержки клавиатуры включается не сразу, а после **первого нажатия** любой кнопки из тех, что работают в **классическом терминальном режиме**.
 
-# Дистанционный доступ к far2l на удаленном компьютере (ssh-клиенты, поддерживающие расширенные сочетания клавиш far2l)
-* При **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения** (поведение изменяется ключами запуска `--immortal` и `--mortal`), и при последующем запуске far2l найдёт предыдущий запущенный и попробует **восстановиться**. В случае если переподключение с нового ip, а серверный sshd ещё довольно долго ждёт переподключения с того же ip и far2l не подхватывается, то следующим [скриптом](https://stackoverflow.com/a/66233757/1020550) можно грохнуть все сеансы кроме текущего, после чего старый far2l подхватывается уже нормально:
-    ```
-    #!/bin/bash
-    current=$(tty | cut -d/ -f3-)
-    all=$(ps -A -o tty | grep pts/ | grep -v $current)
-    for i in $all ; do
-        pkill -9 -t $i
-    done
-    ```
+* свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) (_необходима версия far2l не старше конца марта 2023 года_)
+    + расширенное взаимодействие клавиш осуществляется с помощью [win32-input-mode](https://github.com/microsoft/terminal/pull/6309)
+    + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52)
+    + (!) в Windows Terminal присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
 
-* Для передачи на запущенный на удалённом компьютере far2l **расширенных сочетаний клавиш** и **буфера обмена** необходимо инициировать соединение из **умеющих это клиентов**.
+* **putty4far2l** (Windows ssh-клиент): https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
+    + клавиши и буфер обмена через _far2l TTY extensions support_
 
-    * Из **Linux** / ***BSD** / **macOS** для подключения к удалённому компьютеру:
+* **cyd01's KiTTY** (Windows ssh-клиент): https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty
+    + клавиши и буфер обмена через _far2l TTY extensions support_
+    + выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`).
 
-        + Встроенный **терминал far2l-gui** (клавиши и буфер обмена через _far2l TTY extensions support_):
-            - запускаем графический `far2l`, внутри него делаем `ssh example.com` (лучше из NetRocks plugin, но можно и просто в командной строке), там запускаем удаленный `far2l` в консольном режиме
-            - выдержка из помощи far2l по F1 раздел _Режимы интерфейса_ / _UI backends_:
-                > Если вы хотите запустить far2l удаленно с максимальным удобством, то рекомендуется либо запустить
-его из сессии подключения NetRocks, что позволяет использовать TTY|F режим. Если же это невозможно -
-рекомендуется запускать far2l в SSH сессии с включенным доверенным форвардингом протокола X11 и
-сжатием (ssh -Y -C ...) что позволяет использовать режим TTY|Xi или хотя бы TTY|X. При этом крайне не
-рекомендуется использовать доверенный форвардинг X11 при подключении к не доверенному серверу,
-поскольку это открывает коду, исполняемому на удаленном сервере, неконтролируемую возможность
-прослушивания ваших клавиатурных нажатий, копирования содержимого буфера обмена и скриншотов окон.
-Таким образом, TTY|F режим является единственным безопасным методом удаленного запуска far2l на не
-доверенном сервере с поддержкой всех привычных клавиатурных сочетаний и прочих удобств.
-            - выдержка из помощи far2l по F1 _NetRocks plugin_ раздел _Command line and remote FAR2L_:
-                > When entering commands in command line when panel displays usual files list you can open connection
-by typing NetRocks-supported protocol URL, like sftp://192.168.1.15 or alternatively you can open
-preconfigured site by invoking its name between triangle brackets and prefixed with net: prefix,
-like: net:<SITE>
-When entering commands in command line when panel displays active NetRocks connection of SFTP and SCP
-protocols - NetRocks will execute them directly on remote host, opening full-featured pseudoterminal
-for controlling remotely-executed commands. This essentially allows using NetRocks as SSH client with
-FAR2L-extended pseudoterminal.
-If you're working in GUI-based FAR2L you can run remote TTY-mode FAR2L directly in NetRocks SFTP/SCP
-connected panel and work in that remote FAR2L with user experience of local GUI-based version (full
-keyboard support, clipboard sharing, desktop notifications) as well as being sure that if connection
-suddenly drops - remote work will not be killed instantly, since remote terminal-based FAR2L will
-remain alive and active in background and next time you will reconnect and re-launch far2l - it will
-prompt to activate that backgrounded FAR2L instance.
-
-        + **kovidgoyal's kitty**: https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (необходим свежий far2l, подробности [выше](#kovidgoyal-kitty), клавиши через _kovidgoyal's kitty keyboard protocol_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
-        + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через _kovidgoyal's kitty keyboard protocol_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
-        + **iTerm2** (_только macOS_): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (необходим свежий far2l, подробности [выше](#iTerm2), клавиши через _iTerm2 "raw keyboard" protocol_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
-
-    * **Windows ssh-клиенты**:
-        + **putty4far2l**: https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases (клавиши и буфер обмена через _far2l TTY extensions support_)
-        + **cyd01's KiTTY**: https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty (клавиши и буфер обмена через _far2l TTY extensions support_)
-            - выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`).
-        + **putty-nd**: https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd (клавиши и буфер обмена через _far2l TTY extensions support_)
-            - для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
-        + свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) — необходима версия far2l не старше конца марта 2023 года, клавиши через _win32-input-mode_, для взаимодействия с клипбордом включить [OSC 52](#osc52)
-            - присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
-        + **Wez's Terminal Emulator**: https://github.com/wez/wezterm & https://wezfurlong.org/wezterm/installation.html (необходим свежий far2l, подробности [выше](#wezterm), клавиши через _win32-input-mode_, для взаимодействия с клипбордом включить [OSC 52](#osc52))
+* **putty-nd** (Windows ssh-клиент): https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd
+    + клавиши и буфер обмена через _far2l TTY extensions support_
+    + для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
 
 # Перехват комбинаций клавиш оболочками и особенности far2l в терминалах и под Wayland, проблемы буфера обмена
 * <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек.
