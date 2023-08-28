@@ -26,11 +26,13 @@ _Особенность сборок под macOS (спасибо за уточ�
 * **far2l** — основной проект от elfmz: https://github.com/elfmz/far2l
     + PPA (deb-пакеты для семейства Ubuntu, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
     + Fedora and CentOS packages: https://copr.fedorainfracloud.org/coprs/polter/far2l
-    + Portable сборка: https://github.com/unxed/far2l-deb/tree/master/portable
-        - по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
+    + <a name="portables"></a>Portable сборки:
+        - FAR2L portable nightly builds (x86_64 x86 aarch64 armhf armv7 ppc64le s390x): https://github.com/spvkgn/far2l-portable/releases
+        - редкообновляемая portable от unxed: https://github.com/unxed/far2l-deb/tree/master/portable
+        - portable по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_portable_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
     + Custom `.deb's`: https://github.com/unxed/far2l-deb/
-    + Debian unstable/sid (_редко обновляется_):
+    + Debian unstable/sid (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
         - https://packages.debian.org/unstable/utils/far2l
         - http://ftp.debian.org/debian/pool/main/f/far2l/
     + Appimage (_совсем редко обновляется_): https://github.com/area-of-dev/Far2l.AppImage/releases
@@ -72,7 +74,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         - для сразу всех плагинов выполните: компиляция `make`; установка в far2m: `sudo make install=1`
         - для только одного плагина (например `lfsearch`) выполните: компиляция `make lfsearch`; установка в far2m: `sudo make lfsearch install=1`
     + PPA (deb-пакеты для семейства Ubuntu, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/lua
-    + Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
+    + <a name="portables_far2m"></a>Скрипты для portable сборки: https://github.com/sorcodiv/far2lua-build
         - Обсуждение portable far2m (far2l+lua): https://github.com/shmuz/far2m/discussions/22
     + Manuals (в формате CHM): https://github.com/shmuz/far2m/tree/master/luafar/manuals
     + Wiki от shmuz: https://github.com/shmuz/far2m/wiki
