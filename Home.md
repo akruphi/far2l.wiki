@@ -43,7 +43,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         - openSUSE
         - OS X / macOS
     + FAR2L OpenWrt repo: https://github.com/spvkgn/far2l-openwrt
-    + OpenSUSE, Fedora, Ubuntu от viklequick: https://download.opensuse.org/repositories/home:/viklequick/
+    + <a name="viklequick"></a>OpenSUSE, Fedora, Ubuntu от viklequick: https://download.opensuse.org/repositories/home:/viklequick/
 
       <sub>нарезка пакетов мелкой лапшой:</sub>
         - <sub>`far2l-core` - только терминал (базовый)</sub>
@@ -60,6 +60,14 @@ _Особенность сборок под macOS (спасибо за уточ�
         - _Python plugins **входят** в far2l от elfmz_, **по умолчанию отключены**; для использования far2l должен быть собран:
             - с опцией `-DPYTHON=yes` — far2l собирается с python через `virtualenv`
             - с опцией `-DVIRTUAL_PYTHON=python3` — в cmake и в пакет уже ничего лишнего не попадает, используется системный python, но в системе тогда нужны установленные python-пакеты `cffi`, `pcpp` (необходимы для сборки) и `debugpy`, `adbutils` (необходимы для работы плагинов написанных на пайтоне); актуальный список нужных пакетов см. в [prebuild.sh](https://github.com/elfmz/far2l/blob/master/python/src/prebuild.sh)
+            - при некорректных сборках (совет автора из https://github.com/elfmz/far2l/issues/1818#issuecomment-1704766853):
+                > Not every time a python plugin is created correctly, cmake/make copies files betwen python source and build/install directory and maybe you have a mismatch between c code and python code. Sometimes it helps me to run these commands:
+                ```
+                #!/bin/bash
+                rm build/*
+                rm -rf build/python
+                rm -rf build/install/Plugins/python
+                ```
         - про python-плагин **uadb** для доступа к андроиду из фара: https://github.com/elfmz/far2l/issues/1207#issuecomment-1523735293
         - про python-плагин **udocker** для доступа к docker из фара: https://github.com/elfmz/far2l/issues/1500#issuecomment-1528872903
     + Wiki от elfmz: https://github.com/elfmz/far2l/wiki
