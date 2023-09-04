@@ -27,23 +27,31 @@ _Особенность сборок под macOS (спасибо за уточ�
     + PPA (deb-пакеты для семейства Ubuntu, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
     + Fedora and CentOS packages: https://copr.fedorainfracloud.org/coprs/polter/far2l
     + <a name="portables"></a>Portable сборки:
-        - FAR2L portable nightly builds (x86_64 x86 aarch64 armhf armv7 ppc64le s390x): https://github.com/spvkgn/far2l-portable/releases
+        - File Manager portable | AppImage: https://github.com/spvkgn/far2l-portable/releases
         - редкообновляемая portable от unxed: https://github.com/unxed/far2l-deb/tree/master/portable
         - portable по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_portable_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
-    + Custom `.deb's`: https://github.com/unxed/far2l-deb/
+    + Custom `.deb's`: https://github.com/unxed/far2l-deb
     + Debian unstable/sid (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
         - https://packages.debian.org/unstable/utils/far2l
-        - http://ftp.debian.org/debian/pool/main/f/far2l/
-    + Appimage (_совсем редко обновляется_): https://github.com/area-of-dev/Far2l.AppImage/releases
+        - http://ftp.debian.org/debian/pool/main/f/far2l
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
     + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
     + Спеки сборок под разные системы: https://github.com/elfmz/far2l/tree/master/packaging
-        - buildroot-скрипты для сборки под embedded платформы, такие как OpenWRT или DDWRT  — теперь можно запустить far2l даже на роутере
+        - buildroot-скрипты для сборки под embedded платформы, такие как OpenWRT или DDWRT — теперь можно запустить far2l даже на роутере
         - Debian
         - openSUSE
         - OS X / macOS
     + FAR2L OpenWrt repo: https://github.com/spvkgn/far2l-openwrt
+    + OpenSUSE, Fedora, Ubuntu от viklequick: https://download.opensuse.org/repositories/home:/viklequick/
+
+      <sub>нарезка пакетов мелкой лапшой:</sub>
+        - <sub>`far2l-core` - только терминал (базовый)</sub>
+        - <sub>`far2l-ttyxi` - добавление keys/clipboard через X</sub>
+        - <sub>`far2l-wxgtk` - добавление графического фронт-энда</sub>
+        - <sub>плагины нетрокса, россыпью: `far2l-plugins-netrocks-ftp`, `far2l-plugins-netrocks-nfs`, `far2l-plugins-netrocks-sftp`, `far2l-plugins-netrocks-smb`, `far2l-plugins-netrocks-webdav`</sub>
+        - <sub>`far2l-plugins-python` - пайтон, кому надо, без virtualenv - пользуется системным</sub>
+        - <sub>дополнительные плагины не из far2l, написанные отдельно: `far2l-plugins-editwrap`, `far2l-plugins-jumpword`, `far2l-plugins-netcfg`, `far2l-plugins-processes`, `far2l-plugins-sqlite`</sub>
     + far2l-termux: https://github.com/spvkgn/far2l-termux
     + macOS https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
