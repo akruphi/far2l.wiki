@@ -72,7 +72,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         - про python-плагин **udocker** для доступа к docker из фара: https://github.com/elfmz/far2l/issues/1500#issuecomment-1528872903
     + Wiki от elfmz: https://github.com/elfmz/far2l/wiki
 
-* <a name="plugins_ext"></a>**Внешние плагины/макросы** (внешние плагины _**не входят** в far2l от elfmz_; могут быть собраны либо отдельно и положены в каталог плагинов установленного far2l, обычно `/usr/lib/far2l/Plugins`; или добавлены в локальный каталог исходных кодов far2l, прописаны в CMakeLists.txt и собраны сразу вместе с far2l):
+* <a name="plugins_ext"></a>**Внешние плагины/макросы** (внешние плагины _**не входят** в far2l от elfmz_; могут быть взяты от авторов в виде бинарников и положены в каталог плагинов установленного far2l, обычно `/usr/lib/far2l/Plugins`; или добавлены в локальный каталог исходных кодов far2l, прописаны в CMakeLists.txt и собраны сразу вместе с far2l):
     + **jumpword** (far2l editor plugin for quick searching the word under cursor): https://github.com/axxie/far2l-jumpword/ <sub>(в описании пример прописывания в `key_macros.ini` быстрого вызова через комбинации клавиш)</sub>
     + **netcfg** (far2l net interfaces configuration plugin): https://github.com/VPROFi/netcfgplugin
     + **sqlplugin** (far2l sql db (sqlite, etc..) plugin): https://github.com/VPROFi/sqlplugin
