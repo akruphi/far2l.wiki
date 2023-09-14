@@ -256,6 +256,12 @@ prompt to activate that backgrounded FAR2L instance.
     - Подробнее: https://github.com/elfmz/far2l/issues/1658#issuecomment-1546638648 и [commit от 13.05.23](https://github.com/elfmz/far2l/commit/f87b91e3d8326ce4970de9b8238c69c6d8d2850b)
     - Варианты скриптов для не X11 сред: https://github.com/elfmz/far2l/issues/1520
 
+* <a name="macOS_workaround"></a>Костыль решения **проблемы macOS версии** при навязчивом регулярном **запросе разрешения при переходе по каталогам**:
+    * Многим помогает
+        ```
+        sudo codesign --force --deep --sign - /Applications/far2l.app
+        ```
+        <sup>Подробности и обсуждение: https://github.com/elfmz/far2l/issues/1754</sup>
 
 # Полезности
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а; [про артефакты и опечатки](https://github.com/elfmz/far2l/discussions/1249)).
