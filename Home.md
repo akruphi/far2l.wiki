@@ -24,17 +24,17 @@ _Особенность сборок под macOS (спасибо за уточ�
 
 # Источники far2l
 * **far2l** — основной проект от elfmz: https://github.com/elfmz/far2l
-    + PPA (deb-пакеты для семейства Ubuntu, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
-    + Fedora and CentOS packages: https://copr.fedorainfracloud.org/coprs/polter/far2l
-    + <a name="portables"></a>Portable сборки:
-        - File Manager portable | AppImage: https://github.com/spvkgn/far2l-portable/releases
-        - редкообновляемая portable от unxed: https://github.com/unxed/far2l-deb/tree/master/portable
-        - portable по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
+    + **PPA** (deb-пакеты для **семейства Ubuntu**, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
+    + **Fedora** and **CentOS** packages (_обновляется примерно раз в месяц_): https://copr.fedorainfracloud.org/coprs/polter/far2l
+    + <a name="portables"></a>**Portable** (_with TTY X/Xi backend_) | **AppImage** (_with wx-GUI and some extra plugins_): https://github.com/spvkgn/far2l-portable/releases
+        - по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_portable_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
-    + Custom `.deb's`: https://github.com/unxed/far2l-deb
+    + Скрипт для собственной сборки `.deb` из исходников: https://github.com/unxed/far2l-deb
     + Debian unstable/sid (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
         - https://packages.debian.org/unstable/utils/far2l
         - http://ftp.debian.org/debian/pool/main/f/far2l
+    + Ubuntu packages (_редко обновляется на основе пакета из Debian_):
+        - https://packages.ubuntu.com/search?keywords=far2l
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
     + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
     + Спеки сборок под разные системы: https://github.com/elfmz/far2l/tree/master/packaging
