@@ -261,7 +261,7 @@ prompt to activate that backgrounded FAR2L instance.
         ```
         sudo codesign --force --deep --sign - /Applications/far2l.app
         ```
-        <sup>Подробности и обсуждение: https://github.com/elfmz/far2l/issues/1754</sup>
+        <sup>далее хватает 1 разрешения. Подробности и обсуждение: https://github.com/elfmz/far2l/issues/1754</sup>
 
 # Полезности
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а; [про артефакты и опечатки](https://github.com/elfmz/far2l/discussions/1249)).
