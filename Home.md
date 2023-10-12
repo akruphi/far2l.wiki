@@ -49,7 +49,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         - <sub>`far2l-core` - только терминал (базовый)</sub>
         - <sub>`far2l-ttyxi` - добавление keys/clipboard через X</sub>
         - <sub>`far2l-wxgtk` - добавление графического фронт-энда</sub>
-        - <sub>плагины нетрокса, россыпью: `far2l-plugins-netrocks-ftp`, `far2l-plugins-netrocks-nfs`, `far2l-plugins-netrocks-sftp`, `far2l-plugins-netrocks-smb`, `far2l-plugins-netrocks-webdav`</sub>
+        - <sub>плагины нетрокса, россыпью: `far2l-plugins-netrocks-ftp`, `far2l-plugins-netrocks-nfs`, `far2l-plugins-netrocks-sftp`, `far2l-plugins-netrocks-shell`, `far2l-plugins-netrocks-smb`, `far2l-plugins-netrocks-webdav`</sub>
         - <sub>`far2l-plugins-python` - пайтон, кому надо, без virtualenv - пользуется системным</sub>
         - <sub>дополнительные плагины не из far2l, написанные отдельно: `far2l-plugins-editwrap`, `far2l-plugins-jumpword`, `far2l-plugins-netcfg`, `far2l-plugins-processes`, `far2l-plugins-sqlite`</sub>
     + far2l-termux: https://github.com/spvkgn/far2l-termux
@@ -267,6 +267,13 @@ prompt to activate that backgrounded FAR2L instance.
     - Можно сменить оболочку через **F9⇒Параметры⇒Настройки командной строки⇒Использовать шелл**, но тогда командная строка будет работать с значительными ограничениями/ошибками, особенно с собственными командами оболочки, см. https://github.com/elfmz/far2l/issues/1264#issuecomment-1045334082
     - Если в вашей системе нет **bash**, желательно установить его и использовать только bash в far2l.
     - Если по умолчанию ваша системная оболочка не bash, возможно, вам будет удобно также прописать ваши переменные среды, алиасы и т.п. в файлах запуска bash.
+
+
+* <a name="NetRocks-SFTP"></a>**Скорость NetRocks-SFTP**:
+    - На **скорость NetRocks-SFTP** заметно влияет настройка:
+    `Site connection settings ⇒ Protocol options ⇒ Max read block size, bytes`.
+    По умолчанию 32768, а это очень малое значение, попробуйте поставить, например, 131072.
+    - Еще, если в настройке `Site connection settings ⇒ Extra options ⇒ Keepalive, seconds` стоит не 0, то потери скорости.
 
 
 # Полезности
