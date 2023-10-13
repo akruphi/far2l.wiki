@@ -29,6 +29,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + <a name="portables"></a>**Portable** (_with TTY X/Xi backend_) | **AppImage** (_with wx-GUI and some extra plugins_): https://github.com/spvkgn/far2l-portable/releases
         - по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
+        - нюансы сборок Portable  [см. ниже](#portables_nuance)
     + Скрипт для собственной сборки `.deb` из исходников: https://github.com/unxed/far2l-deb
     + Debian unstable/sid (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
         - https://packages.debian.org/unstable/utils/far2l
@@ -602,7 +603,7 @@ prompt to activate that backgrounded FAR2L instance.
 * Ctrl-F10 — Позиционировать на активной панели в каталог и текущий редактируемый файл (без выхода из редактора)
 ```
 
-# Особенности работы с portable-сборками
+# <a name="portables_nuance"></a>Особенности работы с portable-сборками
 
 * Все выкладываемые в настоящий момент на https://github.com/spvkgn/far2l-portable/releases сборки собраны на основе **TTYXi** под соответствующую платформу (aarch64, amd64, i386). В сборках опции «одиночное нажатие ESC», «поддержка OSC 52» и «автосохранение настроек» включены по умолчанию.
 
