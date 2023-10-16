@@ -24,18 +24,21 @@ _Особенность сборок под macOS (спасибо за уточ�
 
 # Источники far2l
 * **far2l** — основной проект от elfmz: https://github.com/elfmz/far2l
-    + **PPA** (deb-пакеты для **семейства Ubuntu**, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
+    + <a name="PPA"></a>**PPA** (deb-пакеты для **семейства Ubuntu**, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
     + **Fedora** and **CentOS** packages (_обновляется примерно раз в месяц_): https://copr.fedorainfracloud.org/coprs/polter/far2l
     + <a name="portables"></a>**Portable** (_with TTY X/Xi backend_) | **AppImage** (_with wx-GUI and some extra plugins_): https://github.com/spvkgn/far2l-portable/releases
         - по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
         - нюансы сборок Portable  [см. ниже](#portables_nuance)
     + Скрипт для собственной сборки `.deb` из исходников: https://github.com/unxed/far2l-deb
-    + Debian unstable/sid (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
+    + **Debian** unstable/sid (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
         - https://packages.debian.org/unstable/utils/far2l
         - http://ftp.debian.org/debian/pool/main/f/far2l
-    + Ubuntu packages (_редко обновляется на основе пакета из Debian_):
+    + **Ubuntu** packages (_редко обновляется на основе пакета из Debian_):
         - https://packages.ubuntu.com/search?keywords=far2l
+
+        <sub>(!) На октябрь 2023 пакеты из официальных репозитариев Debian и Ubuntu основны только на TTYXi и содержат чрезмерное количество зависимостей. Более предподчительно устанавливать версии из [PPA](#PPA) или от [viklequick](#viklequick), которые более аккуратно разбиты на части и имеют продуманую компановку.</sub>
+
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
     + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
     + Спеки сборок под разные системы: https://github.com/elfmz/far2l/tree/master/packaging
@@ -635,5 +638,20 @@ prompt to activate that backgrounded FAR2L instance.
 * По умолчанию **хранит настройки** где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей.
 
-* Если Вы скопировали **развернутую портабельную версию**, то в этом случае запускать распакованный `./far2l` ОБЯЗАТЕЛЬНО только, когда ТЕКУЩИМ КАТАЛОГОМ является каталог с `./far2l` (иначе не сработают относительные пути); обходной путь — запускать через [far2l.sh](https://github.com/unxed/far2l-deb/blob/master/portable/far2l.sh)
-> Portable версия тащит в себе собственный загрузчик, возможно отличный от системного (потому что к нему привязана собственная версия Си-библиотеки `libc`, а к ней — все остальные используемые portable-версией библиотеки), а указать путь к кастомному загрузчику в бинарнике можно только относительно текущей папки.
+* Если Вы скопировали **развернутую портабельную версию**, то в этом случае 
+    - запускать распакованный `./far2l` ОБЯЗАТЕЛЬНО только, когда ТЕКУЩИМ КАТАЛОГОМ является каталог с `./far2l` (иначе не сработают относительные пути);
+    - обходной путь — запускать через **far2l.sh**
+        ```
+        #!/bin/bash
+        pushd "$(pwd)"
+        cd "$(dirname "$0")"
+        chmod +x lib/ld-linux*
+        chmod +x far2l
+        chmod +x far2l_sudoapp
+        chmod +x far2l_askpass
+        find . -type f -iname "*far-plug*" -exec chmod +x {} \;
+        find . -type f -iname "*.broker" -exec chmod +x {} \;
+        ./far2l
+        popd
+        ```
+    > Portable версия тащит в себе собственный загрузчик, возможно отличный от системного (потому что к нему привязана собственная версия Си-библиотеки `libc`, а к ней — все остальные используемые portable-версией библиотеки), а указать путь к кастомному загрузчику в бинарнике можно только относительно текущей папки.
