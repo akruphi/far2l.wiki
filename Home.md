@@ -285,11 +285,12 @@ prompt to activate that backgrounded FAR2L instance.
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а; [про артефакты и опечатки](https://github.com/elfmz/far2l/discussions/1249)).
 
 * Серия (еже/полу)годовых обзоров достижений far2l от [unxed](https://github.com/unxed):
-    - https://habr.com/ru/post/724118/
-    - https://habr.com/ru/post/698450/
-    - https://habr.com/ru/post/645475/
-    - https://habr.com/ru/post/593451/
-    - https://habr.com/ru/post/524370/
+    - https://habr.com/ru/articles/768328/
+    - https://habr.com/ru/articles/724118/
+    - https://habr.com/ru/articles/698450/
+    - https://habr.com/ru/articles/645475/
+    - https://habr.com/ru/articles/593451/
+    - https://habr.com/ru/articles/524370/
 
 * <a name="config"></a> Расположение **персональных настроек far2l** и истории
     - по умолчанию far2l работает с настройками хранящимися в `~/.config/far2l` или в `$XDG_CONFIG_HOME/far2l`
