@@ -10,7 +10,7 @@
 * **TTYXi** — работает в консоли, зависимости буквально от пары иксовых либ (для поддержки всех-всех сочетаний клавиш и буфера обмена), почти идеальный UX;
 * **TTY** — чистая консоль, никаких иксовых зависимостей, UX с некоторыми ограничениями (теперь полноценно работает при запуске в соответствующих [эмуляторах терминалов](#tty-terminals), используя их расширенные возможности передачи клавиш).
 
-В официальные репозитории [Debian](https://packages.debian.org/unstable/utils/far2l) и в [Ubuntu](https://packages.ubuntu.com/search?keywords=far2l) пошёл вариант **TTYXi**.
+В официальные репозитории [Debian](#debian) и в [Ubuntu](#ubuntu) пошёл вариант **TTYXi**.
 
 При сборке вручную `-DUSEWX=no` отключает сборку GUI бекенда. Если wxWidgets не установлены, тоже будет собираться без него. Будет ли собираться модуль TTYXi, зависит от наличия в системе пакетов libx11-dev и libxi-dev. TTY версия собирается всегда. Подробности: https://github.com/elfmz/far2l#additional-build-configuration-options
 
@@ -31,13 +31,13 @@ _Особенность сборок под macOS (спасибо за уточ�
 `./far2l_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
         - нюансы сборок Portable  [см. ниже](#portables_nuance)
     + Скрипт для собственной сборки `.deb` из исходников: https://github.com/unxed/far2l-deb
-    + **Debian** unstable/sid (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
-        - https://packages.debian.org/unstable/utils/far2l
+    + <a name="debian"></a>**Debian** sid (unstable) / trixie (testing) / backports (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
+        - https://packages.debian.org/search?keywords=far2l&searchon=names&suite=all&section=all
         - http://ftp.debian.org/debian/pool/main/f/far2l
-    + **Ubuntu** packages (_редко обновляется на основе пакета из Debian_):
+    + <a name="ubuntu"></a>**Ubuntu** packages (_редко обновляется на основе пакета из Debian_):
         - https://packages.ubuntu.com/search?keywords=far2l
 
-        <sub>(!) На октябрь 2023 пакеты из официальных репозитариев Debian и Ubuntu не только излишне выдержаны (far2l от 30.05.2023) и основаны только на TTYXi, но и содержат ЧРЕЗМЕРНОЕ количество зависимостей (особенно лишни компоненты X для серверов). Более предпочтительно устанавливать версии из [PPA](#PPA) или от [viklequick](#viklequick), которые более аккуратно разбиты на части и имеют продуманную компоновку.</sub>
+        <sub>(!) На середину октября 2023 пакеты из официальных репозитариев Debian и Ubuntu не только излишне выдержаны (far2l от 30.05.2023) и основаны только на TTYXi, но и содержат ЧРЕЗМЕРНОЕ количество зависимостей (особенно лишни компоненты X для серверов). Более предпочтительно устанавливать версии из [PPA](#PPA) или от [viklequick](#viklequick), которые более аккуратно разбиты на части и имеют продуманную компоновку.</sub>
 
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
     + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
@@ -46,8 +46,8 @@ _Особенность сборок под macOS (спасибо за уточ�
         - Debian
         - openSUSE
         - OS X / macOS
-    + FAR2L OpenWrt repo: https://github.com/spvkgn/far2l-openwrt
-    + <a name="viklequick"></a>OpenSUSE, Fedora, Ubuntu от viklequick: https://download.opensuse.org/repositories/home:/viklequick/
+    + **OpenWrt**: https://github.com/spvkgn/far2l-openwrt
+    + <a name="viklequick"></a>**OpenSUSE**, **Fedora**, **Ubuntu** от viklequick: https://download.opensuse.org/repositories/home:/viklequick/
 
       <sub>нарезка пакетов мелкой лапшой:</sub>
         - <sub>`far2l-core` - только терминал (базовый)</sub>
@@ -57,8 +57,8 @@ _Особенность сборок под macOS (спасибо за уточ�
         - <sub>`far2l-full` - классическая сборка одним пакетом (но без пайтона, этот всегда отдельно) `= far2l-core + far2l-ttyxi + far2l-wxgtk + far2l-plugins-netrocks-*`</sub>
         - <sub>`far2l-plugins-python` - пайтон, кому надо, без virtualenv - пользуется системным</sub>
         - <sub>дополнительные плагины не из far2l, написанные отдельно: `far2l-plugins-editwrap`, `far2l-plugins-jumpword`, `far2l-plugins-netcfg`, `far2l-plugins-processes`, `far2l-plugins-sqlite`</sub>
-    + far2l-termux: https://github.com/spvkgn/far2l-termux
-    + macOS https://github.com/elfmz/far2l#osxmacos-install :
+    + **Termux**: https://github.com/spvkgn/far2l-termux
+    + **macOS** https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
     + <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & [#694](https://github.com/elfmz/far2l/issues/694) & [#982](https://github.com/elfmz/far2l/issues/982) & [#1261](https://github.com/elfmz/far2l/issues/1261)
