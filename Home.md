@@ -16,7 +16,7 @@
 
 _Особенность сборок под macOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTYXi — наиболее "жирный" вариант, потому что требует иксы._
 
-При установке из [PPA](https://launchpad.net/~far2l-team/+archive/ubuntu/ppa/+packages) (deb-пакеты для семейства Ubuntu) пакеты называются так:
+При установке из [PPA](#PPA) (deb-пакеты для семейства Ubuntu) пакеты называются так:
 * **far2l** — базовая версия, только TTY бекенд;
 * **far2l-gui** — отдельно бекенд GUI (_ставить в довесок поверх базовой far2l_);
 * **far2l-ttyx** — отдельно бекенд TTYXi (_ставить в довесок поверх базовой far2l_);
@@ -32,7 +32,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         - нюансы сборок Portable  [см. ниже](#portables_nuance)
     + Скрипт для собственной сборки `.deb` из исходников: https://github.com/unxed/far2l-deb
     + <a name="debian"></a>**Debian** sid (unstable) / trixie (testing) / backports (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
-        - https://packages.debian.org/search?keywords=far2l&searchon=names&suite=all&section=all
+        - https://packages.debian.org/search?keywords=far2l
         - http://ftp.debian.org/debian/pool/main/f/far2l
     + <a name="ubuntu"></a>**Ubuntu** packages (_редко обновляется на основе пакета из Debian_):
         - https://packages.ubuntu.com/search?keywords=far2l
@@ -331,6 +331,7 @@ prompt to activate that backgrounded FAR2L instance.
 
 * **Стандартные фичи far** благополучно скрашивающие жизнь и в far2l:
     - **скопировать кусок экрана** в буфер обмена: `Alt-Ins` ⇒ стрелками переместится к нужной позиции ⇒ выделение при помощи `Shift`-стрелки (или мышью) ⇒ `Enter` или `Ctrl-Ins`
+    - **быстрый переход на панели** к каталогу/файлу по имени через **Alt-буква** понимает подстановочные `*` и `?`, дальнейший перескок к удовлетворяющим критерию по **Ctrl+[Shift]+Enter**
     - **эскалация привилегий** — редактируешь конфиг в /etc, а при сохранении far2l если нужно запросит права рута (не надо заранее помнить и делать sudo).
 
 * Получить **имя/путь к файлу** с панелей:
@@ -577,6 +578,9 @@ prompt to activate that backgrounded FAR2L instance.
 * Ctrl-Left, Ctrl-Right — Изменить ширину (при пустой командной строке)
 
 * Alt-Left, Alt-Right, Alt-Home, Alt-End — Прокрутка длинных имён и описаний
+
+* Alt-буква — быстрый переход на панели к каталогу/файлу по имени понимает подстановочные * и ?,
+              дальнейший перескок к удовлетворяющим критерию по Ctrl+[Shift]+Enter
 
 В истории (команд, папок, просмотра/редактирования файлов),
 пользовательском меню, меню выбора точек монтирования и т.п.
