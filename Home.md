@@ -460,6 +460,15 @@ prompt to activate that backgrounded FAR2L instance.
     - в far2l история работает как [bash `$HISTCONTROL`](https://blog.programs74.ru/configure-history-in-linux/) с опциями `ignoredups` (не сохранять дубликаты подряд) и `erasedups` (вообще удалять дубликаты из истории);
     - для работы как `ignorespace` (начинающееся с пробела не попадает в историю) допишите `;" *"` в **F9⇒Параметры⇒Настройки автозавершения** ([источник](https://github.com/elfmz/far2l/issues/1626#issuecomment-1519181941))
 
+* <a name="mc_types"></a>Пометка символом типов каталогов и симлинков по аналогии с mc
+    - настраивается через **F9⇒Параметры⇒Раскраска файлов и группы сортировки⇒Опциональный символ пометки**
+    - пример настройки на скриншоте (именно в такой последовательности):
+
+    ![image](https://github.com/akruphi/far2l/assets/92621645/645bd4b8-0319-4428-ae78-0731e5752152)
+    - даёт следующий результат
+
+    ![image](https://github.com/akruphi/far2l/assets/92621645/59ef0bb5-a50c-4ee2-8c68-e432a900b1f0)
+
 * <a name="PCRE"></a>Использование **регулярных выражений** ([PCRE](https://www.opennet.ru/base/dev/pcre_perl_intro.txt.html)) в группах файловых масок (доступны везде, где маски, в том числе и поиске файлов по **Alt-F7**): начиная с [#1395](https://github.com/elfmz/far2l/pull/1395) в группах файловых масок корректно работают регулярные выражения. Пример использования регистронезависимого расширения для картинок:
 
     ![изображение](https://user-images.githubusercontent.com/92621645/236518468-2b30aab2-0ccf-4192-adb7-45d1ac84c582.png)
