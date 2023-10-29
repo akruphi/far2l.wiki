@@ -205,9 +205,34 @@ prompt to activate that backgrounded FAR2L instance.
 * **putty4far2l** (Windows ssh-клиент): https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
     + клавиши и буфер обмена через _far2l TTY extensions support_
 
-* **cyd01's KiTTY** (Windows ssh-клиент): https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty
+* <a name="cyd01_KiTTY"></a> **cyd01's KiTTY** (Windows ssh-клиент): https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty
     + клавиши и буфер обмена через _far2l TTY extensions support_
-    + выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`).
+    + выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`)
+    + цветовая схема сессии (править после сохранения сессии в реестре или в файле `Sessions\имя_сессии`) для проброса полных цветов far2l
+        ```
+        Colour0\187,187,187\
+        Colour1\255,255,255\
+        Colour2\0,0,0\
+        Colour3\85,85,85\
+        Colour4\0,0,0\
+        Colour5\0,255,0\
+        Colour6\0,0,0\
+        Colour7\85,85,85\
+        Colour8\128,0,0\
+        Colour9\255,85,85\
+        Colour10\0,187,0\
+        Colour11\85,255,85\
+        Colour12\187,187,0\
+        Colour13\255,255,85\
+        Colour14\0,0,128\
+        Colour15\85,85,255\
+        Colour16\187,0,187\
+        Colour17\255,85,255\
+        Colour18\0,128,128\
+        Colour19\85,255,255\
+        Colour20\187,187,187\
+        Colour21\255,255,255\
+        ```
 
 * **putty-nd** (Windows ssh-клиент): https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd
     + клавиши и буфер обмена через _far2l TTY extensions support_
