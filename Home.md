@@ -208,7 +208,7 @@ prompt to activate that backgrounded FAR2L instance.
 * <a name="cyd01_KiTTY"></a> **cyd01's KiTTY** (Windows ssh-клиент): https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty
     + клавиши и буфер обмена через _far2l TTY extensions support_
     + выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`)
-    + цветовая схема сессии (править после сохранения сессии в реестре или в файле `Sessions\имя_сессии`) для проброса полных цветов far2l
+    + цветовая схема сессии (править после сохранения сессии в реестре или в файле `Sessions\имя_сессии`) для проброса полных цветов far2l:
         ```
         Colour0\187,187,187\
         Colour1\255,255,255\
