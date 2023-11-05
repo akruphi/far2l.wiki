@@ -16,15 +16,16 @@
 
 _Особенность сборок под macOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTYXi — наиболее "жирный" вариант, потому что требует иксы._
 
-При установке из [PPA](#PPA) (deb-пакеты для семейства Ubuntu) пакеты называются так:
-* **far2l** — базовая версия, только TTY бекенд;
-* **far2l-gui** — отдельно бекенд GUI (_ставить в довесок поверх базовой far2l_);
-* **far2l-ttyx** — отдельно бекенд TTYXi (_ставить в довесок поверх базовой far2l_);
-* **far2l-tiny** — compact version (no GUI, no plugins, no manuals, only English).
-
 # Источники far2l
 * **far2l** — основной проект от elfmz: https://github.com/elfmz/far2l
     + <a name="PPA"></a>**PPA** (deb-пакеты для **семейства Ubuntu**, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
+
+        пакеты называются так:
+        * **far2l** — базовая версия, только TTY бекенд;
+        * **far2l-gui** — отдельно бекенд GUI (_ставить в довесок поверх базовой far2l_);
+        * **far2l-ttyx** — отдельно бекенд TTYXi (_ставить в довесок поверх базовой far2l_);
+        * **far2l-tiny** — compact version (no GUI, no plugins, no manuals, only English).
+
     + **Fedora** and **CentOS** packages (_обновляется примерно раз в месяц_): https://copr.fedorainfracloud.org/coprs/polter/far2l
     + <a name="portables"></a>**Portable** (_with TTY X/Xi backend_) | **AppImage** (_with wx-GUI and some extra plugins_): https://github.com/spvkgn/far2l-portable/releases
         - по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
