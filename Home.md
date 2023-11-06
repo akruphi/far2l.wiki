@@ -33,11 +33,17 @@ _Особенность сборок под macOS (спасибо за уточ�
         - нюансы сборок Portable  [см. ниже](#portables_nuance)
     + Скрипт для собственной сборки `.deb` из исходников: https://github.com/unxed/far2l-deb
     + <a name="debian"></a>**Debian** [sid-unstable / trixie-testing / bookworm-backports] packages (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
-        - редко обновляемую только TTYXi версию far2l можно ставить стандартным способом `sudo apt install far2l`
+        - редко обновляемую только TTYXi версию far2l можно ставить стандартным способом
+        ```
+        sudo apt install far2l
+        ```
         - https://packages.debian.org/search?keywords=far2l
         - http://ftp.debian.org/debian/pool/main/f/far2l
     + <a name="ubuntu"></a>**Ubuntu** [mantic 23.10 / noble 24.04] packages (_редко обновляется на основе пакета из Debian_):
-        - редко обновляемую только TTYXi версию far2l можно ставить стандартным способом `sudo apt install far2l`
+        - редко обновляемую только TTYXi версию far2l можно ставить стандартным способом
+        ```
+        sudo apt install far2l
+        ```
         - https://packages.ubuntu.com/search?keywords=far2l
 
         <sub>(!) На середину октября 2023 пакеты из официальных репозитариев Debian и Ubuntu не только излишне выдержаны (far2l от 30.05.2023) и основаны только на TTYXi, но и содержат ЧРЕЗМЕРНОЕ количество зависимостей (особенно лишни компоненты X при установке на сервера). Более предпочтительно устанавливать версии из [PPA](#PPA) или от [viklequick](#viklequick), которые более аккуратно разбиты на части и имеют продуманную компоновку.</sub>
