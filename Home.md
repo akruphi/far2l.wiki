@@ -32,7 +32,7 @@ _Особенность сборок под macOS (спасибо за уточ�
 `./far2l_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
         - нюансы сборок Portable  [см. ниже](#portables_nuance)
     + Скрипт для собственной сборки `.deb` из исходников: https://github.com/unxed/far2l-deb
-    + <a name="debian"></a>**Debian** [sid-unstable / trixie-testing / bookworm-backports] packages (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
+    + <a name="debian"></a>**Debian** [sid-unstable / 13 trixie-testing / 12 bookworm-backports] packages (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
         - редко обновляемую только TTYXi версию far2l можно ставить стандартным способом
             ```
             sudo apt install far2l
