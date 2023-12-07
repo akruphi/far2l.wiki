@@ -28,7 +28,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         * **far2l-ttyx** — отдельно бекенд TTY|Xi (_ставить в довесок поверх базовой far2l_);
         * **far2l-tiny** — compact version (no GUI, no plugins, no manuals, only English).
 
-        <sub>Для Mint использовать пакет из соотвеетствующей версии Ubuntu, например, для Linux Mint Mate 21.2 репозиторий Far2l `http://ppa.launchpad.net/far2l-team/ppa/ubuntu jammy main`</sub>
+        <sub>Для Mint использовать пакет из соотвеетствующей версии Ubuntu, например, для Linux Mint Mate 21.2 репозиторий Far2l `http://ppa.launchpad.net/far2l-team/ppa/ubuntu jammy main`. Таблицу соответствия версий см., например, в https://en.wikipedia.org/wiki/Linux_Mint#Releases</sub>
 
     + **Fedora** and **CentOS** packages (_обновляется примерно раз в месяц_): https://copr.fedorainfracloud.org/coprs/polter/far2l
     + <a name="portables"></a>**Portable** (_with TTY X/Xi backend_) | **AppImage** (_with wx-GUI and some extra plugins_): https://github.com/spvkgn/far2l-portable/releases
