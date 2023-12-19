@@ -112,6 +112,13 @@ _Особенность сборок под macOS (спасибо за уточ�
     + **far2l-EditWrap** (port of EditWrap plugin for far2l Linux Far Manager fork): https://github.com/unxed/far2l-EditWrap <sub>(по сравнению с встроенным плагином **Align block** ничего существенного не добавляет, интересен как пример портирования плагинов)</sub>
     + **far2l-fpc-helloworld** (пример портирования pascal-плагинов с использованием FreePascal): https://github.com/unxed/far2l-fpc-helloworld
 
+* **far 2 encyclopedia** (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
+    + CHM: https://github.com/elfmz/far2l/issues/1135
+    + Online (более свежий раздел с макросами): https://api.farmanager.com/ru/macro/
+
+<sub>_Note: смотреть CHM в Linux, например, через [xCHM](https://github.com/rzvncj/xCHM) (наиболее корректно) или через [Okular](https://ru.wikipedia.org/wiki/Okular) — просмотр CHM как подряд идущих страниц, но возможны сбои рендеринга текста ссылок и области щелчка по ним._</sub>
+
+# Источники far2m
 * <a name="far2m"></a>**far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
     + **Макросы и плагины** для Lua-форка: https://github.com/shmuz/LuaFAR-2M
         - если far2m установлен не стандартно, то перед компиляцией уточните путь `FARSOURCE` в `config.mak`
@@ -125,12 +132,6 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Wiki от shmuz: https://github.com/shmuz/far2m/wiki
     + Классический формат макросов far2 (из файла `~/.config/far2m/settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3
     + Lua-макросы (подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm)) размещать в каталоге `~/.config/far2m/Macros/scripts` или создавая там подкаталоги (с любой глубиной вложенности); имена самих файлов с макросами - на усмотрение пользователя, только расширение должно быть правильное (`.lua` или `.moon`); каждый файл может содержать произвольное количество макросов
-
-* **far 2 encyclopedia** (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
-    + CHM: https://github.com/elfmz/far2l/issues/1135
-    + Online (более свежий раздел с макросами): https://api.farmanager.com/ru/macro/
-
-<sub>_Note: смотреть CHM в Linux, например, через [xCHM](https://github.com/rzvncj/xCHM) (наиболее корректно) или через [Okular](https://ru.wikipedia.org/wiki/Okular) — просмотр CHM как подряд идущих страниц, но возможны сбои рендеринга текста ссылок и области щелчка по ним._</sub>
 
 # Дистанционный доступ к far2l на удаленном компьютере
 * При **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения** (поведение изменяется ключами запуска `--immortal` и `--mortal`), и при последующем запуске far2l найдёт предыдущий запущенный и попробует **восстановиться**. В случае если переподключение с нового ip, а серверный sshd ещё довольно долго ждёт переподключения с того же ip и far2l не подхватывается, то следующим [скриптом](https://stackoverflow.com/a/66233757/1020550) можно грохнуть все сеансы кроме текущего, после чего старый far2l подхватывается уже нормально:
