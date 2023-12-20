@@ -2,7 +2,7 @@
 
 **far2m** is Linux port of FAR2 with FAR3 macro system and extended plugins' API _developed by shmuz_: https://github.com/shmuz/far2m
 
-<sup>Большинство информации ниже, описыающей far2l, применимо как к far2l, так и к far2m.</sup>
+<sup>Большинство информации ниже, описывающей far2l, применимо как к far2l, так и к far2m (*far2m отпочковался от far2l 2.5.0 в мае 2022 года и часть появившихся после этого нововведений в far2m не перетащено*).</sup>
 
 Данное wiki наполняется на основе обсуждений/разъяснений в дружном https://t.me/far2l_ru
 
