@@ -2,6 +2,8 @@
 
 **far2m** is Linux port of FAR2 with FAR3 macro system and extended plugins' API _developed by shmuz_: https://github.com/shmuz/far2m
 
+<sup>Большинство информации ниже, описыающей far2l, применимо как к far2l, так и к far2m.</sup>
+
 Данное wiki наполняется на основе обсуждений/разъяснений в дружном https://t.me/far2l_ru
 
 # Варианты сборок
@@ -25,7 +27,6 @@ _Особенность сборок под macOS (спасибо за уточ�
 - для принудительного запуска минимального варианта TTY используйте в командной строке: `far2l --tty --nodetect --ee`;
 
 (подробнее про ключи запуска см. `far2l --help`).
-
 
 
 # Источники far2l
@@ -120,7 +121,10 @@ _Особенность сборок под macOS (спасибо за уточ�
 
 # Источники far2m
 * <a name="far2m"></a>**far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
-    + **Макросы и плагины** для Lua-форка: https://github.com/shmuz/LuaFAR-2M
+
+    <sup>*Far2m отпочковался от far2l 2.5.0 в мае 2022 года и часть появившихся после этого нововведений в far2m не перетащено (например, даты в истории, far:about и т.п.)*</sup>
+
+    + **Макросы и плагины** для Lua-форка: https://github.com/shmuz/luafar2m
         - если far2m установлен не стандартно, то перед компиляцией уточните путь `FARSOURCE` в `config.mak`
         - для сразу всех плагинов выполните: компиляция `make`; установка в far2m: `sudo make install=1`
         - для только одного плагина (например `lfsearch`) выполните: компиляция `make lfsearch`; установка в far2m: `sudo make lfsearch install=1`
@@ -288,8 +292,8 @@ prompt to activate that backgrounded FAR2L instance.
 
 * **Запуск из консоли**:
     - `far2l` — если установлен far2l-gui, то даже при запуске из эмулятора-терминала в графической среде запустится wx-версия;
-    - `far2l --tty` — запуск в консоли всегда именно консольной версии;
-    - `far2l --tty --ee` — запуск консольной версии и обработка ESC expiration to avoid need for double ESC presses (`--ee` valid only in TTY mode without FAR2L extensions);
+    - `far2l --tty` — запуск в консоли всегда именно консольной версии TTY|Xi;
+    - `far2l --tty --nodetect --ee` — запуск минимальной консольной версии TTY и обработка ESC expiration to avoid need for double ESC presses (`--ee` valid only in TTY mode without FAR2L extensions);
     - `far2l --help` — список ключей запуска, в том числе и FAR2L backend-specific options.
     - Запуск из консоли и **открытие** на панели **текущей директории**:
         + (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)): в `~/.config/far2l/settings/panel.ini` в секции `[Panel/Left]` или `[Panel/Right]` прописать `Folder=$PWD` (!) внимание: любое сохранение настроек перезапишет этот пункт и надо будет прописывать заново;
