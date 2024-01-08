@@ -135,7 +135,8 @@ _Особенность сборок под macOS (спасибо за уточ�
     + **Manuals** (в формате CHM): https://github.com/shmuz/far2m/tree/master/luafar/manuals
     + Wiki от shmuz: https://github.com/shmuz/far2m/wiki
     + Классический формат макросов far2 (из файла `~/.config/far2m/settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3
-    + Lua-макросы (подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm)) размещать в каталоге `~/.config/far2m/Macros/scripts` или создавая там подкаталоги (с любой глубиной вложенности); имена самих файлов с макросами - на усмотрение пользователя, только расширение должно быть правильное (`.lua` или `.moon`); каждый файл может содержать произвольное количество макросов
+    + Lua-макросы (подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm)) размещать в каталоге `~/.config/far2m/Macros/` (в подкаталогах `scripts` и `internal`) или создавая там подкаталоги (с любой глубиной вложенности); имена самих файлов с макросами - на усмотрение пользователя, только расширение должно быть правильное (`.lua` или `.moon`); каждый файл может содержать произвольное количество макросов
+        - Если это записанные клавиатурные макросы, то они там появятся только после сохранения конфигурации фара (или команды `macro:save`).
 
 # Дистанционный доступ к far2l на удаленном компьютере
 * При **обрыве сессии** запущенный на удаленном far2l не умирает, а остается **ждать переподключения** (поведение изменяется ключами запуска `--immortal` и `--mortal`), и при последующем запуске far2l найдёт предыдущий запущенный и попробует **восстановиться**. В случае если переподключение с нового ip, а серверный sshd ещё довольно долго ждёт переподключения с того же ip и far2l не подхватывается, то следующим [скриптом](https://stackoverflow.com/a/66233757/1020550) можно грохнуть все сеансы кроме текущего, после чего старый far2l подхватывается уже нормально:
@@ -454,7 +455,7 @@ prompt to activate that backgrounded FAR2L instance.
     - **Shift-F2** — пересохранение текущего документа с возможностью изменения _кодовой страницы_, _BOM_, _перевода строк_ (CR LF, CR, LF).
     - **F5** — вкл/выкл отображения пробельных символов (пробелы, табуляции).
     - **Ctrl-F5** — смена для вновь вводимых **TAB** режима ввода: либо остаются **TAB**, либо меняются на заданное число пробелов (настраиваются через **Shift-F5** или **F9**/**Alt-Shift-F9** или на основе файлов `.editorconfig` см. https://editorconfig.org/ и https://github.com/elfmz/far2l/issues/1222 ).
-    - **Работа с парными скобками в редакторе** поддерживается на уровне плагина **FarColorer** (на основе [Colorer](https://github.com/colorer/Colorer-schemes)) и обладает вкусными возможностями доступными изначально лишь через F11⇒FarColorer. Для навешивания на эти возможности комбинаций клавиш (как прописано в помощи по FarColorer, но не работает) добавить в `~/.config/far2l/settings/key_macros.ini` следующий код (спасибо за совет t.me/yfinkel):
+    - <a name="colorer"></a>**Работа с парными скобками в редакторе** поддерживается на уровне плагина **FarColorer** (на основе [Colorer](https://github.com/colorer/Colorer-schemes)) и обладает вкусными возможностями доступными изначально лишь через F11⇒FarColorer. Для навешивания на эти возможности комбинаций клавиш (как прописано в помощи по FarColorer, но не работает) добавить в `~/.config/far2l/settings/key_macros.ini` следующий код (спасибо за совет t.me/yfinkel):
         ```
         [KeyMacros/Editor/AltL]
         DisableOutput=0x1
@@ -496,6 +497,87 @@ prompt to activate that backgrounded FAR2L instance.
         Sequence=F11 F 8
         Description=Editor->FarColorer->Find Function
         ```
+        + <details>
+            <summary>lua-макросы для far2m <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
+            (спасибо [bigvax](https://github.com/bigvax), класть в каталог `~/.config/far2m/Macros/scripts`, например, в файл `Colorer.lua`)
+
+            ```
+            Macro {
+            	description="Colorer: Список типов";
+            	area="Editor";
+            	key="AltL";
+            	action=function()
+            		Keys("F11 F 1")
+            	end;
+            }
+
+            Macro {
+            	description="Colorer: Найти парную скобку";
+            	area="Editor";
+            	key="Alt[";
+            	action=function()
+            		Keys("F11 F 2")
+            	end;
+            }
+
+            Macro {
+            	description="Colorer: Выделить блок со скобками";
+            	area="Editor";
+            	key="Alt]";
+            	action=function()
+            		Keys("F11 F 3")
+            	end;
+            }
+            Macro {
+            	description="Colorer: Выделить блок между скобок";
+            	area="Editor";
+            	key="AltP";
+            	action=function()
+            		Keys("F11 F 4")
+            	end;
+            }
+
+            Macro {
+            	description="Colorer: Список функций";
+            	area="Editor";
+            	key="Alt;";
+            	action=function()
+            		Keys("F11 F 5")
+            	end;
+            }
+
+            Macro {
+            	description="Colorer: Список ошибок";
+            	area="Editor";
+            	key="Alt'";
+            	action=function()
+            		Keys("F11 F 6")
+            	end;
+            }
+
+            Macro {
+            	description="Colorer: Выбрать текущий регион";
+            	area="Editor";
+            	key="AltK";
+            	action=function()
+            		Keys("F11 F 7")
+            	end;
+            }
+
+            Macro {
+            	description="Colorer: Найти функцию";
+            	area="Editor";
+            	key="AltO";
+            	action=function()
+            		Keys("F11 F 8")
+            	end;
+            }
+
+            ```
+
+            </details>
+
 
 * **Полезности просмотрощика** (подробности: в far2l в помощи по F1 см. раздел _Программа просмотра: клавиши управления_ / _Viewer: control keys_)
     - **Ctrl-F7** — grep фильтр (временная фильтрация содержимого просматриваемого файла, используя UNIX-овую утилиту `grep`).
