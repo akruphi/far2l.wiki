@@ -352,6 +352,7 @@ prompt to activate that backgrounded FAR2L instance.
     - https://habr.com/ru/articles/724118/
     - https://habr.com/ru/articles/698450/
     - https://habr.com/ru/articles/645475/
+    - https://www.opennet.ru/opennews/art.shtml?num=56492
     - https://habr.com/ru/articles/593451/
     - https://habr.com/ru/articles/524370/
 
@@ -459,52 +460,61 @@ prompt to activate that backgrounded FAR2L instance.
     - **Shift-F2** — пересохранение текущего документа с возможностью изменения _кодовой страницы_, _BOM_, _перевода строк_ (CR LF, CR, LF).
     - **F5** — вкл/выкл отображения пробельных символов (пробелы, табуляции).
     - **Ctrl-F5** — смена для вновь вводимых **TAB** режима ввода: либо остаются **TAB**, либо меняются на заданное число пробелов (настраиваются через **Shift-F5** или **F9**/**Alt-Shift-F9** или на основе файлов `.editorconfig` см. https://editorconfig.org/ и https://github.com/elfmz/far2l/issues/1222 ).
-    - <a name="colorer"></a>**Работа с парными скобками в редакторе** поддерживается на уровне плагина **FarColorer** (на основе [Colorer](https://github.com/colorer/Colorer-schemes)) и обладает вкусными возможностями доступными изначально лишь через F11⇒FarColorer. Для навешивания на эти возможности комбинаций клавиш (как прописано в помощи по FarColorer, но не работает) добавить в `~/.config/far2l/settings/key_macros.ini` следующий код (спасибо за совет t.me/yfinkel):
-        ```
-        [KeyMacros/Editor/AltL]
-        DisableOutput=0x1
-        Sequence=F11 F 1
-        Description=Editor->FarColorer->List types
+    - <a name="colorer"></a>**Работа с парными скобками в редакторе** поддерживается на уровне плагина **FarColorer** (на основе [Colorer](https://github.com/colorer/Colorer-schemes)) и обладает вкусными возможностями доступными изначально лишь через F11⇒FarColorer. Для навешивания на эти возможности комбинаций клавиш (как прописано в помощи по FarColorer, но не работает) 
 
-        [KeyMacros/Editor/Alt[]
-        DisableOutput=0x1
-        Sequence=F11 F 2
-        Description=Editor->FarColorer->Match pair
+        + <details>
+            <summary>классические-макросы для far2l <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
-        [KeyMacros/Editor/Alt]]
-        DisableOutput=0x1
-        Sequence=F11 F 3
-        Description=Editor->FarColorer->Select block
+            добавить в `~/.config/far2l/settings/key_macros.ini` следующий код (спасибо за совет t.me/yfinkel):
 
-        [KeyMacros/Editor/AltP]
-        DisableOutput=0x1
-        Sequence=F11 F 4
-        Description=Editor->FarColorer->Select pair
+            ```
+            [KeyMacros/Editor/AltL]
+            DisableOutput=0x1
+            Sequence=F11 F 1
+            Description=Editor->FarColorer->List types
 
-        [KeyMacros/Editor/Alt;]
-        DisableOutput=0x1
-        Sequence=F11 F 5
-        Description=Editor->FarColorer->Outliner list
+            [KeyMacros/Editor/Alt[]
+            DisableOutput=0x1
+            Sequence=F11 F 2
+            Description=Editor->FarColorer->Match pair
 
-        [KeyMacros/Editor/Alt']
-        DisableOutput=0x1
-        Sequence=F11 F 6
-        Description=Editor->FarColorer->Errors list
+            [KeyMacros/Editor/Alt]]
+            DisableOutput=0x1
+            Sequence=F11 F 3
+            Description=Editor->FarColorer->Select block
 
-        [KeyMacros/Editor/AltK]
-        DisableOutput=0x1
-        Sequence=F11 F 7
-        Description=Editor->FarColorer->Select region
+            [KeyMacros/Editor/AltP]
+            DisableOutput=0x1
+            Sequence=F11 F 4
+            Description=Editor->FarColorer->Select pair
 
-        [KeyMacros/Editor/AltO]
-        DisableOutput=0x1
-        Sequence=F11 F 8
-        Description=Editor->FarColorer->Find Function
-        ```
+            [KeyMacros/Editor/Alt;]
+            DisableOutput=0x1
+            Sequence=F11 F 5
+            Description=Editor->FarColorer->Outliner list
+
+            [KeyMacros/Editor/Alt']
+            DisableOutput=0x1
+            Sequence=F11 F 6
+            Description=Editor->FarColorer->Errors list
+
+            [KeyMacros/Editor/AltK]
+            DisableOutput=0x1
+            Sequence=F11 F 7
+            Description=Editor->FarColorer->Select region
+
+            [KeyMacros/Editor/AltO]
+            DisableOutput=0x1
+            Sequence=F11 F 8
+            Description=Editor->FarColorer->Find Function
+            ```
+
+            </details>
+
         + <details>
             <summary>lua-макросы для far2m <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
-            (спасибо [bigvax](https://github.com/bigvax), класть в каталог `~/.config/far2m/Macros/scripts`, например, в файл `Colorer.lua`)
+            класть в каталог `~/.config/far2m/Macros/scripts`, например, в файл `Colorer.lua` (спасибо [bigvax](https://github.com/bigvax)):
 
             ```
             Macro {
@@ -577,7 +587,6 @@ prompt to activate that backgrounded FAR2L instance.
             		Keys("F11 F 8")
             	end;
             }
-
             ```
 
             </details>
