@@ -115,9 +115,16 @@ _Особенность сборок под macOS (спасибо за уточ�
 
 * **far 2 encyclopedia** (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
     + CHM: https://github.com/elfmz/far2l/issues/1135
+    + Оригинальный CHM лежит внутри MSI-пакетов far2.x86.msi/far2.x64.msi, которые можно скачать из https://farmanager.com/history.php (две самые последние ссылки)
     + Online (более свежий раздел с макросами): https://api.farmanager.com/ru/macro/
 
 <sub>_Note: смотреть CHM в Linux, например, через [xCHM](https://github.com/rzvncj/xCHM) (наиболее корректно) или через [Okular](https://ru.wikipedia.org/wiki/Okular) — просмотр CHM как подряд идущих страниц, но возможны сбои рендеринга текста ссылок и области щелчка по ним._</sub>
+
+* <a name="coding"></a>Описание **различий/дополнительных возможностей far2l** API: https://github.com/elfmz/far2l/blob/master/HACKING.md
+    + О форматировании кода для тех, кто коммитит:
+        + https://github.com/elfmz/far2l/blob/master/CODESTYLE.md
+        + https://github.com/elfmz/far2l/pull/1864#issuecomment-1738077196
+            > В новом коде (новые функции) - да, переменные - snake_case, функции - CamelCase. Если изменение в старом коде - то лучше подстраиваться под то что есть. Старый код надо будет когда нибудь в светлом будущем автоматически переформатировать (clang-tidy как я понимаю это умеет). Но тут с отступами была целая эпопея, включавшая в себя кастомный clang-format, так что передеделывать имена переменных чета вообще боязно) Но придется..
 
 # Источники far2m
 * <a name="far2m"></a>**far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
