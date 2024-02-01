@@ -120,7 +120,8 @@ _Особенность сборок под macOS (спасибо за уточ�
 
 <sub>_Note: смотреть CHM в Linux, например, через [xCHM](https://github.com/rzvncj/xCHM) (наиболее корректно) или через [Okular](https://ru.wikipedia.org/wiki/Okular) — просмотр CHM как подряд идущих страниц, но возможны сбои рендеринга текста ссылок и области щелчка по ним._</sub>
 
-* <a name="coding"></a>Описание **различий/дополнительных возможностей far2l** API: https://github.com/elfmz/far2l/blob/master/HACKING.md
+* <a name="coding"></a>Описание **различий/дополнительных возможностей far2l** API:
+    + https://github.com/elfmz/far2l/blob/master/HACKING.md
     + О форматировании кода для тех, кто коммитит:
         + https://github.com/elfmz/far2l/blob/master/CODESTYLE.md
         + https://github.com/elfmz/far2l/pull/1864#issuecomment-1738077196
