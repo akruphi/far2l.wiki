@@ -650,7 +650,7 @@ prompt to activate that backgrounded FAR2L instance.
 
         <sub>В far2m поиск/замену на нескольких строках умеет lua-плагин **LF Search**.</sub>
 
-* **Разные макросы и кастомизации** (клавиатурные макросы дописывать в файл `~/.config/far2l/settings/key_macros.ini`):
+* <a name="key_macros"></a>**Разные макросы и кастомизации** (клавиатурные макросы дописывать в файл `~/.config/far2l/settings/key_macros.ini`, затем закрыть и открыть far2l):
     - костыль по вызову внешних программ сравнения выбранных на панелях файлов (спасибо [bigvax](https://github.com/bigvax)): https://github.com/elfmz/far2l/issues/1042#issuecomment-983533025
     - костыль подсветки как выполняемых только с атрибутом X (по умолчанию также по списку расширений): https://github.com/elfmz/far2l/issues/1377#issuecomment-1304708792
     - альтернативный режим панели файлов (спасибо [bigvax](https://github.com/bigvax)): https://github.com/elfmz/far2l/discussions/1300
@@ -668,9 +668,9 @@ prompt to activate that backgrounded FAR2L instance.
             NoSendKeysToPlugins=0x1
             Sequence=Num0
             ```
-        - в качестве **Ins** использовать **Ctrl-T** (везде, в том числе и в меню по **F2**)
+        - в качестве **Ins** использовать **Ctrl-Shift-T** (везде, в том числе и в меню по **F2**)
             ```
-            [KeyMacros/Common/CtrlT]
+            [KeyMacros/Common/CtrlShiftT]
             DisableOutput=0x1
             Sequence=Ins
             ```
