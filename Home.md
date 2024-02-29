@@ -73,6 +73,9 @@ _Особенность сборок под macOS (спасибо за уточ�
         - openSUSE
         - OS X / macOS
     + **OpenWrt**: https://github.com/spvkgn/far2l-openwrt
+    + **FAR2L Flatpak build** (Nightly): https://github.com/spvkgn/far2l-flatpak
+        - (!) доступ к файловой системе ограничен песочничей Flatpak (даже при разрешении доступа **All system files (filesystem=host)** - всё, что недоступно запустившему пользователю не показывает)
+        - конфиги лежат в укромном месте flatpak'а: `~/.var/app/io.github.elfmz.far2l/config/far2l/`
     + <a name="viklequick"></a>**OpenSUSE**, **Fedora**, **Ubuntu** от viklequick: https://download.opensuse.org/repositories/home:/viklequick/
 
       <sub>нарезка пакетов мелкой лапшой:</sub>
