@@ -32,6 +32,7 @@ _Особенность сборок под macOS (спасибо за уточ�
 
 # Источники far2l
 * **far2l** — основной проект от elfmz: https://github.com/elfmz/far2l
+
     + <a name="PPA"></a>**PPA** (deb-пакеты для **семейства Ubuntu** и совместимых дистрибутивов **Linux Mint**, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
 
         Пакеты называются так:
@@ -69,16 +70,21 @@ _Особенность сборок под macOS (спасибо за уточ�
         <sub>(!) На середину октября 2023 пакеты из официальных репозитариев Debian и Ubuntu не только излишне выдержаны (far2l от 30.05.2023) и основаны только на TTY|Xi, но и содержат ЧРЕЗМЕРНОЕ количество зависимостей (особенно лишни компоненты X при установке на сервера). Более предпочтительно устанавливать версии из [PPA](#PPA) или от [viklequick](#viklequick), которые более аккуратно разбиты на части и имеют продуманную компоновку.</sub>
 
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
+
     + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
+
     + Спеки сборок под разные системы: https://github.com/elfmz/far2l/tree/master/packaging
         - buildroot-скрипты для сборки под embedded платформы, такие как OpenWRT или DDWRT — теперь можно запустить far2l даже на роутере
         - Debian
         - openSUSE
         - OS X / macOS
+
     + **OpenWrt**: https://github.com/spvkgn/far2l-openwrt
+
     + **FAR2L Flatpak build** (Nightly): https://github.com/spvkgn/far2l-flatpak
         - (!) доступ к файловой системе ограничен песочничей Flatpak (даже при разрешении доступа **All system files (filesystem=host)** - всё, что недоступно запустившему пользователю не показывает)
         - конфиги лежат в укромном месте flatpak'а: `~/.var/app/io.github.elfmz.far2l/config/far2l/`
+
     + <a name="viklequick"></a>**OpenSUSE**, **Fedora**, **Ubuntu** от viklequick: https://download.opensuse.org/repositories/home:/viklequick/
 
       <sub>нарезка пакетов мелкой лапшой:</sub>
@@ -89,25 +95,44 @@ _Особенность сборок под macOS (спасибо за уточ�
         - <sub>`far2l-full` - классическая сборка одним пакетом (но без пайтона, этот всегда отдельно) `= far2l-core + far2l-ttyxi + far2l-wxgtk + far2l-plugins-netrocks-*`</sub>
         - <sub>`far2l-plugins-python` - пайтон, кому надо, без virtualenv - пользуется системным</sub>
         - <sub>дополнительные плагины не из far2l, написанные отдельно: `far2l-plugins-editwrap`, `far2l-plugins-jumpword`, `far2l-plugins-netcfg`, `far2l-plugins-processes`, `far2l-plugins-sqlite`</sub>
+
     + **Termux**: https://github.com/spvkgn/far2l-termux
+
     + **macOS** https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
-    + <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & [#694](https://github.com/elfmz/far2l/issues/694) & [#982](https://github.com/elfmz/far2l/issues/982) & [#1261](https://github.com/elfmz/far2l/issues/1261)
-        - _Python plugins **входят** в far2l от elfmz_, **по умолчанию отключены**; для использования far2l должен быть собран:
-            - с опцией `-DPYTHON=yes` — far2l собирается с python через `virtualenv`
-            - с опцией `-DVIRTUAL_PYTHON=python3` — в cmake и в пакет уже ничего лишнего не попадает, используется системный python, но в системе тогда нужны установленные python-пакеты `cffi`, `pcpp` (необходимы для сборки) и `debugpy`, `adbutils` (необходимы для работы плагинов написанных на пайтоне); актуальный список нужных пакетов см. в [prebuild.sh](https://github.com/elfmz/far2l/blob/master/python/src/prebuild.sh)
-            - при некорректных сборках (совет автора из https://github.com/elfmz/far2l/issues/1818#issuecomment-1704766853):
-                > Not every time a python plugin is created correctly, cmake/make copies files betwen python source and build/install directory and maybe you have a mismatch between c code and python code. Sometimes it helps me to run these commands:
-                ```
-                #!/bin/bash
-                rm build/*
-                rm -rf build/python
-                rm -rf build/install/Plugins/python
-                ```
-        - про python-плагин **uadb** для доступа к андроиду из фара: https://github.com/elfmz/far2l/issues/1207#issuecomment-1523735293
-        - про python-плагин **udocker** для доступа к docker из фара: https://github.com/elfmz/far2l/issues/1500#issuecomment-1528872903
-    + Wiki от elfmz: https://github.com/elfmz/far2l/wiki
+
+* <a name="plugins"></a>**Встроенные плагины** (входят в стандартную сборку _far2l от elfmz_, полный список установленных плагинов см. через псевдо-команду `far:about`):
+    + **align** (Align block / Выровнять блок): _плагин редактора_
+    + **autowrap** (Auto wrap / Автосвёртка): _плагин редактора_
+    + **calc** (Calculator / Калькулятор): _плагин панелей, редактора, просмоторщика_
+    + **colorer** (FarColorer - раскраска синтаксиса для типов файлов в редактора): _плагин редактора_
+    + **compare** (Advanced compare / Расширенное сравнение): _плагин панелей_
+    + **drawline** (Draw lines / Рисовать линии): _плагин редактора_
+    + **editcase** (Change Case / Регистр): _плагин редактора_
+    + **editorcomp** (Editor Autocomplete / Автодополнение редактора): _плагин редактора_
+    + **filecase** (Case conversion / Преобразование регистра): _плагин панелей_
+    + **incsrch** (Incremental Search / Быстрый поиск): _плагин редактора_
+    + **inside** (Inside - внутрь ELF файлов и документов по <Ctrl>+<PgDown>): _плагин панелей_
+    + **multiarc** (Archive support / Работа с архивами): _плагин панелей_
+    + **NetRocks** (NetRocks - SFTP/SCP/SHELL/NFS/SMB/WebDAV connectivity): _плагин панелей_
+    + **SimpleIndent** (отступ по Tab/Shift-Tab выделенного блока в редактора): _плагин редактора_
+    + **tmppanel** (Temporary panel / Временная панель): _плагин панелей_
+
+* <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & [#694](https://github.com/elfmz/far2l/issues/694) & [#982](https://github.com/elfmz/far2l/issues/982) & [#1261](https://github.com/elfmz/far2l/issues/1261)
+    + _Python plugins **входят** в far2l от elfmz_, **по умолчанию отключены**; для использования far2l должен быть собран:
+        - с опцией `-DPYTHON=yes` — far2l собирается с python через `virtualenv`
+        - с опцией `-DVIRTUAL_PYTHON=python3` — в cmake и в пакет уже ничего лишнего не попадает, используется системный python, но в системе тогда нужны установленные python-пакеты `cffi`, `pcpp` (необходимы для сборки) и `debugpy`, `adbutils` (необходимы для работы плагинов написанных на пайтоне); актуальный список нужных пакетов см. в [prebuild.sh](https://github.com/elfmz/far2l/blob/master/python/src/prebuild.sh)
+        - при некорректных сборках (совет автора из https://github.com/elfmz/far2l/issues/1818#issuecomment-1704766853):
+            > Not every time a python plugin is created correctly, cmake/make copies files betwen python source and build/install directory and maybe you have a mismatch between c code and python code. Sometimes it helps me to run these commands:
+            ```
+            #!/bin/bash
+            rm build/*
+            rm -rf build/python
+            rm -rf build/install/Plugins/python
+            ```
+    + про python-плагин **uadb** для доступа к андроиду из фара: https://github.com/elfmz/far2l/issues/1207#issuecomment-1523735293
+    + про python-плагин **udocker** для доступа к docker из фара: https://github.com/elfmz/far2l/issues/1500#issuecomment-1528872903
 
 * <a name="plugins_ext"></a>**Внешние плагины/макросы** (внешние плагины _**не входят** в far2l от elfmz_; могут быть взяты от авторов в виде бинарников и положены в каталог плагинов установленного far2l, обычно `/usr/lib/far2l/Plugins`; или добавлены в локальный каталог исходных кодов far2l, прописаны в CMakeLists.txt и собраны сразу вместе с far2l):
     + **jumpword** (far2l editor plugin for quick searching the word under cursor): https://github.com/axxie/far2l-jumpword/ <sub>(в описании пример прописывания в `key_macros.ini` быстрого вызова через комбинации клавиш)</sub>
@@ -120,6 +145,8 @@ _Особенность сборок под macOS (спасибо за уточ�
     + **exif-tools** (set of scripts for EXIF timestamps manipulation): https://github.com/russiandesman/exif-tools (независимый набор скриптов, ставится отдельно + прописывается вызов из far2l через [user_menu.ini](https://github.com/russiandesman/exif-tools/blob/master/FAR_menuconfigs/Linux/user_menu.ini))
     + **far2l-EditWrap** (port of EditWrap plugin for far2l Linux Far Manager fork): https://github.com/unxed/far2l-EditWrap <sub>(по сравнению с встроенным плагином **Align block** ничего существенного не добавляет, интересен как пример портирования плагинов)</sub>
     + **far2l-fpc-helloworld** (пример портирования pascal-плагинов с использованием FreePascal): https://github.com/unxed/far2l-fpc-helloworld
+
+* Wiki от elfmz: https://github.com/elfmz/far2l/wiki
 
 * **far 2 encyclopedia** (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
     + CHM: https://github.com/elfmz/far2l/issues/1135
