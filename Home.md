@@ -113,7 +113,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + **editorcomp** (Editor Autocomplete / Автодополнение редактора): _плагин редактора_
     + **filecase** (Case conversion / Преобразование регистра): _плагин панелей_
     + **incsrch** (Incremental Search / Быстрый поиск): _плагин редактора_
-    + **inside** (Inside - внутрь ELF файлов и документов по <Ctrl>+<PgDown>): _плагин панелей_
+    + **inside** (Inside - внутрь ELF файлов и документов по Ctrl+PgDown): _плагин панелей_
     + **multiarc** (Archive support / Работа с архивами): _плагин панелей_
     + **NetRocks** (NetRocks - SFTP/SCP/SHELL/NFS/SMB/WebDAV connectivity): _плагин панелей_
     + **SimpleIndent** (отступ по Tab/Shift-Tab выделенного блока в редактора): _плагин редактора_
