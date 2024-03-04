@@ -244,6 +244,10 @@ prompt to activate that backgrounded FAR2L instance.
         map ctrl+shift+right no_op
         map ctrl+shift+left no_op
         ```
+    + настройка kitty под far2l и far2l под kitty однострочником:
+        ```
+        (pkill -f far2l || true) & sed -i 's/OSC52ClipSet=0/OSC52ClipSet=1/g' ~/.config/far2l/settings/config.ini; [ -f ~/.config/kitty/kitty.far2l.bak ] && exit; mv ~/.config/kitty/kitty.conf ~/.config/kitty/kitty.far2l.bak; echo -e "map ctrl+shift+right no_op\nmap ctrl+shift+left no_op" > ~/.config/kitty/kitty.conf
+        ```
     + BUG в старых версиях kitty "Copy selection to clipboard appends, does not replace": https://github.com/elfmz/far2l/issues/2038
 
 * <a name="wezterm"></a> **Wez's Terminal Emulator** (_Linux_, _FreeBSD_, _Windows_): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_поддерживается, начиная с версии far2l от 10.04.2023, commit [97aecaa](https://github.com/elfmz/far2l/commit/97aecaaa00915c704ed27586e2aa8266b52dcfaa)_)
