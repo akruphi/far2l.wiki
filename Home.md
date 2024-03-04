@@ -244,6 +244,8 @@ prompt to activate that backgrounded FAR2L instance.
         map ctrl+shift+right no_op
         map ctrl+shift+left no_op
         ```
+    + BUG в старых версиях kitty "Copy selection to clipboard appends, does not replace": https://github.com/elfmz/far2l/issues/2038
+
 * <a name="wezterm"></a> **Wez's Terminal Emulator** (_Linux_, _FreeBSD_, _Windows_): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_поддерживается, начиная с версии far2l от 10.04.2023, commit [97aecaa](https://github.com/elfmz/far2l/commit/97aecaaa00915c704ed27586e2aa8266b52dcfaa)_)
     + расширенное взаимодействие клавиш осуществляется
         - в _Linux/FreeBSD_ через режим [kitty](https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol), который в wezterm надо включать вручную: прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true`
