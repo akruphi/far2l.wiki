@@ -208,8 +208,8 @@ _Особенность сборок под macOS (спасибо за уточ�
 Больше не надо использовать TTY|Xi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
 
 * Встроенный **терминал far2l-gui** (_Linux_, _macOS_, _*BSD_):
-    + клавиши и буфер обмена через _far2l TTY extensions support_
-    + запускаем графический `far2l`, внутри него делаем `ssh example.com` (лучше из NetRocks plugin, но можно и просто в командной строке), там запускаем удаленный `far2l` в консольном режиме
+    + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
+    + запускаем графический `far2l`, внутри него делаем `ssh example.com` (лучше из NetRocks plugin, но можно и просто в командной строке), там запускаем удаленный `far2l` в консольном режиме: `far2l` в командной строке локального far2l на панели активного соединения NetRocks (если far2l на той стороне не в $PATH, то явный путь), ключи никакие не нужны, дальний far2l сам понимает, что здесь его собрат и использует обмен в формате TTY|F.
     + выдержка из помощи far2l по F1 раздел _Режимы интерфейса_ / _UI backends_:
         > Если вы хотите запустить far2l удаленно с максимальным удобством, то рекомендуется либо запустить
 его из сессии подключения NetRocks, что позволяет использовать TTY|F режим. Если же это невозможно -
@@ -237,7 +237,7 @@ remain alive and active in background and next time you will reconnect and re-la
 prompt to activate that backgrounded FAR2L instance.
 
 * <a name="kovidgoyal-kitty"></a> **kovidgoyal's kitty** (_Linux_, _macOS_, _*BSD_): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (_поддерживается, начиная с версии far2l от 08.04.2023, commit [e1f2ee0](https://github.com/elfmz/far2l/commit/e1f2ee0ef2b8332e5fa3ad7f2e4afefe7c96fc3b)_)
-    + расширенное взаимодействие клавиш осуществляется с помощью https://sw.kovidgoyal.net/kitty/keyboard-protocol
+    + **TTY|k режим** — расширенное взаимодействие клавиш осуществляется с помощью https://sw.kovidgoyal.net/kitty/keyboard-protocol
     + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52)
     + <a name="kovidgoyal-kitty-keys"></a> чтобы https://github.com/kovidgoyal/kitty/ не перехватывал **Ctrl-Shift-стрелки**, в `~/.config/kitty/kitty.conf` (согласно [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)) допишите
         ```
@@ -252,8 +252,8 @@ prompt to activate that backgrounded FAR2L instance.
 
 * <a name="wezterm"></a> **Wez's Terminal Emulator** (_Linux_, _FreeBSD_, _Windows_): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_поддерживается, начиная с версии far2l от 10.04.2023, commit [97aecaa](https://github.com/elfmz/far2l/commit/97aecaaa00915c704ed27586e2aa8266b52dcfaa)_)
     + расширенное взаимодействие клавиш осуществляется
-        - в _Linux/FreeBSD_ через режим [kitty](https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol), который в wezterm надо включать вручную: прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true`
-        - в _Windows_ через [win32-input-mode](https://wezfurlong.org/wezterm/config/key-encoding.html#windows), который включен по умолчанию (в Windows режим kitty похоже сломан и его включать ни в коем случае не нужно)
+        - в _Linux/FreeBSD_ через **TTY|k режим** — режим [kitty](https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol), который в wezterm надо включать вручную: прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true`
+        - в _Windows_ через **TTY|w режим** — [win32-input-mode](https://wezfurlong.org/wezterm/config/key-encoding.html#windows), который включен по умолчанию (в Windows режим kitty похоже сломан и его включать ни в коем случае не нужно)
         - в _macOS_ похоже в wezterm режим kitty не работает корректно (_!!! уточнить что работает, а что нет у wezterm в macOS !!!_)
     + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52)
     + <a name="wezterm-keys"></a> чтобы https://github.com/wez/wezterm не перехватывал **Ctrl/Shift-PgUp/PgDn** и **Ctrl-Shift-стрелки**, в `~/.wezterm.lua` (согласно [faq](https://wezfurlong.org/wezterm/config/keys.html)) допишите
@@ -275,22 +275,22 @@ prompt to activate that backgrounded FAR2L instance.
         ```
 
 * <a name="iTerm2"></a> **iTerm2** (_macOS_): https://gitlab.com/gnachman/iterm2/ & https://iterm2.com/ (_поддерживается, начиная с версии far2l от 21.04.2023, commit [65b964c](https://github.com/elfmz/far2l/commit/65b964c97a2f278394a04fffdd06d7d1d35beedc)_)
-    + расширенное взаимодействие клавиш осуществляется с помощью [iTerm2 "raw keyboard" protocol](https://gitlab.com/gnachman/iterm2/-/issues/7440#note_129307021)
+    + **TTY|a режим** — расширенное взаимодействие клавиш осуществляется с помощью [iTerm2 "raw keyboard" protocol](https://gitlab.com/gnachman/iterm2/-/issues/7440#note_129307021)
     + для взаимодействия с клипбордом необходимо включить режим `OSC 52` как в [far2l](#osc52), так и в самом iTerm2: откройте `настройки` / `preferences` и перейдите в `Общие настройки` / `General`; включите опцию `Приложения в терминале могут получить доступ к буферу обмена` / `Applications in terminal may access clipboard`
     + _особенности реализации поддержки iTerm2 в far2l_:
         - правый **Option** (версия **Alt** на маках) трактуется  как правый **Control**, т.к. правый **Control** есть не на всех мак-клавиатурах (**Command** использовать нельзя — он занят хоткеями самого терминала, а правый **Alt** в far2l всё равно не используется);
         - после Paste режим расширенной поддержки клавиатуры включается не сразу, а после **первого нажатия** любой кнопки из тех, что работают в **классическом терминальном режиме**.
 
 * свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) (_поддерживается, начиная с версии far2l от конца марта 2023 года_)
-    + расширенное взаимодействие клавиш осуществляется с помощью [win32-input-mode](https://github.com/microsoft/terminal/pull/6309)
+    + **TTY|w режим** — расширенное взаимодействие клавиш осуществляется с помощью [win32-input-mode](https://github.com/microsoft/terminal/pull/6309)
     + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52)
     + (!) в Windows Terminal присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
 
 * **putty4far2l** (Windows ssh-клиент): https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
-    + клавиши и буфер обмена через _far2l TTY extensions support_
+    + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
 
 * <a name="cyd01_KiTTY"></a> **cyd01's KiTTY** (Windows ssh-клиент): https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty
-    + клавиши и буфер обмена через _far2l TTY extensions support_
+    + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
     + выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`)
     + цветовая схема сессии (править после сохранения сессии в реестре или в файле `Sessions\имя_сессии`) для проброса полных цветов far2l:
         ```
@@ -319,7 +319,7 @@ prompt to activate that backgrounded FAR2L instance.
         ```
 
 * **putty-nd** (Windows ssh-клиент): https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd
-    + клавиши и буфер обмена через _far2l TTY extensions support_
+    + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
     + для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
 
 # Известные проблемы и решения (перехват комбинаций клавиш оболочками, особенности far2l в терминалах и под Wayland, проблемы буфера обмена, проблема в macOS)
