@@ -361,7 +361,7 @@ prompt to activate that backgrounded FAR2L instance.
     - Для адекватной работы FAR2L **GUI** в **Wayland** (и в **Win11 wslg**) помогает запустить в режиме [xWayland](https://wiki.archlinux.org/title/Wayland_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)#XWayland), указав переменную среды `GDK_BACKEND=x11`:
         + запуск из консоли: `GDK_BACKEND=x11 far2l`;
         + внутри ярлыка `/usr/share/applications/far2l.desktop` заменить `Exec=far2l` на `Exec=env GDK_BACKEND=x11 far2l`
-    - При запуске в эмуляторе терминала режим xWayland не даёт процессам не владеющим окном полноценного доступа и тут совет запускать только бекенд **TTY**:
+    - При запуске в эмуляторе терминала режим xWayland не даёт процессам не владеющим окном полноценного доступа и тут совет запускать бекенд **TTY** или только **TTY|X**:
         + принудительное неиспользование расширенных клавиатурных возможностей X11 при запуске в консоли: `far2l --tty --nodetect=xi --ee`
     - подробности: https://github.com/elfmz/far2l/issues/2041, https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658
     - про причины таких ограничений Wayland: https://t.me/far2l_ru/13852, https://t.me/far2l_ru/13853 и далее.
