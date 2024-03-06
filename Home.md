@@ -24,6 +24,7 @@ _Особенность сборок под macOS (спасибо за уточ�
 
 - Если у Вас установлена версия **GUI**, то при запуске `far2l` без параметров будет пытаться использоваться она;
 - для принудительного запуска терминального варианта **TTY|Xi** используйте в командной строке: `far2l --tty`;
+- для принудительного запуска терминального варианта **TTY|X** используйте в командной строке: `far2l --tty --nodetect=xi`;
 - для принудительного запуска минимального варианта **TTY** используйте в командной строке: `far2l --tty --nodetect --ee`;
 - фоновый запуск FAR2L-GUI из командной строки без блокировки терминала: `far2l --notty &`
 
@@ -361,8 +362,8 @@ prompt to activate that backgrounded FAR2L instance.
         + запуск из консоли: `GDK_BACKEND=x11 far2l`;
         + внутри ярлыка `/usr/share/applications/far2l.desktop` заменить `Exec=far2l` на `Exec=env GDK_BACKEND=x11 far2l`
     - При запуске в эмуляторе терминала режим xWayland не даёт процессам не владеющим окном полноценного доступа и тут совет запускать только бекенд **TTY**:
-        + принудительное неиспользование возможностей X11 при запуске в консоли: `far2l --tty --nodetect --ee`
-    - подробности: https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658
+        + принудительное неиспользование расширенных клавиатурных возможностей X11 при запуске в консоли: `far2l --tty --nodetect=xi --ee`
+    - подробности: https://github.com/elfmz/far2l/issues/2041, https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658
     - про причины таких ограничений Wayland: https://t.me/far2l_ru/13852, https://t.me/far2l_ru/13853 и далее.
 
 * <a name="termpaste"></a>Особенность **вставки** в **терминалах**:
