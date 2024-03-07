@@ -389,6 +389,10 @@ prompt to activate that backgrounded FAR2L instance.
     - Если по умолчанию ваша системная оболочка не bash, возможно, вам будет удобно также прописать ваши переменные среды, алиасы и т.п. в файлах запуска bash.
 
 
+* <a name="Konsole_problems"></a>Неадекватные цвета far2l в эмуляторе терминала Konsole:
+    - в Konsole по-умолчанию включена тема "Breeze", если ее поменять на другую, к примеру 'Green on Black', то цвета в far2l становятся адекватными. Из всех тем, что есть в  Konsole, штуки 3-4 можно с Far использовать.
+
+
 * <a name="NetRocks-SFTP"></a>**Скорость NetRocks-SFTP**:
     - На **скорость NetRocks-SFTP** заметно влияет настройка:
     `Site connection settings ⇒ Protocol options ⇒ Max read block size, bytes`.
