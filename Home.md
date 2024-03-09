@@ -101,7 +101,7 @@ _Особенность сборок под macOS (спасибо за уточ�
 
     + **macOS** https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
-        - готовые (_совсем редко обновляемые_) dmg: https://github.com/elfmz/far2l/releases
+        - готовые (_редко обновляется_) dmg: https://github.com/elfmz/far2l/releases
 
 * <a name="plugins"></a>**Встроенные плагины** (входят в стандартную сборку _far2l от elfmz_, полный список установленных плагинов см. через псевдо-команду `far:about`):
     + **align** (Align block / Выровнять блок): _плагин редактора_
@@ -147,7 +147,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + **far2l-EditWrap** (port of EditWrap plugin for far2l Linux Far Manager fork): https://github.com/unxed/far2l-EditWrap <sub>(по сравнению с встроенным плагином **Align block** ничего существенного не добавляет, интересен как пример портирования плагинов)</sub>
     + **far2l-fpc-helloworld** (пример портирования pascal-плагинов с использованием FreePascal): https://github.com/unxed/far2l-fpc-helloworld
 
-* Wiki от elfmz: https://github.com/elfmz/far2l/wiki
+* **Wiki от elfmz**: https://github.com/elfmz/far2l/wiki
 
 * **far 2 encyclopedia** (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
     + CHM: https://github.com/elfmz/far2l/issues/1135
@@ -176,7 +176,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         - нюансы сборок Portable  [см. ниже](#portables_nuance)
         - обсуждение portable far2m (far2l+lua): https://github.com/shmuz/far2m/discussions/22
     + **Manuals** (в формате CHM): https://github.com/shmuz/far2m/tree/master/luafar/manuals
-    + Wiki от shmuz: https://github.com/shmuz/far2m/wiki
+    + **Wiki от shmuz**: https://github.com/shmuz/far2m/wiki
     + Классический формат макросов far2 (из файла `~/.config/far2m/settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3
     + Lua-макросы (подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm))
         - размещать в каталоге `~/.config/far2m/Macros/scripts` или создавая там подкаталоги (с любой глубиной вложенности)
@@ -389,7 +389,7 @@ prompt to activate that backgrounded FAR2L instance.
     - Если по умолчанию ваша системная оболочка не bash, возможно, вам будет удобно также прописать ваши переменные среды, алиасы и т.п. в файлах запуска bash.
 
 
-* <a name="Konsole_problems"></a>Неадекватные цвета far2l в эмуляторе терминала Konsole:
+* <a name="Konsole_problems"></a>**Неадекватные цвета far2l в эмуляторе терминала Konsole**:
     - в Konsole по-умолчанию включена тема "Breeze", если ее поменять на другую, к примеру 'Green on Black', то цвета в far2l становятся адекватными. Из всех тем, что есть в  Konsole, штуки 3-4 можно с Far использовать.
 
 
@@ -664,6 +664,11 @@ prompt to activate that backgrounded FAR2L instance.
      (внимание! в отличии от **Alt-Ins** не требует дальнейших действий,
       а сразу при отпускании мыши закидывает в буфер обмена выделенный фрагмент
       ⇒ может быть нежданное затирание данных в буфере обмена)
+
+* **Фоновый запуск программ, без блокировки терминала far2l**:
+    - `program &`: просто добавить в конце & (после пробела) - закроет программу после закрытия far2l;
+    - `nohup program &`: оставит программу запущенной после завершения far2l, но в текущем каталоге создаётся файл nohup.out c выводом проги;
+    - `nohup program >/dev/null 2>&1 &`: оставит программу запущенной после завершения far2l без лишнего вывода.
 
 * **Сохранение/исключение команд из сохранения в истории**:
     - в far2l история работает как [bash `$HISTCONTROL`](https://blog.programs74.ru/configure-history-in-linux/) с опциями `ignoredups` (не сохранять дубликаты подряд) и `erasedups` (вообще удалять дубликаты из истории);
