@@ -412,6 +412,8 @@ prompt to activate that backgrounded FAR2L instance.
     - https://habr.com/ru/articles/593451/
     - https://habr.com/ru/articles/524370/
 
+* <a name="FARHOME"></a>**Каталог с установленным far2l** — после запуска far2l определяет переменную `$FARHOME`, соответственно во внутреннем терминале быстрый переход к каталогу `cd $FARHOME`.
+
 * <a name="config"></a> Расположение **персональных настроек far2l** и истории
     - по умолчанию far2l работает с настройками хранящимися в `~/.config/far2l` или в `$XDG_CONFIG_HOME/far2l`
         - при запуске ключ `-u` (или переменная окружения `$FARSETTINGS`) позволяет указать путь к произвольному расположению настроек:
@@ -448,8 +450,9 @@ prompt to activate that backgrounded FAR2L instance.
         - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
         - про `clipboard` подробности [выше](#clipboard_workaround)
         - про скрипты кастомизации:
-            - `open.sh` — пользовательский скрипт для переопределения `EXEC_TERM=` — эмулятора терминала, используемого при **Shift-Enter** внутри `$FARHOME/open.sh`, если Вы хотите использовать отличный от системного из /etc/alternatives/x-terminal-emulator
-            - `trash.sh` — преопределение действий при удалении в корзину, например, см. совет KDE-шникам: https://github.com/elfmz/far2l/issues/2049
+            - <sub>`open.sh` — пользовательский скрипт для переопределения `EXEC_TERM=` — эмулятора терминала, используемого при **Shift-Enter** внутри `$FARHOME/open.sh`, если Вы хотите использовать отличный от системного из /etc/alternatives/x-terminal-emulator</sub>
+            - <sub>`trash.sh` — преопределение действий при удалении в корзину, например, см. совет KDE-шникам: https://github.com/elfmz/far2l/issues/2049</sub>
+            - <sub>сейчас в базовые скрипты `$FARHOME/*.sh` жестко зашит путь `~/.config/far2l/`, поэтому описанное выше переопределение расположения они не учитывают</sub>
         - в shmuz форке far2m классический формат макросов far2 (из файла `settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3 (лежат в `Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
 <sub>_Note: редактировать файлы конфигов при **отключенном автосохранении** настроек в FAR'а или FAR должен быть не запущен_</sub>
