@@ -438,6 +438,8 @@ prompt to activate that backgrounded FAR2L instance.
             - plugins/multiarc/custom.ini — добавление архиваторов командной строки
         - clipboard — bash-скрипт (должен иметь права выполнения chmod +x) для работы с буфером обмена,
                       если встроенные средства почему-то не получают доступ
+        - notify.sh, open.sh, ps.sh, trash.sh, view.sh — пользовательские скрипты кастомизации,
+                      вызываемые (при наличии) из базовых скриптов $FARHOME/open.sh и т.д.
         ```
         - про формат ini-файлов: https://github.com/elfmz/far2l/wiki/INI-files-format
         - про `favorites` см.: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
@@ -445,6 +447,9 @@ prompt to activate that backgrounded FAR2L instance.
         - про `plugins/NetRocks/sites.cfg` см.: https://github.com/elfmz/far2l/issues/874#issuecomment-758384645
         - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
         - про `clipboard` подробности [выше](#clipboard_workaround)
+        - про скрипты кастомизации:
+            - `open.sh` — пользовательский скрипт для переопределения `EXEC_TERM=` — эмулятора терминала, используемого при **Shift-Enter** внутри `$FARHOME/open.sh`, если Вы хотите использовать отличный от системного из /etc/alternatives/x-terminal-emulator
+            - `trash.sh` — преопределение действий при удалении в корзину, например, см. совет KDE-шникам: https://github.com/elfmz/far2l/issues/2049
         - в shmuz форке far2m классический формат макросов far2 (из файла `settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3 (лежат в `Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
 <sub>_Note: редактировать файлы конфигов при **отключенном автосохранении** настроек в FAR'а или FAR должен быть не запущен_</sub>
