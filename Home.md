@@ -363,7 +363,7 @@ prompt to activate that backgrounded FAR2L instance.
         + внутри ярлыка `/usr/share/applications/far2l.desktop` заменить `Exec=far2l` на `Exec=env GDK_BACKEND=x11 far2l`
     - При запуске в эмуляторе терминала режим xWayland не даёт процессам не владеющим окном полноценного доступа и тут совет запускать бекенд **TTY** или только **TTY|X**:
         + принудительное неиспользование расширенных клавиатурных возможностей X11 при запуске в консоли: `far2l --tty --nodetect=xi --ee`
-    - подробности: https://github.com/elfmz/far2l/issues/2041, https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658
+    - подробности: https://github.com/elfmz/far2l/issues/2053, https://github.com/elfmz/far2l/issues/2041, https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658
     - про причины таких ограничений Wayland: https://t.me/far2l_ru/13852, https://t.me/far2l_ru/13853 и далее.
 
 * <a name="termpaste"></a>Особенность **вставки** в **терминалах**:
