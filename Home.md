@@ -755,6 +755,8 @@ prompt to activate that backgrounded FAR2L instance.
         Sequence=Alt0 BS
         ```
 
+* **Быстрый переход к точке монтирования** файловой системы текущего каталога: https://github.com/elfmz/far2l/issues/2010#issuecomment-1975182538
+
 * **Изменение шрифта** far2l-GUI:
     - F9⇒Параметры⇒Настройки интерфейса⇒Выбрать шрифт (F9⇒Options⇒Interface settings⇒Change font)
     - Шрифт ttf 10x18 "FAR как в консоли windows": https://github.com/elfmz/far2l/issues/886
