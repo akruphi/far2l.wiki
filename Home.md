@@ -215,12 +215,11 @@ _Особенность сборок под macOS (спасибо за уточ�
 
             // wxString
             wxString sample;
+            fprintf(stderr, "%s\n", sample.ToStdString().c_str());
+            //or
             fprintf(stderr, "%s\n", sample.mb_str().data());
-
+            //or
             fprintf(stderr, "%ls\n", static_cast<const wchar_t*>(sample.wc_str()));
-
-            std::string tmp = wxString((const wchar_t *)data).ToStdString();
-            fprintf(stderr, "%s\n", tmp.c_str());
             ```
 
             Про wxString: https://docs.wxwidgets.org/3.0/classwx_string.html#string_vararg
