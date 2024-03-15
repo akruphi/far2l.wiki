@@ -158,10 +158,63 @@ _Особенность сборок под macOS (спасибо за уточ�
 
 * <a name="coding"></a>Описание **различий/дополнительных возможностей far2l** API:
     + https://github.com/elfmz/far2l/blob/master/HACKING.md
-    + О форматировании кода для тех, кто коммитит:
-        + https://github.com/elfmz/far2l/blob/master/CODESTYLE.md
-        + https://github.com/elfmz/far2l/pull/1864#issuecomment-1738077196
-            > В новом коде (новые функции) - да, переменные - snake_case, функции - CamelCase. Если изменение в старом коде - то лучше подстраиваться под то что есть. Старый код надо будет когда нибудь в светлом будущем автоматически переформатировать (clang-tidy как я понимаю это умеет). Но тут с отступами была целая эпопея, включавшая в себя кастомный clang-format, так что передеделывать имена переменных чета вообще боязно) Но придется..
+    + для тех, кто коммитит:
+        + о форматировании кода:
+            + https://github.com/elfmz/far2l/blob/master/CODESTYLE.md
+            + https://github.com/elfmz/far2l/pull/1864#issuecomment-1738077196
+                > В новом коде (новые функции) - да, переменные - snake_case, функции - CamelCase. Если изменение в старом коде - то лучше подстраиваться под то что есть. Старый код надо будет когда нибудь в светлом будущем автоматически переформатировать (clang-tidy как я понимаю это умеет). Но тут с отступами была целая эпопея, включавшая в себя кастомный clang-format, так что передеделывать имена переменных чета вообще боязно) Но придется..
+        + отладочные `fprintf` с выводом логов в терминал или в файл
+            + включение вывода логгирования и выбор куда: https://github.com/elfmz/far2l/wiki/Running-far2l-with-debug-logging-enabled
+            + отладочная печать в коде: `fprintf(stderr, "муа-ха-ха %i", 42);` и т.п.
+            + <details>
+                <summary>шпаргалка по выводу в консоль всего зоопарка строковых типов far2l <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
+                ```
+                // null-terminated strings (c-strings) made of chars
+                // (examples below should also work with LPSTR/LPCSTR/CHAR)
+
+                char *sample;
+                fprintf(stderr, "%s\n", sample);
+
+                char sample[fixed_length_in_bytes_plus_one_for_terminating_zero];
+                fprintf(stderr, "%s\n", sample);
+
+                // null-terminated strings (c-strings) made of wide chars
+                // (examples below should also work with LPWSTR/LPCWSTR/LPTSTR/LPCTSTR/WCHAR/TCHAR)
+
+                wchar_t *sample;
+                fprintf(stderr, "%ls\n", sample);
+
+                wchar_t sample[fixed_length_in_wide_chars_plus_one_for_terminating_zero];
+                fprintf(stderr, "%ls\n", sample);
+
+                // standard C++ classes for strings
+                // for accessing class methods via pointer to object of that class replace "." with "->"
+
+                std::string sample;
+                fprintf(stderr, "%s\n", sample.c_str());
+
+                std::wstring sample;
+                fprintf(stderr, "%ls\n", sample.c_str());
+
+                // Far internal string class
+
+                FARString sample;
+                fprintf(stderr, "%s\n", sample.GetMB().c_str());
+
+                UnicodeString sample;
+                fprintf(stderr, "%s\n", sample.GetMB().c_str());
+
+                // string classes used in Colorer
+                // (examples below should also work with CString and DString classes)
+
+                String sample;
+                fprintf(stderr, "%ls\n", sample.getWChars());
+
+                SString sample;
+                fprintf(stderr, "%ls\n", sample.getWChars());
+                ```
+                </details>
 
 # Источники far2m
 * <a name="far2m"></a>**far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-плагины введены и используются в far3): https://github.com/shmuz/far2m
