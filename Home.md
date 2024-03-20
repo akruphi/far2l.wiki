@@ -49,9 +49,10 @@ _Особенность сборок под macOS (спасибо за уточ�
     + <a name="portables"></a>**Portable** (_with TTY X/Xi backend_) | **AppImage** (_with wx-GUI and some extra plugins_): https://github.com/spvkgn/far2l-portable/releases
         - по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
-        - нюансы сборок Portable  [см. ниже](#portables_nuance)
+        - нюансы сборок Portable [см. ниже](#portables_nuance)
 
-    + Скрипт для собственной сборки `.deb` из исходников: https://github.com/unxed/far2l-deb
+    + Всякие полезности для файлового менеджера far2l: https://github.com/unxed/far2ltricks/
+        - Скрипт для собственной сборки `.deb` из исходников: https://github.com/unxed/far2ltricks/blob/main/deb/make_far2l_deb.sh
 
     + <a name="debian"></a>**Debian** [sid-unstable / 13 trixie-testing / 12 bookworm-backports] packages (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
         - редко обновляемую только TTY|Xi версию far2l можно ставить стандартным способом
@@ -233,10 +234,12 @@ _Особенность сборок под macOS (спасибо за уточ�
     + **Макросы и плагины** для Lua-форка: https://github.com/shmuz/luafar2m
     + **PPA** (deb-пакеты для **семейства Ubuntu** и совместимых дистрибутивов **Linux Mint**, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/lua
         - *в едином deb пакете сразу все бекенды TTY+TTY|Xi+GUI, соответственно зависимости X11, которые при установке на сервера потянут излишние пакеты.*
-    + <a name="portables_far2m"></a>**Portable** (_with GUI backend_): https://github.com/Zeroes1/far2m-portable
-        - включает бинарник amd64 и скрипты для portable сборки
-        - нюансы сборок Portable  [см. ниже](#portables_nuance)
-        - обсуждение portable far2m (far2l+lua): https://github.com/shmuz/far2m/discussions/22
+    + <a name="portables_far2m"></a>**Portable** (_with GUI backend_): 
+        - https://github.com/sorcodiv/far2lua-build/releases (вариант от sorcodiv)
+        - https://github.com/Zeroes1/far2m-portable (вариант от Zeroes1)
+        - оба варианта включают _нечасто обновляемый бинарник amd64_ и скрипты для самостоятельной portable сборки
+        - нюансы сборок Portable [см. ниже](#portables_nuance)
+        - обсуждение portable far2m (far2l+lua): https://github.com/shmuz/far2m/discussions/22 и https://github.com/shmuz/far2m/discussions/55#discussioncomment-8764619
     + **Manuals** (в формате CHM): https://github.com/shmuz/far2m/tree/master/luafar/manuals
     + **Wiki от shmuz**: https://github.com/shmuz/far2m/wiki
     + Классический формат макросов far2 (из файла `~/.config/far2m/settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3
@@ -414,7 +417,7 @@ prompt to activate that backgrounded FAR2L instance.
         gsettings set org.cinnamon.desktop.keybindings.wm begin-resize "['']" 		# Alt+F8
         gsettings set org.cinnamon.desktop.keybindings.wm toggle-maximized "['']" 	# Alt+F10
         ```
-        см. также https://github.com/unxed/far2ltricks/blob/main/far2ltricks.sh
+        см. также https://github.com/unxed/far2ltricks/blob/main/far2lkeys.sh
         </details>
 
 
