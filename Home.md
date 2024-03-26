@@ -51,9 +51,6 @@ _Особенность сборок под macOS (спасибо за уточ�
 `./far2l_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
         - нюансы сборок Portable [см. ниже](#portables_nuance)
 
-    + Всякие полезности для файлового менеджера far2l: https://github.com/unxed/far2ltricks/
-        - Скрипт для собственной сборки `.deb` из исходников: https://github.com/unxed/far2ltricks/blob/main/deb/make_far2l_deb.sh
-
     + <a name="debian"></a>**Debian** [sid-unstable / 13 trixie-testing / 12 bookworm-backports] packages (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
         - редко обновляемую только TTY|Xi версию far2l можно ставить стандартным способом
             ```
@@ -103,6 +100,18 @@ _Особенность сборок под macOS (спасибо за уточ�
     + **macOS** https://github.com/elfmz/far2l#osxmacos-install :
         - `brew install --cask far2l`
         - готовые (_редко обновляется_) dmg: https://github.com/elfmz/far2l/releases
+
+
+* <a name="unxed"></a>Всякие **полезности от unxed**:
+    + Подборка полезностей для файлового менеджера far2l: https://github.com/unxed/far2ltricks/
+    + Скрипт для собственной сборки `.deb` из исходников: https://github.com/unxed/far2ltricks/blob/main/deb/make_far2l_deb.sh
+    + **Staging ветка far2l**, куда принимаются патчи, не принятые пока в основную версию elfmz, для тестирования и быстрой доставки самых важных исправлений нуждающимся пользователям:
+        - ветка https://github.com/unxed/far2l/tree/staging
+        - Portable & AppImage на основе staging: https://github.com/unxed/far2l/releases
+        - PPA на основе staging: https://launchpad.net/~far2l-team/+archive/ubuntu/staging
+            - <sub>при использовании совместно с основным [PPA](#PPA) приоритет можно задать для конкретного, см.: ppa https://help.ubuntu.com/community/PinningHowto#Example_.231:_Pinning_the_ubuntu-x-swat.2Fq-lts-backport-precise_PPA </sub>
+        - обсуждение в дружном: https://t.me/far2l_ru
+        - при желании можно прислать PR в эту ветку обычным способом
 
 * <a name="plugins"></a>**Встроенные плагины** (входят в стандартную сборку _far2l от elfmz_, полный список установленных плагинов см. через псевдо-команду `far:about`):
     + **align** (Align block / Выровнять блок): _плагин редактора_
