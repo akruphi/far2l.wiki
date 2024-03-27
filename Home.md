@@ -109,7 +109,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         - ветка https://github.com/unxed/far2l/tree/staging
         - Portable & AppImage на основе staging: https://github.com/unxed/far2l/releases
         - PPA на основе staging: https://launchpad.net/~far2l-team/+archive/ubuntu/staging
-            - <sub>при использовании совместно с основным [PPA](#PPA) приоритет можно задать для конкретного, см.: ppa https://help.ubuntu.com/community/PinningHowto#Example_.231:_Pinning_the_ubuntu-x-swat.2Fq-lts-backport-precise_PPA </sub>
+            - <sub>при использовании совместно с основным [PPA](#PPA) приоритет можно задать для конкретного ppa: https://help.ubuntu.com/community/PinningHowto#Example_.231:_Pinning_the_ubuntu-x-swat.2Fq-lts-backport-precise_PPA </sub>
         - обсуждение в дружном: https://t.me/far2l_ru
         - при желании можно прислать PR в эту ветку обычным способом
 
@@ -329,7 +329,7 @@ prompt to activate that backgrounded FAR2L instance.
     + расширенное взаимодействие клавиш осуществляется
         - в _Linux/FreeBSD_ через **TTY|k режим** — режим [kitty](https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol), который в wezterm надо включать вручную: прописать в `~/.wezterm.lua` строку `config.enable_kitty_keyboard = true`
         - в _Windows_ через **TTY|w режим** — [win32-input-mode](https://wezfurlong.org/wezterm/config/key-encoding.html#windows), который включен по умолчанию (в Windows режим kitty похоже сломан и его включать ни в коем случае не нужно)
-        - в _macOS_ похоже в wezterm режим kitty не работает корректно (_!!! уточнить что работает, а что нет у wezterm в macOS !!!_)
+        - в _macOS_ в wezterm проблема с модификаторами https://github.com/elfmz/far2l/issues/2112 и похоже режим kitty не работает корректно (_!!! уточнить что работает, а что нет у wezterm в macOS !!!_)
     + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52)
     + <a name="wezterm-keys"></a> чтобы https://github.com/wez/wezterm не перехватывал **Ctrl/Shift-PgUp/PgDn** и **Ctrl-Shift-стрелки**, в `~/.wezterm.lua` (согласно [faq](https://wezfurlong.org/wezterm/config/keys.html)) допишите
         ```
