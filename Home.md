@@ -610,6 +610,40 @@ prompt to activate that backgrounded FAR2L instance.
 
     (источник: https://github.com/elfmz/far2l/issues/247#issuecomment-493738355 )
 
+* <a name="NetRocks_CascadeSSH"></a>**Каскадное SSH соединения в NetRocks Plugin**:
+    + Вопрос: есть ssh до сервера а, а с него ссш до сервера б, реально ли нетроксу объяснить как ходить на сервер б?
+
+    + <details>
+        <summary>Ответ <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
+        - В файле `~/.ssh/config` надо указать цепочку серверов для соединения таким образом <sub>(Hostname может быть не только IP адресом, но и именем, которое знает "прокси" хост)</sub>
+            ```
+            Host test2.domain
+             IdentityFile ~/.ssh/id_rsa.test1
+             Hostname 1.2.3.4
+             ProxyJump user1@test1.tld:22
+
+            Host test3.abc
+             IdentityFile ~/.ssh/id_rsa.test2
+             Hostname 5.6.7.8
+             ProxyJump user2@test2.domain:22
+            ```            
+        - цепочка соединений здесь такая:
+            ```
+            ( test2.domain ): myhost == >> test1.tld:22 == >> 1.2.3.4
+            ( test3.abc ): myhost == >> test2.domain:22 == >> 5.6.7.8
+            ```
+        - проверяйте в командной строке с помощью ssh клиента
+            ```
+            ssh -v user3@test3.abc
+            ```
+            заодно подтвердите по "отпечаткам" хостов, что доверяете им
+        - затем тот же самый хост
+            ```user3@test3.abc```
+            прописывайте в NetRocks плагине или в других ssh / sftp клиентах.
+
+    </details>
+
 * **Использование в качестве unix-редактора "по умолчанию"** (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)):
     - far2l можно прописать в переменной оболочки `EDITOR`, после чего far2l будет использоваться вместо стандартного `vi` при вызове всяких команд типа `crontab -e` или `vipw` (а также для редактирования описания при вызове `git commit` :)
     - для большинства программ достаточно указать `EDITOR="far2l -e"`
