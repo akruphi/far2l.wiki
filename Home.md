@@ -7,10 +7,12 @@
 Данное wiki наполняется на основе обсуждений/разъяснений в дружном https://t.me/far2l_ru
 
 # Варианты сборок
-У far2l три основных бекенда отрисовки (подробности: в far2l в помощи по F1 см. раздел _Режимы интерфейса_ / _UI backends_):
+У far2l три основных бекенда отрисовки:
 * **GUI** — на базе wxWidgets, работает в графическом режиме, идеальный UX, куча зависимостей;
 * **TTY|Xi** — работает в консоли, зависимости буквально от пары иксовых либ (для поддержки всех-всех сочетаний клавиш и буфера обмена), почти идеальный UX;
 * **TTY** — чистая консоль, никаких иксовых зависимостей, UX с некоторыми ограничениями (теперь полноценно работает при запуске в соответствующих [эмуляторах терминалов](#tty-terminals), используя их расширенные возможности передачи клавиш).
+
+<sub>**(!)** Подробнее про эти и остальные бекенды (**TTY|X**, **TTY|F**, **TTY|w** и т.п.) см. в far2l в встроенной помощи по **F1** в разделе **Режимы интерфейса** / **UI backends**.</sub>
 
 В официальные репозитории [Debian](#debian) и в [Ubuntu](#ubuntu) пошёл вариант **TTY|Xi**.
 
@@ -34,7 +36,9 @@ _Особенность сборок под macOS (спасибо за уточ�
 # Источники far2l
 * **far2l** — основной проект от elfmz: https://github.com/elfmz/far2l
 
-    + <a name="PPA"></a>**PPA** (deb-пакеты для **семейства Ubuntu** и совместимых дистрибутивов **Linux Mint**, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
+    <sub>Перечисленные далее пакеты и сборки бинарников собирают энтузиасты или майнтейнеры официальных репозитариев, беря версию из проекта от elfmz и иногда немного подкручивая настройки и комплектацию.</sub>
+
+    + <a name="PPA"></a>**PPA** (deb-пакеты для **семейства Ubuntu** и совместимых дистрибутивов **Linux Mint**, _обновляется регулярно, обычно в течении суток после обновления у elfmz в ветке master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
 
         Пакеты называются так:
         * **far2l** — базовая версия, только TTY бекенд;
@@ -47,6 +51,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + **Fedora** and **CentOS** packages (_обновляется примерно раз в месяц_): https://copr.fedorainfracloud.org/coprs/polter/far2l
 
     + <a name="portables"></a>**Portable** (_with TTY X/Xi backend_) | **AppImage** (_with wx-GUI and some extra plugins_): https://github.com/spvkgn/far2l-portable/releases
+        - _пересобираются при появлении свежих коммитов у elfmz в ветке master_
         - по умолчанию хранит настройки где и обычная в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
         - нюансы сборок Portable [см. ниже](#portables_nuance)
@@ -106,9 +111,9 @@ _Особенность сборок под macOS (спасибо за уточ�
     + Подборка полезностей для файлового менеджера far2l: https://github.com/unxed/far2ltricks/
     + Скрипт для собственной сборки `.deb` из исходников: https://github.com/unxed/far2ltricks/blob/main/deb/make_far2l_deb.sh
     + **Staging ветка far2l**, куда принимаются патчи, не принятые пока в основную версию elfmz, для тестирования и быстрой доставки самых важных исправлений нуждающимся пользователям:
-        - ветка https://github.com/unxed/far2l/tree/staging
-        - Portable & AppImage на основе staging: https://github.com/unxed/far2l/releases
-        - PPA на основе staging: https://launchpad.net/~far2l-team/+archive/ubuntu/staging
+        - ветка: https://github.com/unxed/far2l/tree/staging
+        - Portable & AppImage на основе staging (_пересобираются при появлении свежих коммитов у unxed в ветке staging_): https://github.com/unxed/far2l/releases
+        - PPA на основе staging (_пересобирается раз в сутки при наличии изменений в staging_): https://launchpad.net/~far2l-team/+archive/ubuntu/staging
             - <sub>при использовании совместно с основным [PPA](#PPA) приоритет можно задать для конкретного ppa: https://help.ubuntu.com/community/PinningHowto#Example_.231:_Pinning_the_ubuntu-x-swat.2Fq-lts-backport-precise_PPA </sub>
         - обсуждение в дружном: https://t.me/far2l_ru
         - при желании можно прислать PR в эту ветку обычным способом
@@ -163,6 +168,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     + CHM: https://github.com/elfmz/far2l/issues/1135
     + Оригинальный CHM лежит внутри MSI-пакетов far2.x86.msi/far2.x64.msi, которые можно скачать из https://farmanager.com/history.php (две самые последние ссылки)
     + Online (более свежий раздел с макросами): https://api.farmanager.com/ru/macro/
+    + Online (раздел по языку разметки помощи): https://api.farmanager.com/ru/language/
 
 <sub>_Note: смотреть CHM в Linux, например, через [xCHM](https://github.com/rzvncj/xCHM) (наиболее корректно) или через [Okular](https://ru.wikipedia.org/wiki/Okular) — просмотр CHM как подряд идущих страниц, но возможны сбои рендеринга текста ссылок и области щелчка по ним._</sub>
 
@@ -241,7 +247,7 @@ _Особенность сборок под macOS (спасибо за уточ�
     <sup>*Far2m отпочковался от far2l в мае 2022 года и после версии 2.5.0 часть появившихся нововведений в far2m не перетащено (например, даты в истории, far:about и т.п.)*</sup>
 
     + **Макросы и плагины** для Lua-форка: https://github.com/shmuz/luafar2m
-    + **PPA** (deb-пакеты для **семейства Ubuntu** и совместимых дистрибутивов **Linux Mint**, _обновляется регулярно, обычно в течении суток после обновления в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/lua
+    + **PPA** (deb-пакеты для **семейства Ubuntu** и совместимых дистрибутивов **Linux Mint**, _обновляется регулярно, обычно в течении суток после обновления у shmuz в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/lua
         - *в едином deb пакете сразу все бекенды TTY+TTY|Xi+GUI, соответственно зависимости X11, которые при установке на сервера потянут излишние пакеты.*
     + <a name="portables_far2m"></a>**Portable** (_with GUI backend_): 
         - https://github.com/sorcodiv/far2lua-build/releases (вариант от sorcodiv)
