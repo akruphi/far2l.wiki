@@ -16,9 +16,9 @@
 
 В официальные репозитории [Debian](#debian) и в [Ubuntu](#ubuntu) пошёл вариант **TTY|Xi**.
 
-При сборке вручную `-DUSEWX=no` отключает сборку GUI бекенда. Если wxWidgets не установлены, тоже будет собираться без него. Будет ли собираться модуль TTY|Xi, зависит от наличия в системе пакетов libx11-dev и libxi-dev. TTY версия собирается всегда. Подробности: https://github.com/elfmz/far2l#additional-build-configuration-options
+<sub>При сборке вручную `-DUSEWX=no` отключает сборку GUI бекенда. Если wxWidgets не установлены, тоже будет собираться без него. Будет ли собираться модуль TTY|Xi, зависит от наличия в системе пакетов libx11-dev и libxi-dev. TTY версия собирается всегда. Подробности: https://github.com/elfmz/far2l#additional-build-configuration-options </sub>
 
-_Особенность сборок под macOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTY|Xi — наиболее "жирный" вариант, потому что требует иксы._
+<sub>_Особенность сборок под macOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTY|Xi — наиболее "жирный" вариант, потому что требует иксы._</sub>
 
 Версию FAR2L и используемый бекенд можно увидеть в заголовке окна или через псевдо-команду `far:about`.
 
@@ -89,7 +89,7 @@ _Особенность сборок под macOS (спасибо за уточ�
         - (!) доступ к файловой системе ограничен песочничей Flatpak (даже при разрешении доступа **All system files (filesystem=host)** - всё, что недоступно запустившему пользователю не показывает)
         - конфиги лежат в укромном месте flatpak'а: `~/.var/app/io.github.elfmz.far2l/config/far2l/`
 
-    + <a name="viklequick"></a>**OpenSUSE**, **Fedora**, **Ubuntu** от viklequick: https://download.opensuse.org/repositories/home:/viklequick/
+    + <a name="viklequick"></a>**OpenSUSE**, **Fedora**, **Ubuntu** от viklequick (_обновляется регулярно, обычно в течении суток после обновления у elfmz в ветке master_): https://download.opensuse.org/repositories/home:/viklequick/
 
       <sub>нарезка пакетов мелкой лапшой:</sub>
         - <sub>`far2l-core` - только терминал (базовый)</sub>
