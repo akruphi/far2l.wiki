@@ -472,7 +472,7 @@ prompt to activate that backgrounded FAR2L instance.
     - Запуск **портабельной версии** надо с **двойным указанием первого параметра**, то есть `far2l_<что-то-там>.run -- --tty -cd .` (первый пустой параметр `--`, относится к самому архиву, а затем уже указываются последующие ключи, передающиеся внутрь в far2l).
 
 * <a name="wayland"></a>**Особенности под Wayland или под WSL+WSLg** (при проблемах с буфером обмена и/или комбинациями клавиш в FAR2L-GUI/TTY|X)
-    - Версии far2l с **2.6.1** (и сборки чуть ранее, начиная с конца марта 2024):
+    - Версии far2l с **2.6.1** (и сборки 2.6.0 чуть ранее, начиная с конца марта 2024):
         - автоматически определяют запуск под Wayland и отключают несовместимые опции — внутри терминалов для TTY|Xi получение клавиатурных событий не работает под Wayland из-за модели безопасности Wayland, при его запуске far2l переключается на TTY|X без i;
         - для GUI и TTY|X исправлен баг с некорректной работой с буфером обмена под Wayland.
     - Информация ниже актуальна только для более **старых сборок far2l** (_до версии far2l 2.6.1_).
@@ -483,8 +483,8 @@ prompt to activate that backgrounded FAR2L instance.
         - <sub>При запуске в эмуляторе терминала режим xWayland не даёт процессам не владеющим окном полноценного доступа к клавиатурным событиям и тут совет запускать бекенд **TTY** или только **TTY|X**:</sub>
             + <sub>принудительное неиспользование расширенных клавиатурных возможностей X11 при запуске в консоли: `far2l --tty --nodetect=xi --ee`</sub>
         - <sub>Совет для **Ubuntu 22.04...24.04... — смена по умолчанию на X11** сессии при графическом логине:</sub>
-            + <sub>в файле `/etc/gdm3/custom.conf` под sudo добавить строку `DefaultSession=gnome-xorg.desktop` (см. https://askubuntu.com/a/1464319/894968 )</sub>
-            + <sub>команда для автоматического добавления этой строки `sudo sed -i '/^\[daemon\]/a DefaultSession=gnome-xorg.desktop' /etc/gdm3/custom.conf`</sub>
+            + <sub>в файле `/etc/gdm3/custom.conf` **под sudo** в разделе `[daemon]` добавить строку `DefaultSession=gnome-xorg.desktop` (см. https://askubuntu.com/a/1464319/894968 )</sub>
+            + <sub>команда для автоматического добавления этой строки: `sudo sed -i '/^\[daemon\]/a DefaultSession=gnome-xorg.desktop' /etc/gdm3/custom.conf`</sub>
     - <sub>подробности: https://github.com/elfmz/far2l/issues/2053, https://github.com/elfmz/far2l/issues/2041, https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658 </sub>
     - <sub>про причины таких ограничений Wayland: https://t.me/far2l_ru/13852, https://t.me/far2l_ru/13853 и далее.</sub>
 
