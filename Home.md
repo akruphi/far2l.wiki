@@ -485,6 +485,7 @@ prompt to activate that backgrounded FAR2L instance.
         - <sub>Глобальные советы для **GNOME** (**Ubuntu 22.04...24.04...**, свежие **Fedora 25...** и новее и т.п.):</sub>
             + <sub>**Загрузка только X11**  = **запрет загрузки Wayland**:</sub>
                 + <sub>в файле `/etc/gdm3/custom.conf` **под sudo** в разделе `[daemon]` раскомментировать строку `WaylandEnable=false` (см. https://docs.fedoraproject.org/en-US/quick-docs/configuring-xorg-as-default-gnome-session/ ) и перелогинится/перезагрузится</sub>
+                + <sub>команда для автоматического изменения этой строки: `sudo sed -i 's/#WaylandEnable=false/WaylandEnable=false/' /etc/gdm3/custom.conf`</sub>
             + <sub>**смена по умолчанию на X11** сессии при графическом логине:</sub>
                 + <sub>в файле `/etc/gdm3/custom.conf` **под sudo** в разделе `[daemon]` добавить строку `DefaultSession=gnome-xorg.desktop` (см. https://askubuntu.com/a/1464319/894968 ) и перелогинится/перезагрузится</sub>
                 + <sub>команда для автоматического добавления этой строки: `sudo sed -i '/^\[daemon\]/a DefaultSession=gnome-xorg.desktop' /etc/gdm3/custom.conf`</sub>
