@@ -482,9 +482,12 @@ prompt to activate that backgrounded FAR2L instance.
             + <sub>внутри ярлыка `/usr/share/applications/far2l.desktop` заменить `Exec=far2l` на `Exec=env GDK_BACKEND=x11 far2l`</sub>
         - <sub>При запуске в эмуляторе терминала режим xWayland не даёт процессам не владеющим окном полноценного доступа к клавиатурным событиям и тут совет запускать бекенд **TTY** или только **TTY|X**:</sub>
             + <sub>принудительное неиспользование расширенных клавиатурных возможностей X11 при запуске в консоли: `far2l --tty --nodetect=xi --ee`</sub>
-        - <sub>Совет для **Ubuntu 22.04...24.04... — смена по умолчанию на X11** сессии при графическом логине:</sub>
-            + <sub>в файле `/etc/gdm3/custom.conf` **под sudo** в разделе `[daemon]` добавить строку `DefaultSession=gnome-xorg.desktop` (см. https://askubuntu.com/a/1464319/894968 )</sub>
-            + <sub>команда для автоматического добавления этой строки: `sudo sed -i '/^\[daemon\]/a DefaultSession=gnome-xorg.desktop' /etc/gdm3/custom.conf`</sub>
+        - <sub>Глобальные советы для **GNOME** (**Ubuntu 22.04...24.04...**, свежие **Fedora 25...** и новее и т.п.):</sub>
+            + <sub>**Загрузка только X11**  = **запрет загрузки Wayland**:</sub>
+                + <sub>в файле `/etc/gdm3/custom.conf` **под sudo** в разделе `[daemon]` раскомментировать строку `WaylandEnable=false` (см. https://docs.fedoraproject.org/en-US/quick-docs/configuring-xorg-as-default-gnome-session/ ) и перелогинится/перезагрузится</sub>
+            + <sub>**смена по умолчанию на X11** сессии при графическом логине:</sub>
+                + <sub>в файле `/etc/gdm3/custom.conf` **под sudo** в разделе `[daemon]` добавить строку `DefaultSession=gnome-xorg.desktop` (см. https://askubuntu.com/a/1464319/894968 ) и перелогинится/перезагрузится</sub>
+                + <sub>команда для автоматического добавления этой строки: `sudo sed -i '/^\[daemon\]/a DefaultSession=gnome-xorg.desktop' /etc/gdm3/custom.conf`</sub>
     - <sub>подробности: https://github.com/elfmz/far2l/issues/2053, https://github.com/elfmz/far2l/issues/2041, https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658 </sub>
     - <sub>про причины таких ограничений Wayland: https://t.me/far2l_ru/13852, https://t.me/far2l_ru/13853 и далее.</sub>
 
@@ -1021,6 +1024,7 @@ prompt to activate that backgrounded FAR2L instance.
                                              (Shift нужен, если используется NumLock клавиатура)
 * Alt-BS, Ctrl-Z — Undo
 * Ctrl-Shift-Z — Redo
+* Ctrl-L — Запретить модификацию редактируемого текста (полезно для просмотра с подсветкой синтаксиса)
 * F7 — Поиск
 * Shift-F7 — Продолжить поиск
 * Alt-F7 — Продолжить поиск в обратном направлении
