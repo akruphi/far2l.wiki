@@ -407,34 +407,44 @@ prompt to activate that backgrounded FAR2L instance.
     + для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
 
 # Известные проблемы и решения (перехват комбинаций клавиш оболочками, особенности far2l в терминалах и под Wayland, проблемы буфера обмена, проблема в macOS)
-* <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. используются как **общесистемные хоткеи** и глобально **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек.
+* <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. используются как **общесистемные хоткеи** и глобально **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек (desktop environment = DE).
+    - Отключение возможно визуально в настроках оболочек (например в GNOME 42: Settings ⇒ Keyboard ⇒ Keyboard Shortcuts ⇒ View and Customize Shortcuts) - нудно по всем пройтись и отключить лишние.
     - При переключении языка по **Ctrl-Shift** из-за перехвата оболочкой могут не работать все комбинации с ней (**Ctrl-Shift-стрелки** — пометка в редакторе по словам, **Ctrl-Shift-PgDn** — переход на symlink и т.п.).
     - **Alt-F1** в GNOME открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
     - <details>
         <summary>отключение глобальных клавиш в GNOME или Cinnamon через gsettings <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
-        ```
-        # turn off F10 usage in GNOME Terminal
-        gsettings set org.gnome.Terminal.Legacy.Settings menu-accelerator-enabled false
+        + **GNOME Terminal**
+            ```
+            # turn off F10 usage in GNOME Terminal
+            gsettings set org.gnome.Terminal.Legacy.Settings menu-accelerator-enabled false
+            ```
 
-        # turn off some gnome wm-specific hot keys
-        gsettings set org.gnome.desktop.wm.keybindings panel-main-menu "[]" 		# Alt+F1
-        gsettings set org.gnome.desktop.wm.keybindings panel-run-dialog "[]" 		# Alt+F2
-        #gsettings set org.gnome.desktop.wm.keybindings close "[]" 			# Alt+F4
-        gsettings set org.gnome.desktop.wm.keybindings unmaximize "['']" 		# Alt+F5
-        gsettings set org.gnome.desktop.wm.keybindings begin-move "['disabled']" 	# Alt+F7
-        gsettings set org.gnome.desktop.wm.keybindings begin-resize "['disabled']" 	# Alt+F8
-        gsettings set org.gnome.desktop.wm.keybindings toggle-maximized "['']" 		# Alt+F10
+        + **GNOME** DE
+            ```
+            # turn off some gnome wm-specific hot keys
+            gsettings set org.gnome.desktop.wm.keybindings panel-main-menu "[]" 		# Alt+F1
+            gsettings set org.gnome.desktop.wm.keybindings panel-run-dialog "[]" 		# Alt+F2
+            #gsettings set org.gnome.desktop.wm.keybindings close "[]" 			# Alt+F4
+            gsettings set org.gnome.desktop.wm.keybindings unmaximize "['']" 		# Alt+F5
+            gsettings set org.gnome.desktop.wm.keybindings begin-move "['disabled']" 	# Alt+F7
+            gsettings set org.gnome.desktop.wm.keybindings begin-resize "['disabled']" 	# Alt+F8
+            gsettings set org.gnome.desktop.wm.keybindings toggle-maximized "['']" 		# Alt+F10
 
-        # for cinnamon:
-        gsettings set org.cinnamon.desktop.keybindings.wm panel-main-menu "[]" 		# Alt+F1
-        gsettings set org.cinnamon.desktop.keybindings.wm panel-run-dialog "[]" 	# Alt+F2
-        #gsettings set org.cinnamon.desktop.keybindings.wm close "[]" 			# Alt+F4
-        gsettings set org.cinnamon.desktop.keybindings.wm unmaximize "['']" 		# Alt+F5
-        gsettings set org.cinnamon.desktop.keybindings.wm begin-move "['']" 		# Alt+F7
-        gsettings set org.cinnamon.desktop.keybindings.wm begin-resize "['']" 		# Alt+F8
-        gsettings set org.cinnamon.desktop.keybindings.wm toggle-maximized "['']" 	# Alt+F10
-        ```
+            ```
+
+        + **Cinnamon**
+            ```
+            # for cinnamon:
+            gsettings set org.cinnamon.desktop.keybindings.wm panel-main-menu "[]" 		# Alt+F1
+            gsettings set org.cinnamon.desktop.keybindings.wm panel-run-dialog "[]" 	# Alt+F2
+            #gsettings set org.cinnamon.desktop.keybindings.wm close "[]" 			# Alt+F4
+            gsettings set org.cinnamon.desktop.keybindings.wm unmaximize "['']" 		# Alt+F5
+            gsettings set org.cinnamon.desktop.keybindings.wm begin-move "['']" 		# Alt+F7
+            gsettings set org.cinnamon.desktop.keybindings.wm begin-resize "['']" 		# Alt+F8
+            gsettings set org.cinnamon.desktop.keybindings.wm toggle-maximized "['']" 	# Alt+F10
+            ```
+
         см. также https://github.com/unxed/far2ltricks/blob/main/far2lkeys.sh
         </details>
 
