@@ -254,10 +254,15 @@
     + **Макросы и плагины** для Lua-форка: https://github.com/shmuz/luafar2m
     + **PPA** (deb-пакеты для **семейства Ubuntu** и совместимых дистрибутивов **Linux Mint**, _обновляется регулярно, обычно в течении суток после обновления у shmuz в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/lua
         - *в едином deb пакете сразу все бекенды TTY+TTY|Xi+GUI, соответственно зависимости X11, которые при установке на сервера потянут излишние пакеты.*
-    + <a name="portables_far2m"></a>**Portable** (_with GUI backend_): 
-        - https://github.com/sorcodiv/far2lua-build/releases (вариант от sorcodiv)
-        - https://github.com/Zeroes1/far2m-portable (вариант от Zeroes1)
-        - оба варианта включают _нечасто обновляемый бинарник amd64_ и скрипты для самостоятельной portable сборки
+    + <a name="portables_far2m"></a>**Portable**: 
+        - **Portable** (_with TTY X/Xi backend_): https://github.com/spvkgn/far2m-portable/
+            - _пересобирается при появлении свежих коммитов у shmuz в ветке master_
+            - запуск без параметров — запуск со плагинами и **всеми** lua-макросами, взятыми из https://github.com/shmuz/luafar2m (список всех макросов и клавиши их вызывающие см. через плагин **Macro Browser**)
+            - запуск c параметром `./far2m*.run -- --nomacros` — запуск с плагинами, но **без** lua-макросов (вы можете отдельно скачать только нужные вам макросы, размещая их в пользовательском каталоге `~/.config/far2m/Macros/scripts`)
+        - <sub>Устарелые варианты Portable (_with GUI backend_)</sub>
+            - <sub>https://github.com/sorcodiv/far2lua-build/releases (вариант от sorcodiv)</sub>
+            - <sub>https://github.com/Zeroes1/far2m-portable (вариант от Zeroes1)</sub>
+            - <sub>оба варианта включают _нечасто обновляемый бинарник amd64_ и скрипты для самостоятельной portable сборки</sub>
         - нюансы сборок Portable [см. ниже](#portables_nuance)
         - обсуждение portable far2m (far2l+lua): https://github.com/shmuz/far2m/discussions/22 и https://github.com/shmuz/far2m/discussions/55#discussioncomment-8764619
     + **Manuals** (в формате CHM): https://github.com/shmuz/far2m/tree/master/luafar/manuals
