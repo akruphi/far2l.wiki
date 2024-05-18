@@ -6,6 +6,7 @@
 
 Данное wiki наполняется на основе обсуждений/разъяснений в дружном https://t.me/far2l_ru
 
+
 # Варианты сборок
 У far2l три основных бекенда отрисовки:
 * **GUI** — на базе wxWidgets, работает в графическом режиме, идеальный UX, куча зависимостей;
@@ -181,6 +182,7 @@
         + https://github.com/elfmz/far2l/blob/master/CODESTYLE.md
         + https://github.com/elfmz/far2l/pull/1864#issuecomment-1738077196
             > В новом коде (новые функции) переменные - snake_case, функции - CamelCase. Если изменение в старом коде - то лучше подстраиваться под то что есть. Старый код надо будет когда нибудь в светлом будущем автоматически переформатировать (clang-tidy как я понимаю это умеет). Но тут с отступами была целая эпопея, включавшая в себя кастомный clang-format, так что передеделывать имена переменных чета вообще боязно) Но придется..
+    + Про исторически сложившиеся разные строковые типы (`FARString`, `std::wstring`, `TCHAR`,...) и их использование: https://github.com/elfmz/far2l/issues/802#issuecomment-1694758391
     + String encoding functions in far2l code: https://github.com/elfmz/far2l/discussions/1063
     + Отладочные `fprintf` с выводом логов в терминал или в файл
         + включение вывода логгирования и выбор куда: https://github.com/elfmz/far2l/wiki/Running-far2l-with-debug-logging-enabled
