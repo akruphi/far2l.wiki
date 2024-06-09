@@ -223,6 +223,7 @@
 
                 FARString sample;
                 fprintf(stderr, "%s\n", sample.GetMB().c_str());
+                fprintf(stderr, "%ls\n", sample.CPtr());
 
                 UnicodeString sample;
                 fprintf(stderr, "%s\n", sample.GetMB().c_str());
