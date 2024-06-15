@@ -903,9 +903,26 @@ prompt to activate that backgrounded FAR2L instance.
 
     - Lynx style motion и разные макросы от [bigvax](https://github.com/bigvax): https://github.com/elfmz/far2l/discussions/1146
 
-    - клавиатурные макросы для урезанных клавиатур (например, в MacBookPro 13" клавиатура не имеет **Ins** и т.п.)
+    - клавиатурные макросы для урезанных клавиатур (без **Grey NumPad** и, например, в MacBookPro 13" клавиатура не имеет **Ins** и т.п.)
         - https://github.com/corporateshark/far2l-macros/issues/6
 
+        - макросы вместо клавиш Grey NumPad **+**, **-** и __*__ (<sub>Ctrl+= как аналог __Grey+__, Ctrl+- как аналог __Grey-__ и Ctrl+Shift+8 как аналог __Grey*__</sub>):
+            ```
+            [KeyMacros/Shell/Ctrl=]
+            Description=Select group
+            DisableOutput=0x1
+            Sequence=Add
+
+            [KeyMacros/Shell/Ctrl-]
+            Description=Deselect group
+            DisableOutput=0x1
+            Sequence=Subtract
+
+            [KeyMacros/Shell/CtrlShift8]
+            Description=Invert selection
+            DisableOutput=0x1
+            Sequence=Multiply
+            ```
         - в качестве **Ins** использовать **пробел** (только на панелях)
             ```
             [KeyMacros/Shell/Space]
