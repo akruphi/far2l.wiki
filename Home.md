@@ -890,6 +890,11 @@ prompt to activate that backgrounded FAR2L instance.
 
 * **Быстрый переход к точке монтирования** файловой системы текущего каталога: https://github.com/elfmz/far2l/issues/2010#issuecomment-1975182538
 
+* Особенности обработки **символьных ссылок**:
+    - `Системные параметры` ⇒ `[x] Сканировать символические ссылки`
+    - `System settings` ⇒ `[x] Scan symbolic links`
+    - Объяснение: https://github.com/elfmz/far2l/issues/165#issuecomment-255555031
+
 * **Изменение шрифта** far2l-GUI:
     - F9⇒Параметры⇒Настройки интерфейса⇒Выбрать шрифт (F9⇒Options⇒Interface settings⇒Change font)
     - Шрифт ttf 10x18 "FAR как в консоли windows": https://github.com/elfmz/far2l/issues/886
