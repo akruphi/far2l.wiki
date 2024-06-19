@@ -483,6 +483,8 @@ prompt to activate that backgrounded FAR2L instance.
     - https://www.opennet.ru/opennews/art.shtml?num=56492
     - https://habr.com/ru/articles/593451/
     - https://habr.com/ru/articles/524370/
+    - https://www.opennet.ru/opennews/art.shtml?num=49454
+    - https://www.opennet.ru/opennews/art.shtml?num=44975
 
 * **Запуск из консоли**:
     - `far2l` — если установлен far2l-gui, то даже при запуске из эмулятора-терминала в графической среде запустится wx-версия;
