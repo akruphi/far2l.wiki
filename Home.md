@@ -835,6 +835,8 @@ prompt to activate that backgrounded FAR2L instance.
 
     - Lynx style motion и разные макросы от [bigvax](https://github.com/bigvax): https://github.com/elfmz/far2l/discussions/1146
 
+    - макросы для работы с выделением и для навигации по папкам от [michel-nk](https://github.com/michel-nk): https://github.com/elfmz/far2l/discussions/2266
+
     - клавиатурные макросы для урезанных клавиатур (без **Grey NumPad** и, например, в MacBookPro 13" клавиатура не имеет **Ins** и т.п.)
         - https://github.com/corporateshark/far2l-macros/issues/6
 
