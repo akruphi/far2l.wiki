@@ -157,8 +157,8 @@
 * <a name="plugins_ext"></a>**Внешние плагины/макросы** (внешние плагины _**не входят** в far2l от elfmz_; могут быть взяты от авторов в виде бинарников и положены в каталог плагинов установленного far2l, обычно `/usr/lib/far2l/Plugins`; или добавлены в локальный каталог исходных кодов far2l, прописаны в CMakeLists.txt и собраны сразу вместе с far2l):
     + **jumpword** (far2l editor plugin for quick searching the word under cursor): https://github.com/axxie/far2l-jumpword/ <sub>(в описании пример прописывания в `key_macros.ini` быстрого вызова через комбинации клавиш)</sub>
     + **netcfg** (far2l net interfaces configuration plugin): https://github.com/VPROFi/netcfgplugin
-    + **sqlplugin** (far2l sql db (sqlite, etc..) plugin): https://github.com/VPROFi/sqlplugin
-    + **processplugin** (far2l processes plugin): https://github.com/VPROFi/processes
+    + **sqlplugin** (far2l sql db (sqlite, etc..) plugin): https://github.com/VPROFi/sqlplugin <sub>(_после изменений в far2l в конце мая 2024 плагин несовместим — ждем корректировок от автора плагина_)</sub>
+    + **processplugin** (far2l processes plugin): https://github.com/VPROFi/processes <sub>(_после изменений в far2l в конце мая 2024 плагин несовместим — ждем корректировок от автора плагина_)</sub>
     + **far2l-fuse** (far2l plugin to ease sshfs/curlftpfs FUSE mounts): https://github.com/unxed/far2l-fuse <sub>(требуется сборка far2l с ключом `-DLEGACY=yes`)</sub>
     + **gvfspanel** (far2l plugin to work with Gnome VFS): https://github.com/cycleg/far-gvfs
     + **xTRD-xSCL-far2l** (far2l version of xTRD and xSCL plugins for ZX Spectrum TR-DOS disk images): https://github.com/atsidaev/xTRD-xSCL-far2l
