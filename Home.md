@@ -428,9 +428,10 @@ prompt to activate that backgrounded FAR2L instance.
 * <a name="keysterms"></a>**Эмуляторы терминалов** также часто не передают запущенным в них консольным приложениям часть комбинаций клавиш, или не различают нажатие различных комбинаций модификаторов (Ctrl, Alt и т.п.).
     - стандартный **gnome-terminal** в Ubuntu перехватывает **F10** (настраивается 
 ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png)
- ⇒ Preferences ⇒ General: Uncheck "`Enable the accelerator key (F10 by default)`"), остальные комбинации клавиш настраиваются ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png) ⇒ Preferences ⇒ Shortcuts.
+ ⇒ Preferences ⇒ General: Uncheck "`Enable the accelerator key (F10 by default)`"), остальные комбинации клавиш настраиваются ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png) ⇒ Preferences ⇒ Shortcuts
     - про **kovidgoyal's kitty** [см. выше](#kovidgoyal-kitty-keys)
     - про **wezterm** [см. выше](#wezterm-keys)
+    - в **qterminal** возможно потребуется сменить **режим эмуляции** на **linux**, т.к. при default замечена бага — Backspace внутри far2l попадают как Ctrl+Backspace
 
 * <a name="wayland"></a>**Особенности** под **Wayland** или под **WSL+WSLg** (при проблемах с буфером обмена и/или комбинациями клавиш в FAR2L-GUI/TTY|X)
     - Версии far2l с **2.6.1** (и сборки 2.6.0 чуть ранее, начиная с конца марта 2024):
