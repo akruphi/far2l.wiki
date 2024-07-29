@@ -437,7 +437,10 @@ prompt to activate that backgrounded FAR2L instance.
     - Версии far2l с **2.6.1** (и сборки 2.6.0 чуть ранее, начиная с конца марта 2024):
         - автоматически определяют запуск под Wayland и отключают несовместимые опции — внутри терминалов для TTY|Xi получение клавиатурных событий не работает под Wayland из-за модели безопасности Wayland, при его запуске far2l переключается на TTY|X без i;
         - для GUI и TTY|X исправлен баг с некорректной работой с буфером обмена под Wayland.
-    - Информация ниже актуальна только для более **старых сборок far2l** (_до версии far2l 2.6.1_).
+
+    - <details>
+        <summary>Информация ниже в раскрываемом блоке актуальна только для более старых сборок far2l (до версии far2l 2.6.1).</summary>
+
         - <sub>FAR2L (режимы GUI и TTY|X) для получения расширенных сочетаний клавиш использует возможности X11, которые из соображений безопасности ограничены в чистом Wayland'е при запуске из под терминалов.</sub>
         - <sub>Для адекватной работы FAR2L **GUI** в **Wayland** (и в **Win11 wslg**) помогает запустить в режиме [xWayland](https://wiki.archlinux.org/title/Wayland_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)#XWayland), указав переменную среды `GDK_BACKEND=x11`:</sub>
             + <sub>запуск из консоли: `GDK_BACKEND=x11 far2l`;</sub>
@@ -451,6 +454,9 @@ prompt to activate that backgrounded FAR2L instance.
             + <sub>**смена по умолчанию на X11** сессии при графическом логине:</sub>
                 + <sub>в файле `/etc/gdm3/custom.conf` **под sudo** в разделе `[daemon]` добавить строку `DefaultSession=gnome-xorg.desktop` (см. https://askubuntu.com/a/1464319/894968 ) и перелогинится/перезагрузится</sub>
                 + <sub>команда для автоматического добавления этой строки: `sudo sed -i '/^\[daemon\]/a DefaultSession=gnome-xorg.desktop' /etc/gdm3/custom.conf`</sub>
+
+        </details>
+
     - <sub>подробности: https://github.com/elfmz/far2l/issues/2053, https://github.com/elfmz/far2l/issues/2041, https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658 </sub>
     - <sub>про причины таких ограничений Wayland: https://t.me/far2l_ru/13852, https://t.me/far2l_ru/13853 и далее.</sub>
 
