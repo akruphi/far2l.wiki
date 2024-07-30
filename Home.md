@@ -857,10 +857,10 @@ prompt to activate that backgrounded FAR2L instance.
 
     - макросы для работы с выделением и для навигации по папкам от [michel-nk](https://github.com/michel-nk): https://github.com/elfmz/far2l/discussions/2266
 
-    - клавиатурные макросы для урезанных клавиатур (без **Grey NumPad** и, например, в MacBookPro 13" клавиатура не имеет **Ins** и т.п.)
+    - <a name="key_macros4keyboards"></a>клавиатурные макросы **для урезанных клавиатур** (без **Grey NumPad** и, например, в MacBookPro 13" клавиатура не имеет **Ins** и т.п.)
         - https://github.com/corporateshark/far2l-macros/issues/6
 
-        - макросы вместо клавиш Grey NumPad **+**, **-** и __*__ (<sub>Ctrl+= как аналог __Grey+__, Ctrl+- как аналог __Grey-__ и Ctrl+Shift+8 как аналог __Grey*__</sub>):
+        - макросы аналогично клавишам Grey NumPad **+**, **-** и __*__ (<sub>Ctrl+= как аналог __Grey+__, Ctrl+- как аналог __Grey-__ и Ctrl+Shift+8 как аналог __Grey*__</sub>):
             ```
             [KeyMacros/Shell/Ctrl=]
             Description=Select group
@@ -891,6 +891,49 @@ prompt to activate that backgrounded FAR2L instance.
             DisableOutput=0x1
             Sequence=Ins
             ```
+
+        - альтернатива **F1**...**F10** в виде **Alt+1**...**Alt+0** (на практике может быть удобнее для клавиатур, где ряд функциональных клавиш доступен только через **Fn**), в чистом терминале также соответствует последовательному нажатию **Esc,цифра** как традиционно в mc (подробности и обсуждение https://github.com/elfmz/far2l/issues/2317#issuecomment-2256927220):
+            ```
+            [KeyMacros/Common/Alt1]
+            Sequence=F1
+            Description=Alt+1 as alternative to F1
+
+            [KeyMacros/Common/Alt2]
+            Sequence=F2
+            Description=Alt+2 as alternative to F2
+
+            [KeyMacros/Common/Alt3]
+            Sequence=F3
+            Description=Alt+3 as alternative to F3
+
+            [KeyMacros/Common/Alt4]
+            Sequence=F4
+            Description=Alt+4 as alternative to F4
+
+            [KeyMacros/Common/Alt5]
+            Sequence=F5
+            Description=Alt+5 as alternative to F5
+
+            [KeyMacros/Common/Alt6]
+            Sequence=F6
+            Description=Alt+6 as alternative to F6
+
+            [KeyMacros/Common/Alt7]
+            Sequence=F7
+            Description=Alt+7 as alternative to F7
+
+            [KeyMacros/Common/Alt8]
+            Sequence=F8
+            Description=Alt+8 as alternative to F8
+
+            [KeyMacros/Common/Alt9]
+            Sequence=F9
+            Description=Alt+9 as alternative to F9
+
+            [KeyMacros/Common/Alt0]
+            Sequence=F10
+            Description=Alt+0 as alternative to F10
+            ```            
 
     - переход на неактивной панели не только в тот же каталог, но и позиционирование курсора на тот же файл, что и в исходной панели (в примере навешено на **Alt-]**)
         ```
