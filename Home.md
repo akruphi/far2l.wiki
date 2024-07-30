@@ -398,7 +398,7 @@ prompt to activate that backgrounded FAR2L instance.
             gsettings set org.cinnamon.desktop.keybindings.wm toggle-maximized "['']" 	# Alt+F10
             ```
 
-        см. также https://github.com/unxed/far2ltricks/blob/main/far2lkeys.sh
+        см. также https://github.com/unxed/far2ltricks/blob/main/far2lkeys.sh и https://github.com/elfmz/far2l/pull/2291/files
         </details>
 
 
