@@ -4,7 +4,7 @@
 
 <sup>Большинство информации ниже, описывающей far2l, применимо как к far2l, так и к far2m (*far2m отпочковался от far2l в мае 2022 года и после версии 2.5.0 часть появившихся нововведений в far2m не перетащено*).</sup>
 
-Данное wiki наполняется на основе обсуждений/разъяснений в дружном https://t.me/far2l_ru
+Данное wiki наполняется на основе обсуждений/разъяснений в дружном ![image](https://github.com/user-attachments/assets/e07e773b-1843-40b8-8c57-7f03d64aa006) https://t.me/far2l_ru
 
 
 # Варианты сборок
@@ -119,7 +119,7 @@
         - Portable & AppImage на основе staging (_пересобираются при появлении свежих коммитов у unxed в ветке staging_): https://github.com/unxed/far2l/releases
         - PPA на основе staging (_пересобирается раз в сутки при наличии изменений в staging_): https://launchpad.net/~far2l-team/+archive/ubuntu/staging
             - <sub>при использовании совместно с основным [PPA](#PPA) приоритет можно задать для конкретного ppa: https://help.ubuntu.com/community/PinningHowto#Example_.231:_Pinning_the_ubuntu-x-swat.2Fq-lts-backport-precise_PPA </sub>
-        - обсуждение в дружном: https://t.me/far2l_ru
+        - обсуждение в дружном: ![image](https://github.com/user-attachments/assets/e07e773b-1843-40b8-8c57-7f03d64aa006) https://t.me/far2l_ru
         - при желании можно прислать PR в эту ветку обычным способом
 
 * <a name="plugins"></a>**Встроенные плагины** (входят в стандартную сборку _far2l от elfmz_, полный список установленных плагинов см. через псевдо-команду `far:about`):
@@ -457,7 +457,7 @@ prompt to activate that backgrounded FAR2L instance.
 
         </details>
 
-    - <sub>про причины таких ограничений Wayland: https://t.me/far2l_ru/13852, https://t.me/far2l_ru/13853 и далее.</sub>
+    - <sub>про причины таких ограничений Wayland: ![image](https://github.com/user-attachments/assets/e07e773b-1843-40b8-8c57-7f03d64aa006) https://t.me/far2l_ru/13852, https://t.me/far2l_ru/13853 и далее.</sub>
 
 * <a name="clipboard_workaround"></a>Костыль решения **проблем с буфером обмена** (использования внешних консольных утилит для работы с буфером обмена) — решение, если встроенные средства почему-то не получают доступ к буферу обмена (замечено в не X11-средах: wayland и wslg):
     - `~/.config/far2l/clipboard` — bash-скрипт (должен иметь права выполнения chmod +x) для работы с буфером обмена, если встроенные средства почему-то не получают доступ (также можно указывать разово на произвольный файл скрипта через аргумент командной строки `--clipboard`)
