@@ -453,9 +453,10 @@ prompt to activate that backgrounded FAR2L instance.
                 + <sub>в файле `/etc/gdm3/custom.conf` **под sudo** в разделе `[daemon]` добавить строку `DefaultSession=gnome-xorg.desktop` (см. https://askubuntu.com/a/1464319/894968 ) и перелогинится/перезагрузится</sub>
                 + <sub>команда для автоматического добавления этой строки: `sudo sed -i '/^\[daemon\]/a DefaultSession=gnome-xorg.desktop' /etc/gdm3/custom.conf`</sub>
 
+        - <sub>подробности: https://github.com/elfmz/far2l/issues/2053, https://github.com/elfmz/far2l/issues/2041, https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658 </sub>
+
         </details>
 
-    - <sub>подробности: https://github.com/elfmz/far2l/issues/2053, https://github.com/elfmz/far2l/issues/2041, https://github.com/shmuz/far2m/issues/17#issuecomment-1344709147 и https://github.com/elfmz/far2l/issues/1658 </sub>
     - <sub>про причины таких ограничений Wayland: https://t.me/far2l_ru/13852, https://t.me/far2l_ru/13853 и далее.</sub>
 
 * <a name="clipboard_workaround"></a>Костыль решения **проблем с буфером обмена** (использования внешних консольных утилит для работы с буфером обмена) — решение, если встроенные средства почему-то не получают доступ к буферу обмена (замечено в не X11-средах: wayland и wslg):
