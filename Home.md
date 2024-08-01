@@ -360,47 +360,45 @@ prompt to activate that backgrounded FAR2L instance.
     + для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
 
 # Известные проблемы и решения (перехват комбинаций клавиш оболочками, особенности far2l в терминалах и под Wayland, проблемы буфера обмена, проблема в macOS)
-* <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. используются как **общесистемные хоткеи** и глобально **перехватываются оболочками** GNOME, KDE, Xfce, macOS и т.п. Для работы отключайте их в настройках оболочек (desktop environment = DE).
+* <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. используются как **общесистемные хоткеи** и глобально **перехватываются оболочками** _GNOME_, _KDE_, _Xfce_, _macOS_ и т.п. Для работы отключайте их в настройках оболочек (desktop environment = DE).
     - Отключение возможно визуально в настроках оболочек (например в _GNOME 42_: Settings ⇒ Keyboard ⇒ Keyboard Shortcuts ⇒ View and Customize Shortcuts) - нудно по всем пройтись и отключить лишние.
     - При переключении языка по **Ctrl-Shift** из-за перехвата оболочкой могут не работать все комбинации с ней (**Ctrl-Shift-стрелки** — пометка в редакторе по словам, **Ctrl-Shift-PgDn** — переход на symlink и т.п.).
     - **Alt-F1** в _GNOME_ открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
-    - <details>
-        <summary>отключение глобальных клавиш в GNOME или Cinnamon через gsettings <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+    - подборка скриптов для **отключения глобальных клавиш** через `gsettings` и конфигурационные файлы: https://github.com/unxed/far2ltricks/tree/main/unbindkeys и https://github.com/elfmz/far2l/issues/2326
+        - <details>
+            <summary>в частности, отключение глобальных клавиш в GNOME или Cinnamon через gsettings <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
-        + **GNOME Terminal**
-            ```
-            # turn off F10 usage in GNOME Terminal
-            gsettings set org.gnome.Terminal.Legacy.Settings menu-accelerator-enabled false
-            ```
+            + _GNOME Terminal_
+                ```
+                # turn off F10 usage in GNOME Terminal
+                gsettings set org.gnome.Terminal.Legacy.Settings menu-accelerator-enabled false
+                ```
 
-        + **GNOME** DE
-            ```
-            # turn off some gnome wm-specific hot keys
-            gsettings set org.gnome.desktop.wm.keybindings panel-main-menu "[]" 		# Alt+F1
-            gsettings set org.gnome.desktop.wm.keybindings panel-run-dialog "[]" 		# Alt+F2
-            #gsettings set org.gnome.desktop.wm.keybindings close "[]" 			# Alt+F4
-            gsettings set org.gnome.desktop.wm.keybindings unmaximize "['']" 		# Alt+F5
-            gsettings set org.gnome.desktop.wm.keybindings begin-move "['disabled']" 	# Alt+F7
-            gsettings set org.gnome.desktop.wm.keybindings begin-resize "['disabled']" 	# Alt+F8
-            gsettings set org.gnome.desktop.wm.keybindings toggle-maximized "['']" 		# Alt+F10
+            + _GNOME_ DE
+                ```
+                # turn off some gnome wm-specific hot keys
+                gsettings set org.gnome.desktop.wm.keybindings panel-main-menu "[]" 		# Alt+F1
+                gsettings set org.gnome.desktop.wm.keybindings panel-run-dialog "[]" 		# Alt+F2
+                #gsettings set org.gnome.desktop.wm.keybindings close "[]" 			# Alt+F4
+                gsettings set org.gnome.desktop.wm.keybindings unmaximize "['']" 		# Alt+F5
+                gsettings set org.gnome.desktop.wm.keybindings begin-move "['disabled']" 	# Alt+F7
+                gsettings set org.gnome.desktop.wm.keybindings begin-resize "['disabled']" 	# Alt+F8
+                gsettings set org.gnome.desktop.wm.keybindings toggle-maximized "['']" 		# Alt+F10
 
-            ```
+                ```
 
-        + **Cinnamon**
-            ```
-            # for cinnamon:
-            gsettings set org.cinnamon.desktop.keybindings.wm panel-main-menu "[]" 		# Alt+F1
-            gsettings set org.cinnamon.desktop.keybindings.wm panel-run-dialog "[]" 	# Alt+F2
-            #gsettings set org.cinnamon.desktop.keybindings.wm close "[]" 			# Alt+F4
-            gsettings set org.cinnamon.desktop.keybindings.wm unmaximize "['']" 		# Alt+F5
-            gsettings set org.cinnamon.desktop.keybindings.wm begin-move "['']" 		# Alt+F7
-            gsettings set org.cinnamon.desktop.keybindings.wm begin-resize "['']" 		# Alt+F8
-            gsettings set org.cinnamon.desktop.keybindings.wm toggle-maximized "['']" 	# Alt+F10
-            ```
-
-        см. также https://github.com/unxed/far2ltricks/blob/main/far2lkeys.sh и https://github.com/elfmz/far2l/pull/2291/files
-        </details>
-
+            + _Cinnamon_
+                ```
+                # for cinnamon:
+                gsettings set org.cinnamon.desktop.keybindings.wm panel-main-menu "[]" 		# Alt+F1
+                gsettings set org.cinnamon.desktop.keybindings.wm panel-run-dialog "[]" 	# Alt+F2
+                #gsettings set org.cinnamon.desktop.keybindings.wm close "[]" 			# Alt+F4
+                gsettings set org.cinnamon.desktop.keybindings.wm unmaximize "['']" 		# Alt+F5
+                gsettings set org.cinnamon.desktop.keybindings.wm begin-move "['']" 		# Alt+F7
+                gsettings set org.cinnamon.desktop.keybindings.wm begin-resize "['']" 		# Alt+F8
+                gsettings set org.cinnamon.desktop.keybindings.wm toggle-maximized "['']" 	# Alt+F10
+                ```
+            </details>
 
     - В _KDE Plasma_ можно включить игнорирование глобальных хоткеев для конкретного окна / приложения:
         - делается это либо через
@@ -439,7 +437,7 @@ prompt to activate that backgrounded FAR2L instance.
         - для GUI и TTY|X исправлен баг с некорректной работой с буфером обмена под Wayland.
 
     - <details>
-        <summary>Информация ниже в раскрываемом блоке актуальна только для более старых сборок far2l (до версии far2l 2.6.1).</summary>
+        <summary>Информация в раскрываемом блоке актуальна только для более старых сборок far2l (до версии far2l 2.6.1)  <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
         - <sub>FAR2L (режимы GUI и TTY|X) для получения расширенных сочетаний клавиш использует возможности X11, которые из соображений безопасности ограничены в чистом Wayland'е при запуске из под терминалов.</sub>
         - <sub>Для адекватной работы FAR2L **GUI** в **Wayland** (и в **Win11 wslg**) помогает запустить в режиме [xWayland](https://wiki.archlinux.org/title/Wayland_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)#XWayland), указав переменную среды `GDK_BACKEND=x11`:</sub>
