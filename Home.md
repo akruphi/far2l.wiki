@@ -542,6 +542,7 @@ prompt to activate that backgrounded FAR2L instance.
             - plugins/state.ini — кэш плагинов
             - plugins/NetRocks/sites.cfg — NetRocks sites
             - plugins/multiarc/custom.ini — добавление архиваторов командной строки
+            - plugins/colorer — сюда можно класть свои настройки colorer'а, которые будут применяться поверх базовых
         - clipboard — bash-скрипт (должен иметь права выполнения chmod +x) для работы с буфером обмена,
                       если встроенные средства почему-то не получают доступ
         - notify.sh, open.sh, ps.sh, trash.sh, view.sh — пользовательские скрипты кастомизации,
