@@ -642,6 +642,62 @@ prompt to activate that backgrounded FAR2L instance.
 
     </details>
 
+* <a name="rclone"></a>**Использование rclone в NetRocks** для различных протоколов (Amazon S3, etc):
+    https://github.com/elfmz/far2l/issues/1816#issuecomment-2267081585
+
+    - <details>
+        <summary><sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
+        1. Устанавливаем rclone: `sudo apt install rclone`
+        2. Настраиваем подключение, запоминаем его имя (name): `rclone config`
+        3. Создаем в домашней папке два скрипта:
+            - `nr_rclone_up.sh`
+                ```
+                #!/bin/sh
+                if [ "$SINGULAR" = 1 ] ; then 
+                	rclone serve sftp "$EXTRA": --user "$USER" --pass "$PASSWORD" --addr :"$PORT" >/dev/null 2>&1 &
+                	sleep 3
+                	echo $! >"$STORAGE"
+                fi
+                ```
+                Для быстрых соединений `sleep 3` можно заменить на `2` или `1`. Для медленных — увеличить.
+            - `nr_rclone_down.sh`
+                ```
+                #!/bin/sh
+                if [ "$SINGULAR" = 1 ] && [ -r "$STORAGE" ]; then 
+                	kill $(cat "$STORAGE") 
+                	unlink "$STORAGE"
+                fi
+                ```
+        4. Ставим им право на выполнение: `chmod +x nr_rclone*`
+        5. Создаем новое соединение в **NetRocks**:
+
+            - **Протокол**: `sftp`
+
+            - **Хост**: `localhost`
+
+            - **Порт**: `2022`
+
+            - **Режим входа**: `сохраненный пароль (saved password)`
+
+            - **Имя пользователя**: `1111` (любое не пустое, на самом деле)
+
+            - **Пароль**: `1111` (любой не пустой, на самом деле)
+
+            - Идём в **Extra options**
+
+                - **Command to execute on connect**: `~/nr_rclone_up.sh`
+
+                - **Command to execute on disconnect**: `~/nr_rclone_down.sh`
+
+                - **Extra string passed to command**: `имя (name)` вашего соединения rclone с шага b.
+
+            Сохраняем всё. Подключаемся. Пользуемся.
+
+        Для каждого дополнительного соединения rclone указываем другой свободный порт: `2022`, `2023` и т.д. Это позволяет запускать несколько облачных источников одновременно. И копировать между ними, если открыты в разных панелях.
+
+    </details>
+
 * **Использование в качестве unix-редактора "по умолчанию"** (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)):
     - far2l можно прописать в переменной оболочки `EDITOR`, после чего far2l будет использоваться вместо стандартного `vi` при вызове всяких команд типа `crontab -e` или `vipw` (а также для редактирования описания при вызове `git commit` :)
     - для большинства программ достаточно указать `EDITOR="far2l -e"`
@@ -956,62 +1012,6 @@ prompt to activate that backgrounded FAR2L instance.
         ```
 
 * **Быстрый переход к точке монтирования** файловой системы текущего каталога: https://github.com/elfmz/far2l/issues/2010#issuecomment-1975182538
-
-* <a name="rclone"></a>**Использование rclone в NetRocks** для различных протоколов (Amazon S3, etc):
-    https://github.com/elfmz/far2l/issues/1816#issuecomment-2267081585
-
-    - <details>
-        <summary><sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
-
-        1. Устанавливаем rclone: `sudo apt install rclone`
-        2. Настраиваем подключение, запоминаем его имя (name): `rclone config`
-        3. Создаем в домашней папке два скрипта:
-            - `nr_rclone_up.sh`
-                ```
-                #!/bin/sh
-                if [ "$SINGULAR" = 1 ] ; then 
-                	rclone serve sftp "$EXTRA": --user "$USER" --pass "$PASSWORD" --addr :"$PORT" >/dev/null 2>&1 &
-                	sleep 3
-                	echo $! >"$STORAGE"
-                fi
-                ```
-                Для быстрых соединений `sleep 3` можно заменить на `2` или `1`. Для медленных — увеличить.
-            - `nr_rclone_down.sh`
-                ```
-                #!/bin/sh
-                if [ "$SINGULAR" = 1 ] && [ -r "$STORAGE" ]; then 
-                	kill $(cat "$STORAGE") 
-                	unlink "$STORAGE"
-                fi
-                ```
-        4. Ставим им право на выполнение: `chmod +x nr_rclone*`
-        5. Создаем новое соединение в **NetRocks**:
-
-            - **Протокол**: `sftp`
-
-            - **Хост**: `localhost`
-
-            - **Порт**: `2022`
-
-            - **Режим входа**: `сохраненный пароль (saved password)`
-
-            - **Имя пользователя**: `1111` (любое не пустое, на самом деле)
-
-            - **Пароль**: `1111` (любой не пустой, на самом деле)
-
-            - Идём в **Extra options**
-
-                - **Command to execute on connect**: `~/nr_rclone_up.sh`
-
-                - **Command to execute on disconnect**: `~/nr_rclone_down.sh`
-
-                - **Extra string passed to command**: `имя (name)` вашего соединения rclone с шага b.
-
-            Сохраняем всё. Подключаемся. Пользуемся.
-
-        Для каждого дополнительного соединения rclone указываем другой свободный порт: `2022`, `2023` и т.д. Это позволяет запускать несколько облачных источников одновременно. И копировать между ними, если открыты в разных панелях.
-
-    </details>
 
 * Особенности обработки **символьных ссылок**:
     - `Системные параметры` ⇒ `[x] Сканировать символические ссылки`
