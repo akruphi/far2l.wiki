@@ -93,7 +93,7 @@
         - (!) доступ к файловой системе ограничен песочничей Flatpak (даже при разрешении доступа **All system files (filesystem=host)** - всё, что недоступно запустившему пользователю не показывает)
         - конфиги лежат в укромном месте flatpak'а: `~/.var/app/io.github.elfmz.far2l/config/far2l/`
 
-    + <a name="viklequick"></a>**OpenSUSE**, **Fedora**, **Ubuntu** от viklequick (_обновляется регулярно, обычно в течении суток после обновления у elfmz в ветке master_): https://download.opensuse.org/repositories/home:/viklequick/
+    + <a name="viklequick"></a>**OpenSUSE**, **Fedora**, **Ubuntu**, **Debian 12** от viklequick (_обновляется регулярно, обычно в течении суток после обновления у elfmz в ветке master_): https://download.opensuse.org/repositories/home:/viklequick/
 
       <sub>нарезка пакетов мелкой лапшой:</sub>
         - <sub>`far2l-core` - только терминал (базовый)</sub>
@@ -103,6 +103,8 @@
         - <sub>`far2l-full` - классическая сборка одним пакетом (но без пайтона, этот всегда отдельно) `= far2l-core + far2l-ttyxi + far2l-wxgtk + far2l-plugins-netrocks-*`</sub>
         - <sub>`far2l-plugins-python` - пайтон, кому надо, без virtualenv - пользуется системным</sub>
         - <sub>дополнительные плагины не из far2l, написанные отдельно: `far2l-plugins-editwrap`, `far2l-plugins-jumpword`, `far2l-plugins-netcfg`, `far2l-plugins-processes`, `far2l-plugins-sqlite`</sub>
+
+      <sub>в sources.list добавлять так: `deb https://downloadcontentcdn.opensuse.org/repositories/home:/viklequick/<ос_версия> ./`</sub>
 
     + **Termux**: https://github.com/spvkgn/far2l-termux
 
