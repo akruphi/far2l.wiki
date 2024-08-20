@@ -278,14 +278,15 @@ prompt to activate that backgrounded FAR2L instance.
 * <a name="kovidgoyal-kitty"></a> **kovidgoyal's kitty** (_Linux_, _macOS_, _*BSD_): https://github.com/kovidgoyal/kitty & https://sw.kovidgoyal.net/kitty/ (_поддерживается, начиная с версии far2l от 08.04.2023, commit [e1f2ee0](https://github.com/elfmz/far2l/commit/e1f2ee0ef2b8332e5fa3ad7f2e4afefe7c96fc3b)_)
     + **TTY|k режим** — расширенное взаимодействие клавиш осуществляется с помощью https://sw.kovidgoyal.net/kitty/keyboard-protocol
     + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52)
-    + <a name="kovidgoyal-kitty-keys"></a> чтобы https://github.com/kovidgoyal/kitty/ не перехватывал **Ctrl-Shift-стрелки**, в `~/.config/kitty/kitty.conf` (согласно [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)) допишите
+    + <a name="kovidgoyal-kitty-keys"></a> чтобы https://github.com/kovidgoyal/kitty/ не перехватывал **Shift-Ins** <sub>(вставка средствами kitty из другого системного клипборда, чем по умолчанию использует far2l)</sub> и **Ctrl-Shift-стрелки**, в `~/.config/kitty/kitty.conf` (согласно [kitty-faq](https://sw.kovidgoyal.net/kitty/faq/#i-cannot-use-the-key-combination-x-in-program-y)) допишите
         ```
+        map shift+insert no_op
         map ctrl+shift+right no_op
         map ctrl+shift+left no_op
         ```
     + настройка kitty под far2l и far2l под kitty однострочником:
         ```
-        (pkill -f far2l || true) & sed -i 's/OSC52ClipSet=0/OSC52ClipSet=1/g' ~/.config/far2l/settings/config.ini; [ -f ~/.config/kitty/kitty.far2l.bak ] && exit; mv ~/.config/kitty/kitty.conf ~/.config/kitty/kitty.far2l.bak; echo -e "map ctrl+shift+right no_op\nmap ctrl+shift+left no_op" > ~/.config/kitty/kitty.conf
+        (pkill -f far2l || true) & sed -i 's/OSC52ClipSet=0/OSC52ClipSet=1/g' ~/.config/far2l/settings/config.ini; [ -f ~/.config/kitty/kitty.far2l.bak ] && exit; mv ~/.config/kitty/kitty.conf ~/.config/kitty/kitty.far2l.bak; echo -e "map shift+insert no_op\nmap ctrl+shift+right no_op\nmap ctrl+shift+left no_op" > ~/.config/kitty/kitty.conf
         ```
     + BUG в старых версиях kitty "Copy selection to clipboard appends, does not replace": https://github.com/elfmz/far2l/issues/2038
 
