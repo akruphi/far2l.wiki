@@ -326,43 +326,47 @@ prompt to activate that backgrounded FAR2L instance.
     + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52)
     + (!) в Windows Terminal присутствует [баг с мышью](https://github.com/microsoft/terminal/issues/15083), который когда-нибудь поправят в microsoft
 
-* **putty4far2l** (Windows ssh-клиент): https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
-    + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
+* <a name="putty_forks"></a> (!) _Оригинальный Putty не корректно пересылает в far2l некоторые клавиатурные комбинации_. Под Windows используйте специальные форки putty с поддержкой _far2l TTY extensions support_:
 
-* <a name="cyd01_KiTTY"></a> **cyd01's KiTTY** (Windows ssh-клиент): https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty
-    + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
-    + выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`)
-    + цветовая схема сессии (править после сохранения сессии в реестре или в файле `Sessions\имя_сессии`) для проброса полных цветов far2l:
-        ```
-        Colour0\187,187,187\
-        Colour1\255,255,255\
-        Colour2\0,0,0\
-        Colour3\85,85,85\
-        Colour4\0,0,0\
-        Colour5\0,255,0\
-        Colour6\0,0,0\
-        Colour7\85,85,85\
-        Colour8\128,0,0\
-        Colour9\255,85,85\
-        Colour10\0,187,0\
-        Colour11\85,255,85\
-        Colour12\187,187,0\
-        Colour13\255,255,85\
-        Colour14\0,0,128\
-        Colour15\85,85,255\
-        Colour16\187,0,187\
-        Colour17\255,85,255\
-        Colour18\0,128,128\
-        Colour19\85,255,255\
-        Colour20\187,187,187\
-        Colour21\255,255,255\
-        ```
+    * **putty4far2l** (Windows ssh-клиент): https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
+        + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
 
-* **putty-nd** (Windows ssh-клиент): https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd
-    + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
-    + для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
+    * <a name="cyd01_KiTTY"></a> **cyd01's KiTTY** (Windows ssh-клиент): https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty
+        + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
+        + выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`)
+        + цветовая схема сессии (править после сохранения сессии в реестре или в файле `Sessions\имя_сессии`) для проброса полных цветов far2l:
+            ```
+            Colour0\187,187,187\
+            Colour1\255,255,255\
+            Colour2\0,0,0\
+            Colour3\85,85,85\
+            Colour4\0,0,0\
+            Colour5\0,255,0\
+            Colour6\0,0,0\
+            Colour7\85,85,85\
+            Colour8\128,0,0\
+            Colour9\255,85,85\
+            Colour10\0,187,0\
+            Colour11\85,255,85\
+            Colour12\187,187,0\
+            Colour13\255,255,85\
+            Colour14\0,0,128\
+            Colour15\85,85,255\
+            Colour16\187,0,187\
+            Colour17\255,85,255\
+            Colour18\0,128,128\
+            Colour19\85,255,255\
+            Colour20\187,187,187\
+            Colour21\255,255,255\
+            ```
+
+    * **putty-nd** (Windows ssh-клиент): https://sourceforge.net/projects/putty-nd/ & https://github.com/noodle1983/putty-nd
+        + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
+        + для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
 
 # Известные проблемы и решения (перехват комбинаций клавиш оболочками, особенности far2l в терминалах и под Wayland, проблемы буфера обмена, проблема в macOS)
+
+* Оригинальный Putty не корректно пересылает в far2l некоторые клавиатурные комбинации. Под Windows используйте [специальные форки putty с поддержкой far2l TTY extensions support](#putty_forks).
 
 * <a name="keys_sticky"></a> **Липкие управляющие кнопки**: если ваше окружение не дает вам использовать некоторые кнопкосочетания из-за ограничений TTY режима или если кнопкосочетание занято внешней программой то вы можете использовать липкие управляющие кнопки. Это означает
 кнопка, которая виртуально остается нажатой до нажатия следующей не-управляющей (цифро-символьной) кнопки:
