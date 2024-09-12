@@ -60,7 +60,7 @@
 
     + <a name="debian"></a>**Debian** [sid-unstable / 13 trixie-testing / 12 bookworm-backports] packages (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
         - редко обновляемую только TTY|Xi версию far2l можно ставить стандартным способом
-            ```
+            ```shell
             sudo apt install far2l
             ```
         - https://packages.debian.org/search?keywords=far2l
@@ -68,7 +68,7 @@
 
     + <a name="ubuntu"></a>**Ubuntu** [mantic 23.10 / noble 24.04] packages (_редко обновляется на основе пакета из Debian_):
         - редко обновляемую только TTY|Xi версию far2l можно ставить стандартным способом
-            ```
+            ```shell
             sudo apt install far2l
             ```
         - https://packages.ubuntu.com/search?keywords=far2l
@@ -147,7 +147,7 @@
         - с опцией `-DVIRTUAL_PYTHON=python3` — в cmake и в пакет уже ничего лишнего не попадает, используется системный python, но в системе тогда нужны установленные python-пакеты `cffi`, `pcpp` (необходимы для сборки) и `debugpy`, `adbutils` (необходимы для работы плагинов написанных на пайтоне); актуальный список нужных пакетов см. в [prebuild.sh](https://github.com/elfmz/far2l/blob/master/python/src/prebuild.sh)
         - при некорректных сборках (совет автора из https://github.com/elfmz/far2l/issues/1818#issuecomment-1704766853):
             > Not every time a python plugin is created correctly, cmake/make copies files betwen python source and build/install directory and maybe you have a mismatch between c code and python code. Sometimes it helps me to run these commands:
-            ```
+            ```shell
             #!/bin/bash
             rm build/*
             rm -rf build/python
@@ -222,7 +222,7 @@
     - данная возможность очень полезна при **обрыве сессии** — запущенный на удаленном far2l не умирает, а остается **ждать переподключения** (поведение изменяется ключами запуска `--immortal` и `--mortal`), и при последующем запуске far2l найдёт предыдущий запущенный и попробует **восстановиться** (сообщения `Some far2l-s lost in space-time nearby:`).
 
         - в случае если переподключение с нового ip, а серверный sshd ещё довольно долго ждёт переподключения с того же ip и far2l не подхватывается, то следующим [скриптом](https://stackoverflow.com/a/66233757/1020550) можно грохнуть все сеансы кроме текущего, после чего старый far2l подхватывается уже нормально:
-            ```
+            ```shell
             #!/bin/bash
             current=$(tty | cut -d/ -f3-)
             all=$(ps -A -o tty | grep pts/ | grep -v $current)
@@ -288,7 +288,7 @@ prompt to activate that backgrounded FAR2L instance.
         map ctrl+shift+left no_op
         ```
     + настройка kitty под far2l и far2l под kitty однострочником:
-        ```
+        ```shell
         (pkill -f far2l || true) & sed -i 's/OSC52ClipSet=0/OSC52ClipSet=1/g' ~/.config/far2l/settings/config.ini; [ -f ~/.config/kitty/kitty.far2l.bak ] && exit; mv ~/.config/kitty/kitty.conf ~/.config/kitty/kitty.far2l.bak; echo -e "map shift+insert no_op\nmap ctrl+shift+right no_op\nmap ctrl+shift+left no_op" > ~/.config/kitty/kitty.conf
         ```
     + BUG в старых версиях kitty "Copy selection to clipboard appends, does not replace": https://github.com/elfmz/far2l/issues/2038
@@ -390,13 +390,13 @@ prompt to activate that backgrounded FAR2L instance.
             <summary>в частности, отключение глобальных клавиш в GNOME или Cinnamon через gsettings <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
             + _GNOME Terminal_
-                ```
+                ```shell
                 # turn off F10 usage in GNOME Terminal
                 gsettings set org.gnome.Terminal.Legacy.Settings menu-accelerator-enabled false
                 ```
 
             + _GNOME_ DE
-                ```
+                ```shell
                 # turn off some gnome wm-specific hot keys
                 gsettings set org.gnome.desktop.wm.keybindings panel-main-menu "[]" 		# Alt+F1
                 gsettings set org.gnome.desktop.wm.keybindings panel-run-dialog "[]" 		# Alt+F2
@@ -405,11 +405,10 @@ prompt to activate that backgrounded FAR2L instance.
                 gsettings set org.gnome.desktop.wm.keybindings begin-move "['disabled']" 	# Alt+F7
                 gsettings set org.gnome.desktop.wm.keybindings begin-resize "['disabled']" 	# Alt+F8
                 gsettings set org.gnome.desktop.wm.keybindings toggle-maximized "['']" 		# Alt+F10
-
                 ```
 
             + _Cinnamon_
-                ```
+                ```shell
                 # for cinnamon:
                 gsettings set org.cinnamon.desktop.keybindings.wm panel-main-menu "[]" 		# Alt+F1
                 gsettings set org.cinnamon.desktop.keybindings.wm panel-run-dialog "[]" 	# Alt+F2
@@ -487,7 +486,7 @@ prompt to activate that backgrounded FAR2L instance.
 
 * <a name="macOS_workaround"></a>Костыль решения **проблемы macOS версии** при навязчивом регулярном **запросе разрешения при переходе по каталогам**:
     - Многим помогает
-        ```
+        ```shell
         sudo codesign --force --deep --sign - /Applications/far2l.app
         ```
         <sup>далее хватает 1 разрешения. Подробности и обсуждение: https://github.com/elfmz/far2l/issues/1754</sup>
@@ -598,7 +597,7 @@ prompt to activate that backgrounded FAR2L instance.
 * <a name="filter"></a>**Ctrl-Alt-F** — в истории (команд, папок, просмотра/редактирования файлов), пользовательском меню, меню выбора точек монтирования и т.п. — переключение в режим _быстрой фильтрации_, т.е. показывать только пункты, содержащие вводимый текст (_после включения режима фильтра в меню клавиши перестают выбирать пункты по выставленным hotkeys_).
     - для автоматического включения фильтрации в истории команд, папок, просмотра/редактирования файлов можно использовать следующие макросы (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)):
         + классические макросы для  far2l (дописывать в файл `~/.config/far2l/settings/key_macros.ini`):
-            ```
+            ```ini
             [KeyMacros/Shell/AltF8]
             Sequence=AltF8 CtrlAltF
 
@@ -609,7 +608,7 @@ prompt to activate that backgrounded FAR2L instance.
             Sequence=AltF12 CtrlAltF
             ```
         + lua-макросы для far2m (класть в каталог `~/.config/far2m/Macros/scripts`):
-            ```
+            ```lua
             Macro { description="Turn filter on in command/view/edit/folders histories";
               area="Shell Info Tree"; key="AltF8 AltF11 AltF12";
               action = function()
@@ -637,7 +636,7 @@ prompt to activate that backgrounded FAR2L instance.
         <summary>Ответ <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
         - В файле `~/.ssh/config` надо указать цепочку серверов для соединения таким образом <sub>(Hostname может быть не только IP адресом, но и именем, которое знает "прокси" хост)</sub>
-            ```
+            ```SSH Config
             Host test2.domain
              IdentityFile ~/.ssh/id_rsa.test1
              Hostname 1.2.3.4
@@ -654,12 +653,12 @@ prompt to activate that backgrounded FAR2L instance.
             ( test3.abc ): myhost == >> test2.domain:22 == >> 5.6.7.8
             ```
         - проверяйте в командной строке с помощью ssh клиента
-            ```
+            ```shell
             ssh -v user3@test3.abc
             ```
             заодно подтвердите по "отпечаткам" хостов, что доверяете им
         - затем тот же самый хост
-            ```user3@test3.abc```
+            `user3@test3.abc`
             прописывайте в NetRocks плагине или в других ssh / sftp клиентах.
 
     </details>
@@ -674,7 +673,7 @@ prompt to activate that backgrounded FAR2L instance.
         2. Настраиваем подключение, запоминаем его имя (name): `rclone config`
         3. Создаем в домашней папке два скрипта:
             - `nr_rclone_up.sh`
-                ```
+                ```shell
                 #!/bin/sh
                 if [ "$SINGULAR" = 1 ] ; then 
                 	rclone serve sftp "$EXTRA": --user "$USER" --pass "$PASSWORD" --addr :"$PORT" >/dev/null 2>&1 &
@@ -684,7 +683,7 @@ prompt to activate that backgrounded FAR2L instance.
                 ```
                 Для быстрых соединений `sleep 3` можно заменить на `2` или `1`. Для медленных — увеличить.
             - `nr_rclone_down.sh`
-                ```
+                ```shell
                 #!/bin/sh
                 if [ "$SINGULAR" = 1 ] && [ -r "$STORAGE" ]; then 
                 	kill $(cat "$STORAGE") 
@@ -747,7 +746,7 @@ prompt to activate that backgrounded FAR2L instance.
 
             добавить в `~/.config/far2l/settings/key_macros.ini` следующий код (спасибо за совет t.me/yfinkel):
 
-            ```
+            ```ini
             [KeyMacros/Editor/AltL]
             DisableOutput=0x1
             Sequence=F11 F 1
@@ -796,7 +795,7 @@ prompt to activate that backgrounded FAR2L instance.
 
             класть в каталог `~/.config/far2m/Macros/scripts`, например, в файл `Colorer.lua` (спасибо [bigvax](https://github.com/bigvax)):
 
-            ```
+            ```lua
             Macro {
             	description="Colorer: Список типов";
             	area="Editor";
@@ -942,7 +941,7 @@ prompt to activate that backgrounded FAR2L instance.
         - https://github.com/corporateshark/far2l-macros/issues/6
 
         - макросы аналогично клавишам Grey NumPad **+**, **-** и __*__ (<sub>Ctrl+= как аналог __Grey+__, Ctrl+- как аналог __Grey-__ и Ctrl+Shift+8 как аналог __Grey*__</sub>):
-            ```
+            ```ini
             [KeyMacros/Shell/Ctrl=]
             Description=Select group
             DisableOutput=0x1
@@ -959,7 +958,7 @@ prompt to activate that backgrounded FAR2L instance.
             Sequence=Multiply
             ```
         - в качестве **Ins** использовать **пробел** (только на панелях)
-            ```
+            ```ini
             [KeyMacros/Shell/Space]
             DisableOutput=0x1
             EmptyCommandLine=0x1
@@ -967,14 +966,14 @@ prompt to activate that backgrounded FAR2L instance.
             Sequence=Num0
             ```
         - в качестве **Ins** использовать **Ctrl-Shift-T** (везде, в том числе и в меню по **F2**)
-            ```
+            ```ini
             [KeyMacros/Common/CtrlShiftT]
             DisableOutput=0x1
             Sequence=Ins
             ```
 
         - альтернатива **F1**...**F10** в виде **Alt+1**...**Alt+0** (на практике может быть удобнее для клавиатур, где ряд функциональных клавиш доступен только через **Fn**), в чистом терминале также соответствует последовательному нажатию **Esc,цифра** как традиционно в mc (подробности и обсуждение https://github.com/elfmz/far2l/issues/2317#issuecomment-2256927220):
-            ```
+            ```ini
             [KeyMacros/Common/Alt1]
             Sequence=F1
             Description=Alt+1 as alternative to F1
@@ -1017,21 +1016,21 @@ prompt to activate that backgrounded FAR2L instance.
             ```            
 
     - переход на неактивной панели не только в тот же каталог, но и позиционирование курсора на тот же файл, что и в исходной панели (в примере навешено на **Alt-]**)
-        ```
+        ```ini
         [KeyMacros/Shell/Alt]]
         DisableOutput=0x1
         Sequence=Tab Ctrl\ CtrlPgUp - Tab $If (((APanel.Bof && APanel.Root) || ! APanel.Bof) && PPanel.Visible) Panel.SetPath(1,PPanel.Path,APanel.Current) $Else $End
         ```
 
     - пример вызова плагина по имени (к сожалению GUID плагина добавлены только с far3)
-        ```
+        ```ini
         [KeyMacros/Shell/AltC]
         DisableOutput=0x1
         Sequence=F11 $If (Menu.Select("Advanced compare",3) || Menu.Select("Расширенное сравнение",3)) Enter $Else Esc MsgBox("Warning","Advanced compare plugin is not installed!",1) $End
         ```
 
     - поиск в панелях аналогично MC по нажатию **Ctrl-S**
-        ```
+        ```ini
         [KeyMacros/Shell/CtrlS]
         DisableOutput=0x1
         Sequence=Alt0 BS
@@ -1184,7 +1183,7 @@ prompt to activate that backgrounded FAR2L instance.
 * Если Вы скопировали **развернутую портабельную версию**, то в этом случае 
     - запускать распакованный `./far2l` ОБЯЗАТЕЛЬНО только, когда ТЕКУЩИМ КАТАЛОГОМ является каталог с `./far2l` (иначе не сработают относительные пути);
     - обходной путь — запускать через **far2l.sh**
-        ```
+        ```shell
         #!/bin/bash
         pushd "$(pwd)"
         cd "$(dirname "$0")"
