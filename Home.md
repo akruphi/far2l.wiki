@@ -901,14 +901,42 @@ prompt to activate that backgrounded FAR2L instance.
     - в far2l история работает как [bash `$HISTCONTROL`](https://blog.programs74.ru/configure-history-in-linux/) с опциями `ignoredups` (не сохранять дубликаты подряд) и `erasedups` (вообще удалять дубликаты из истории);
     - для работы как `ignorespace` (начинающееся с пробела не попадает в историю) допишите `;" *"` в **F9⇒Параметры⇒Настройки автозавершения** ([источник](https://github.com/elfmz/far2l/issues/1626#issuecomment-1519181941))
 
-* <a name="mc_types"></a>**Пометка символом типов каталогов и симлинков по аналогии с mc**
+* <a name="mc_types"></a>**Пометка символом типов файлов, каталогов, симлинков,... по аналогии с `mc` и `ls -F`**
     - настраивается через **F9⇒Параметры⇒Раскраска файлов и группы сортировки⇒Опциональный символ пометки**
-    - пример настройки на скриншоте (именно в такой последовательности):
+    - начиная с сборки `2.6.3-2024-09-22-adca1222` является дефолтной раскраской по умолчанию
 
-    ![image](https://github.com/akruphi/far2l/assets/92621645/645bd4b8-0319-4428-ae78-0731e5752152)
-    - даёт следующий результат
+        ![image](https://github.com/user-attachments/assets/6f4b3938-ba4f-420d-b7e8-ee6993d4b36a)
 
-    ![image](https://github.com/akruphi/far2l/assets/92621645/59ef0bb5-a50c-4ee2-8c68-e432a900b1f0)
+        - Для существующих профилей нужно убить вашу текущую раскраску F9⇒Options⇒Files highlighting and sort groups / F9⇒Параметры⇒Раскраска файлов и группы сортировки и нажать **Ctrl+R** (кому её жалко сохраните предварительно `~/.config/far2l/settings/colors.ini`).
+        - Быстрое глобальное переключение отображения маркеров на панелях через **Ctrl+Alt+M** или диалог F9->Panel settings.
+
+        <details>
+            <summary>Расшифрока символов по аналогии с man mc <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
+            ```
+             ! for broken
+             * for executable files (with X mode)
+             / for directories
+             ~ for symbolic links to directories
+             @ for links
+             = for sockets
+             - for character devices
+             + for block devices
+             | for pipes
+            ```
+
+        </details>
+
+    - <details>
+        <summary>пример самостоятельной настройки на скриншоте (именно в такой последовательности) <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
+        ![image](https://github.com/akruphi/far2l/assets/92621645/645bd4b8-0319-4428-ae78-0731e5752152)
+
+        даёт следующий результат
+
+        ![image](https://github.com/akruphi/far2l/assets/92621645/59ef0bb5-a50c-4ee2-8c68-e432a900b1f0)
+
+        </details>
 
 * <a name="PCRE"></a>Использование **регулярных выражений** ([PCRE](https://www.opennet.ru/base/dev/pcre_perl_intro.txt.html)) в группах файловых масок (доступны везде, где маски, в том числе и поиске имен файлов по **Alt-F7**): начиная с [#1395](https://github.com/elfmz/far2l/pull/1395) в группах файловых масок корректно работают регулярные выражения. Пример использования регистронезависимого расширения для картинок:
 
