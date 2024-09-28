@@ -19,3 +19,8 @@
 - https://github.com/elfmz/far2l/discussions/1063
 - https://github.com/elfmz/far2l/issues/1248#issuecomment-1039240046
 - https://github.com/elfmz/far2l/issues/1312#issuecomment-1099480022
+
+### Почему не принимаются донаты, а приветствуются баг-репорты и участие в разработке
+
+- https://github.com/elfmz/far2l/issues/215#issuecomment-263349285
+- https://github.com/elfmz/far2l/issues/215#issuecomment-444461982
