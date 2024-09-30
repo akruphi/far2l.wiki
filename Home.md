@@ -43,11 +43,34 @@
 
         Пакеты называются так:
         * **far2l** — базовая версия, только TTY бекенд;
-        * **far2l-gui** — отдельно бекенд GUI (_ставить в довесок поверх базовой far2l_);
-        * **far2l-ttyx** — отдельно бекенд TTY|Xi (_ставить в довесок поверх базовой far2l_);
+        * **far2l-gui** — отдельно бекенд GUI (_зависимостями сам притянет базовую far2l_);
+        * **far2l-ttyx** — отдельно бекенд TTY|Xi (_зависимостями сам притянет базовую far2l_);
         * **far2l-tiny** — compact version (no GUI, no plugins, no manuals, only English).
 
         <sub>Для Mint использовать пакет из совместимой версии Ubuntu, например, для Linux Mint Mate 21.2 репозиторий `http://ppa.launchpad.net/far2l-team/ppa/ubuntu jammy main`. Таблицу соответствия версий см., например, в https://en.wikipedia.org/wiki/Linux_Mint#Releases</sub>
+
+        - <details>
+            <summary>Переключение между репозиториями PPA и родным Ubuntu <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
+            - **Переход на бинарники из PPA**
+                ```shell 
+                sudo apt remove far2l* # нужно, если был установлен far2l
+                sudo apt install software-properties-common
+                sudo add-apt-repository ppa:far2l-team/ppa
+                sudo apt install far2l-gui  # (!) из этих трёх строк
+                sudo apt install far2l-ttyx # (!) выполняете одну,
+                sudo apt install far2l      # (!) смотря какая версия вам нужна
+                ```
+
+            - Отключение PPA и **возвращение к бинарникам их родного репозитория** [Ubuntu](#ubuntu)
+                ```shell 
+                sudo apt remove far2l* # нужно, если был установлен far2l
+                sudo apt install software-properties-common
+                sudo add-apt-repository --remove ppa:far2l-team/ppa
+                sudo apt install far2l
+                ```
+
+          </details>
 
     + **Fedora** and **CentOS** packages (_обновляется примерно раз в месяц_): https://copr.fedorainfracloud.org/coprs/polter/far2l
 
