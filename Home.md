@@ -907,11 +907,11 @@ prompt to activate that backgrounded FAR2L instance.
 
         ![image](https://github.com/user-attachments/assets/6f4b3938-ba4f-420d-b7e8-ee6993d4b36a)
 
-        - Для существующих профилей нужно убить вашу текущую раскраску F9⇒Options⇒Files highlighting and sort groups / F9⇒Параметры⇒Раскраска файлов и группы сортировки и нажать **Ctrl+R** (кому её жалко сохраните предварительно `~/.config/far2l/settings/colors.ini`).
-        - Быстрое глобальное переключение отображения маркеров на панелях через **Ctrl+Alt+M** или диалог F9->Panel settings.
+        - для существующих профилей нужно убить вашу текущую раскраску F9⇒Options⇒Files highlighting and sort groups / F9⇒Параметры⇒Раскраска файлов и группы сортировки и нажать **Ctrl+R** (кому её жалко сохраните предварительно `~/.config/far2l/settings/colors.ini`)
+        - быстрое глобальное переключение отображения маркеров на панелях через **Ctrl+Alt+M** или диалог F9->Panel settings
 
         <details>
-            <summary>Расшифрока символов по аналогии с man mc <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+            <summary>расшифрока символов по аналогии с man mc <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
             ```
              ! for broken
@@ -930,11 +930,8 @@ prompt to activate that backgrounded FAR2L instance.
     - <details>
         <summary>пример самостоятельной настройки на скриншоте (именно в такой последовательности) <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
-        ![image](https://github.com/akruphi/far2l/assets/92621645/645bd4b8-0319-4428-ae78-0731e5752152)
-
-        даёт следующий результат
-
-        ![image](https://github.com/akruphi/far2l/assets/92621645/59ef0bb5-a50c-4ee2-8c68-e432a900b1f0)
+        ![image](https://github.com/user-attachments/assets/e3be53af-e119-4cb9-bbd3-a8196532c979)
+        Если вы хотите, чтобы исполняемые файлы подсвечивались по расширению, то для записи с маркером `*` включите `[x] Continue processing`
 
         </details>
 
