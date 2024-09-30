@@ -55,7 +55,7 @@
             - **Переход на бинарники из PPA**
                 ```shell 
                 sudo apt remove far2l* # нужно, если был установлен far2l
-                sudo apt install software-properties-common
+                sudo apt install software-properties-common # нужно, если не установлен add-apt-repository
                 sudo add-apt-repository ppa:far2l-team/ppa
                 sudo apt install far2l-gui  # (!) из этих трёх строк
                 sudo apt install far2l-ttyx # (!) выполняете одну,
@@ -65,7 +65,7 @@
             - Отключение PPA и **возвращение к бинарникам их родного репозитория** [Ubuntu](#ubuntu)
                 ```shell 
                 sudo apt remove far2l* # нужно, если был установлен far2l
-                sudo apt install software-properties-common
+                sudo apt install software-properties-common # нужно, если не установлен add-apt-repository
                 sudo add-apt-repository --remove ppa:far2l-team/ppa
                 sudo apt install far2l
                 ```
