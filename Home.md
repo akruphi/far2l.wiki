@@ -23,7 +23,7 @@
 
 <sub>_Особенность сборок под macOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTY|Xi — наиболее "жирный" вариант, потому что требует иксы._</sub>
 
-Версию FAR2L и используемый бекенд можно увидеть в заголовке окна или через псевдо-команду `far:about`.
+Версию FAR2L и используемый бекенд можно увидеть в заголовке окна или через псевдо-команду `far:about` (в far2m через `lm:farabout`).
 
 - Если у Вас установлена версия **GUI**, то при запуске `far2l` без параметров будет пытаться использоваться она;
 - для принудительного запуска терминального варианта **TTY|Xi** используйте в командной строке: `far2l --tty`;
@@ -113,7 +113,7 @@
     + **OpenWrt**: https://github.com/spvkgn/far2l-openwrt
 
     + **FAR2L Flatpak build** (Nightly): https://github.com/spvkgn/far2l-flatpak
-        - (!) доступ к файловой системе ограничен песочничей Flatpak (даже при разрешении доступа **All system files (filesystem=host)** - всё, что недоступно запустившему пользователю не показывает)
+        - (!) доступ к файловой системе ограничен песочницей Flatpak (даже при разрешении доступа **All system files (filesystem=host)** - всё, что недоступно запустившему пользователю не показывает)
         - конфиги лежат в укромном месте flatpak'а: `~/.var/app/io.github.elfmz.far2l/config/far2l/`
 
     + <a name="viklequick"></a>**OpenSUSE**, **Fedora**, **Ubuntu**, **Debian 12** от viklequick (_обновляется регулярно, обычно в течении суток после обновления у elfmz в ветке master_): https://download.opensuse.org/repositories/home:/viklequick/
@@ -209,7 +209,7 @@
 # Источники far2m
 * <a name="far2m"></a>**far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-макросы и Lua-плагины введены и используются в windows far3): https://github.com/shmuz/far2m
 
-    <sup>*Far2m отпочковался от far2l в мае 2022 года и после версии 2.5.0 часть появившихся нововведений в far2m не перетащено (например, даты в истории, far:about и т.п.)*</sup>
+    <sup>*Far2m отпочковался от far2l в мае 2022 года и после версии 2.5.0 часть появившихся нововведений в far2m не перетащено (например, даты в истории и т.п.)*</sup>
 
     + **Макросы и плагины** для Lua-форка: https://github.com/shmuz/luafar2m
     + **PPA** (deb-пакеты для **семейства Ubuntu** и совместимых дистрибутивов **Linux Mint**, _обновляется регулярно, обычно в течении суток после обновления у shmuz в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/lua
@@ -405,7 +405,7 @@ prompt to activate that backgrounded FAR2L instance.
 
 
 * <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. используются как **общесистемные хоткеи** и глобально **перехватываются оболочками** _GNOME_, _KDE_, _Xfce_, _macOS_ и т.п. Для работы отключайте их в настройках оболочек (desktop environment = DE).
-    - Отключение возможно визуально в настроках оболочек (например в _GNOME 42_: Settings ⇒ Keyboard ⇒ Keyboard Shortcuts ⇒ View and Customize Shortcuts) - нудно по всем пройтись и отключить лишние.
+    - Отключение возможно визуально в настройках оболочек (например в _GNOME 42_: Settings ⇒ Keyboard ⇒ Keyboard Shortcuts ⇒ View and Customize Shortcuts) - нудно по всем пройтись и отключить лишние.
     - При переключении языка по **Ctrl-Shift** из-за перехвата оболочкой могут не работать все комбинации с ней (**Ctrl-Shift-стрелки** — пометка в редакторе по словам, **Ctrl-Shift-PgDn** — переход на symlink и т.п.).
     - **Alt-F1** в _GNOME_ открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
     - подборка скриптов для **отключения глобальных клавиш** через `gsettings` и конфигурационные файлы: https://github.com/unxed/far2ltricks/tree/main/unbindkeys и https://github.com/elfmz/far2l/issues/2326
@@ -599,7 +599,7 @@ prompt to activate that backgrounded FAR2L instance.
         - про `clipboard` подробности [выше](#clipboard_workaround)
         - про скрипты кастомизации:
             - <sub>`open.sh` — пользовательский скрипт для переопределения `EXEC_TERM=` — эмулятора терминала, используемого при **Shift-Enter** внутри `$FARHOME/open.sh`, если Вы хотите использовать отличный от системного из /etc/alternatives/x-terminal-emulator</sub>
-            - <sub>`trash.sh` — преопределение действий при удалении в корзину, например, см. совет KDE-шникам: https://github.com/elfmz/far2l/issues/2049</sub>
+            - <sub>`trash.sh` — переопределение действий при удалении в корзину, например, см. совет KDE-шникам: https://github.com/elfmz/far2l/issues/2049</sub>
             - <sub>сейчас в базовые скрипты `$FARHOME/*.sh` жестко зашит путь `~/.config/far2l/`, поэтому описанное выше переопределение расположения они не учитывают</sub>
         - в shmuz форке far2m классический формат макросов far2 (из файла `settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3 (лежат в `Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
@@ -612,7 +612,7 @@ prompt to activate that backgrounded FAR2L instance.
 
 * Получить **имя/путь к файлу** с панелей:
     - вставка с **экранированием `\` в командную строку**:
-        + **Ctrl-Enter** — _имя файла_ или **Ctrl-F** — _полный путь к файлу_ из активной панели, **Ctrl-Shit-Enter** — _имя файла_ или **Ctrl-;** — _полный путь к файлу_ из пассивной панели, **Ctrl-[** и **Ctrl-]** — _полный путь к каталогу_ из левой или правой панели;
+        + **Ctrl-Enter** — _имя файла_ или **Ctrl-F** — _полный путь к файлу_ из активной панели, **Ctrl-Shift-Enter** — _имя файла_ или **Ctrl-;** — _полный путь к файлу_ из пассивной панели, **Ctrl-[** и **Ctrl-]** — _полный путь к каталогу_ из левой или правой панели;
         + если в имени/пути есть пробелы, кавычки и прочие подобные символы, то они экранируются слешом `\`, т.к. в Linux (в отличии от Windows) в именах допустимы любые символы (в том числе кавычки `"`) кроме `/`;
     - копирование **в буфер обмена без экранирования обратным слешом** в far2l:
         + **Ctrl-Ins** — _имя файла_ и **Ctrl-Alt-Ins** — _полный путь файла_ с активной панели (ну а затем куда угодно можно вставить через **Shift-Ins** или **Ctrl-V**).
@@ -934,7 +934,7 @@ prompt to activate that backgrounded FAR2L instance.
         - быстрое глобальное переключение отображения маркеров на панелях через **Ctrl+Alt+M** или диалог F9->Panel settings
 
         <details>
-            <summary>расшифрока символов по аналогии с man mc <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+            <summary>расшифровка символов по аналогии с man mc <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
             ```
              ! for broken
@@ -1191,7 +1191,7 @@ prompt to activate that backgrounded FAR2L instance.
 * Ctrl-Up или Ctrl-Down — Прокрутка экрана вверх / вниз
                           (текст в редакторе должен быть длиннее высоты экрана)
 * Ctrl-Left и Ctrl-Right — Перескок по словам влево/вправо
-* Ctrl-Shifl-Left и Ctrl-Shift-Right — Пометка по словам влево/вправо
+* Ctrl-Shift-Left и Ctrl-Shift-Right — Пометка по словам влево/вправо
 * Alt+[стрелки/Home/End/PgUp/PgDown] — Пометка вертикального блока
 * Alt+Shift+[стрелки/Home/End/PgUp/PgDown] — Пометка вертикального блока
                                              (Shift нужен, если используется NumLock клавиатура)
