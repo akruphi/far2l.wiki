@@ -953,7 +953,7 @@ prompt to activate that backgrounded FAR2L instance.
     - <details>
         <summary>пример самостоятельной настройки на скриншоте (именно в такой последовательности) <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
-        ![image](https://github.com/user-attachments/assets/e3be53af-e119-4cb9-bbd3-a8196532c979)
+        ![image](https://github.com/user-attachments/assets/6e5463de-33c1-4e7b-af32-23978421065b)
         Если вы хотите, чтобы исполняемые файлы подсвечивались по расширению, то для записи с маркером `*` включите `[x] Continue processing`
 
         </details>
