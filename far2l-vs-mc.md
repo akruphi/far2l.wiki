@@ -40,4 +40,7 @@
 | Сетевые протоколы | **+**<br>(через плагин _NetRocks_:<br>SFTP, SCP, SHELL, <br>FTP, FTPS, SMB, <br>NFS, DAV, DAVS) | **+–**<br>FTP, SHELL, SFTP |
 | Макросы | **+**<br>(классический<br>макроязык far - в far2l; <br>lua - в far2m) | **–+**<br>(переопределение<br>горячих клавиш<br>только в редакторе) |
 | Плагины | **+**<br>(c/c++ и python в far2l; <br>c/c++ и lua в far2m) | **–** |
+| Удаление в корзину | **+**<br><sup>(**F8**, если включено в настройках;<br>**Shift**+**Del** - всегда мимо корзины)</sup> | **–** |
+| Удаление с вытиранием<br>содержимого файла (wipe) | **+**<br><sup>(**Alt**+**Del**)</sup> | **–** |
 | Undelete files | **–** | **+** |
+| Изменение цветовых схем | **+–**<br><sup>(настраиваются нудно по одиночке:<br>_цвета основных элементов far2l_:<br>**F9**⇒Options⇒Colors / **F9**⇒Параметры⇒Цвета<br>хранятся в `~/.config/far2l/palette.ini`;<br>_цвета раскраски файлов на панелях_:<br>**F9**⇒Options⇒Files highlighting and sort groups<br>/ **F9**⇒Параметры⇒Раскраска файлов и группы сортировки;<br>хранятся в `~/.config/far2l/settings/colors.ini`;<br>_цвета раскраски синтаксиса в редакторе от FarColorer_:<br>могут быть переопределены в подкаталогах<br>`~/.config/far2l/plugins/colorer`)</sup> | **+**<br><sup>(сразу подборка цветовых схем<br>**F9**⇒Options⇒Appearance)</sup> |
