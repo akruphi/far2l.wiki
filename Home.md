@@ -201,6 +201,7 @@
     + Оригинальный CHM лежит внутри MSI-пакетов far2.x86.msi/far2.x64.msi, которые можно скачать из https://farmanager.com/history.php (две самые последние ссылки)
     + Online (раздел по макросам _по far3, часть информации не совместима с far2l_): https://api.farmanager.com/ru/macro/
         - области действия макросов: https://api.farmanager.com/ru/macro/about/macroarea.html
+        - пример клавиатурных макросов см. ниже: про [Colorer](#colorer) и [Разные макросы](#key_macros)
     + Online (раздел по языку разметки помощи): https://api.farmanager.com/ru/language/
 
 <sub>_Note: смотреть CHM в Linux, например, через [xCHM](https://github.com/rzvncj/xCHM) (наиболее корректно) или через [Okular](https://ru.wikipedia.org/wiki/Okular) — просмотр CHM как подряд идущих страниц, но возможны сбои рендеринга текста ссылок и области щелчка по ним._</sub>
