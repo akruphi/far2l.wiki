@@ -202,9 +202,11 @@
     + Online (раздел по макросам _по far3, часть информации не совместима с far2l_): https://api.farmanager.com/ru/macro/
         - области действия макросов: https://api.farmanager.com/ru/macro/about/macroarea.html
     + Online (раздел по языку разметки помощи): https://api.farmanager.com/ru/language/
-    + Примеры клавиатурных макросов far2l и far2m см. ниже: про [Colorer](#colorer) и [Разные макросы](#key_macros)
 
 <sub>_Note: смотреть CHM в Linux, например, через [xCHM](https://github.com/rzvncj/xCHM) (наиболее корректно) или через [Okular](https://ru.wikipedia.org/wiki/Okular) — просмотр CHM как подряд идущих страниц, но возможны сбои рендеринга текста ссылок и области щелчка по ним._</sub>
+
+* Клавиатурные макросы лежат в `~/.config/far2m/settings/key_macros.ini` (более точнее о расположении конфигов см. [ниже](#config))
+    + Примеры клавиатурных макросов см. ниже: про [Colorer](#colorer) и [Разные макросы](#key_macros)
 
 * См. также [Для тех, кто коммитит](https://github.com/akruphi/far2l/wiki/%D0%94%D0%BB%D1%8F-%D1%82%D0%B5%D1%85,-%D0%BA%D1%82%D0%BE-%D0%BA%D0%BE%D0%BC%D0%BC%D0%B8%D1%82%D0%B8%D1%82)
 
@@ -604,6 +606,7 @@ prompt to activate that backgrounded FAR2L instance.
             - <sub>`open.sh` — пользовательский скрипт для переопределения `EXEC_TERM=` — эмулятора терминала, используемого при **Shift-Enter** внутри `$FARHOME/open.sh`, если Вы хотите использовать отличный от системного из /etc/alternatives/x-terminal-emulator</sub>
             - <sub>`trash.sh` — переопределение действий при удалении в корзину, например, см. совет KDE-шникам: https://github.com/elfmz/far2l/issues/2049</sub>
             - <sub>сейчас в базовые скрипты `$FARHOME/*.sh` жестко зашит путь `~/.config/far2l/`, поэтому описанное выше переопределение расположения они не учитывают</sub>
+        - примеры клавиатурных макросов см. ниже: про [Colorer](#colorer) и [Разные макросы](#key_macros)
         - в shmuz форке far2m классический формат макросов far2 (из файла `settings/key_macros.ini`) игнорируется; работают только Lua-макросы как в far3 (лежат в `Macros/scripts`, подробности в [macroapi_manual_linux.chm](https://github.com/shmuz/far2m/blob/master/luafar/manuals/macroapi_manual_linux.chm) )
 
 <sub>_Note: редактировать файлы конфигов при **отключенном автосохранении** настроек в FAR'а или FAR должен быть не запущен_</sub>
