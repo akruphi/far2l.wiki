@@ -313,10 +313,16 @@ prompt to activate that backgrounded FAR2L instance.
         map shift+insert no_op
         map ctrl+shift+right no_op
         map ctrl+shift+left no_op
+        map ctrl+shift+home no_op
+        map ctrl+shift+end no_op
+        enable_audio_bell no
         ```
+        <sup>(здесь также отключаем `enable_audio_bell`, чтоб при просмотре двоичных файлов не возникали раздражающие бипы)</sup>
+
+
     + настройка kitty под far2l и far2l под kitty однострочником:
         ```shell
-        (pkill -f far2l || true) & sed -i 's/OSC52ClipSet=0/OSC52ClipSet=1/g' ~/.config/far2l/settings/config.ini; [ -f ~/.config/kitty/kitty.far2l.bak ] && exit; mv ~/.config/kitty/kitty.conf ~/.config/kitty/kitty.far2l.bak; echo -e "map shift+insert no_op\nmap ctrl+shift+right no_op\nmap ctrl+shift+left no_op" > ~/.config/kitty/kitty.conf
+        (pkill -f far2l || true) & sed -i 's/OSC52ClipSet=0/OSC52ClipSet=1/g' ~/.config/far2l/settings/config.ini; [ -f ~/.config/kitty/kitty.far2l.bak ] && exit; mv ~/.config/kitty/kitty.conf ~/.config/kitty/kitty.far2l.bak; echo -e "map shift+insert no_op\nmap ctrl+shift+right no_op\nmap ctrl+shift+left no_op\nmap ctrl+shift+home no_op\nmap ctrl+shift+end no_op\nenable_audio_bell no" > ~/.config/kitty/kitty.conf
         ```
     + BUG в старых версиях kitty "Copy selection to clipboard appends, does not replace": https://github.com/elfmz/far2l/issues/2038
 
