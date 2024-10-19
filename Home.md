@@ -82,23 +82,25 @@
         - нюанс сборок **AppImage**: _не работает эскалация привилегий_<sub>, т.к. вызов `sudo` невозможен из-за ограничений FUSE, см. https://github.com/AppImageCrafters/AppRun/issues/64#issuecomment-2091079799 </sub>
 
     + <a name="debian"></a>**Debian** [sid-unstable / 13 trixie-testing / 12 bookworm-backports] packages (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
-        - редко обновляемую только TTY|Xi версию far2l можно ставить стандартным способом
+        - редко обновляемую только TTY|Xi сборку far2l можно ставить стандартным способом
             ```shell
             sudo apt install far2l
             ```
+        - редко обновляемую GUI сборку far2l (начиная с far2l _2.6.4_) можно ставить стандартным способом
+            ```shell
+            sudo apt install far2l-wx
+            ```
         - https://packages.debian.org/search?keywords=far2l
         - http://ftp.debian.org/debian/pool/main/f/far2l
+        - https://tracker.debian.org/pkg/far2l
 
     + <a name="ubuntu"></a>**Ubuntu** [mantic 23.10 / noble 24.04] packages (_редко обновляется на основе пакета из Debian_):
-        - редко обновляемую только TTY|Xi версию far2l можно ставить стандартным способом
+        - редко обновляемую только TTY|Xi сборку far2l можно ставить стандартным способом
             ```shell
             sudo apt install far2l
             ```
         - https://packages.ubuntu.com/search?keywords=far2l
         - https://launchpad.net/ubuntu/+source/far2l
-        - <sub>**Внимание**: если Вы используете **Wayland** (который по умолчанию включен из коробки), то быстрый обход бага с клавишами — запуск `far2l --nodetect=xi --ee` (подробности см. [ниже](#wayland))</sub>
-
-        <sub>(!) На середину октября 2023 пакеты из официальных репозитариев Debian и Ubuntu не только излишне выдержаны (far2l от 30.05.2023) и основаны только на TTY|Xi, но и содержат ЧРЕЗМЕРНОЕ количество зависимостей (особенно лишни компоненты X при установке на сервера). Более предпочтительно устанавливать версии из [PPA](#PPA) или от [viklequick](#viklequick), которые более аккуратно разбиты на части и имеют продуманную компоновку.</sub>
 
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
 
@@ -165,9 +167,11 @@
     + **tmppanel** (Temporary panel / Временная панель): _плагин панелей_
 
 * <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & [#694](https://github.com/elfmz/far2l/issues/694) & [#982](https://github.com/elfmz/far2l/issues/982) & [#1261](https://github.com/elfmz/far2l/issues/1261)
-    + _Python plugins **входят** в far2l от elfmz_, **по умолчанию отключены**; для использования far2l должен быть собран (в системе должны стоять пакеты `libpython3-dev`, `libffi-dev`, `python3-venv`):
-        - с опцией `-DPYTHON=yes` — far2l собирается с python через `virtualenv`
-        - с опцией `-DVIRTUAL_PYTHON=python3` — в cmake и в пакет уже ничего лишнего не попадает, используется системный python, но в системе тогда нужны установленные python-пакеты `cffi`, `pcpp` (необходимы для сборки) и `debugpy`, `adbutils` (необходимы для работы плагинов написанных на пайтоне); актуальный список нужных пакетов см. в [prebuild.sh](https://github.com/elfmz/far2l/blob/master/python/src/prebuild.sh)
+    + _Python plugins **входят** в far2l от elfmz_, **по умолчанию отключены**; для использования far2l должен быть собран (в системе должны стоять пакеты `python3-dev`, `python3-cffi`):
+        - сборка с опцией `-DPYTHON=yes` (начиная с https://github.com/elfmz/far2l/pull/2420): using system interpreter and packages available in system (`cffi`)
+        - <sub>устарелые варианты (до https://github.com/elfmz/far2l/pull/2420 ) (в системе должны стоять пакеты `libpython3-dev`, `libffi-dev`, `python3-venv`)</sub>
+            - <sub>с опцией `-DPYTHON=yes` — far2l собирается с python через `virtualenv`</sub>
+            - <sub>с опцией `-DVIRTUAL_PYTHON=python3` — в cmake и в пакет уже ничего лишнего не попадает, используется системный python, но в системе тогда нужны установленные python-пакеты `cffi`, `pcpp` (необходимы для сборки) и `debugpy`, `adbutils` (необходимы для работы плагинов написанных на пайтоне); актуальный список нужных пакетов см. в [prebuild.sh](https://github.com/elfmz/far2l/blob/master/python/src/prebuild.sh)</sub>
         - при некорректных сборках (совет автора из https://github.com/elfmz/far2l/issues/1818#issuecomment-1704766853):
             > Not every time a python plugin is created correctly, cmake/make copies files betwen python source and build/install directory and maybe you have a mismatch between c code and python code. Sometimes it helps me to run these commands:
             ```shell
@@ -755,9 +759,9 @@ prompt to activate that backgrounded FAR2L instance.
     </details>
 
 * **Использование в качестве unix-редактора "по умолчанию"** (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)):
-    - far2l можно прописать в переменной оболочки `EDITOR`, после чего far2l будет использоваться вместо стандартного `vi` при вызове всяких команд типа `crontab -e` или `vipw` (а также для редактирования описания при вызове `git commit` :)
+    - far2l можно прописать в переменной оболочки `EDITOR`, после чего far2l будет использоваться вместо стандартного `vi` при вызове всяких команд типа `sudo -e` или `crontab -e` или `vipw` (а также для редактирования описания при вызове `git commit` :)
     - для большинства программ достаточно указать `EDITOR="far2l -e"`
-    - нюанс: `mc` не использует при вызове редактора ключ `-e` и в итоге просто запускает фар (возможно есть и другие такие исключения), поэтому на far2l можно использовать (или самостоятельно сделать) симлинк с именем `far2ledit`, и прописывать в переменной его, так он будет работать редактором без дополнительных ключей.
+    - нюанс: `mc` не использует при вызове редактора ключ `-e` и в итоге просто запускает фар (возможно есть и другие такие исключения), поэтому на far2l можно использовать (или самостоятельно сделать) симлинк с именем `far2ledit`, и прописывать в переменной его, так он будет работать редактором без дополнительных ключей: `export EDITOR=farl2edit`.
 
 * <a name="cp"></a> **Выбор кодовых страниц по F8 в редакторе и просмоторщике**. Переключаемые по F8 OEM и ANSI кодовые страницы определяются на основе файла `~/.config/far2l/cp` (первая строка — OEM, вторая — ANSI) или, при его отсутствии, переменной среды `LC_CTYPE` (см. `DeduceCodepages()` в [WinPort/src/APIStringCodepages.cpp](https://github.com/elfmz/far2l/tree/master/WinPort/src/APIStringCodepages.cpp))
     - Способ 1: согласно https://github.com/shmuz/far2m/issues/16#issuecomment-1351763055
