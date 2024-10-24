@@ -591,14 +591,16 @@ prompt to activate that backgrounded FAR2L instance.
                                                               формат отличается от FarMenu.ini местных меню)
         - settings/associations.ini — ассоциации файлов (настраиваются через F9->Команды->Ассоциации файлов)
         - settings/bookmarks.ini — закладки на каталоги для быстрого перехода по RCtrl-0...9 или Ctrl-Alt-0...9
-                                    (настраиваются через F9->Команды->Закладки на папки)
+                                   (настраиваются через F9->Команды->Закладки на папки)
         - favorites — закладки в меню точек монтирования (дисков), которое по Alt-F1/F2
         - cp — принудительное выставление OEM и ANSI кодировок, переключаемых по F8 для просмоторщика и редактора
         - plugins — плагины
             - plugins/state.ini — кэш плагинов
             - plugins/NetRocks/sites.cfg — NetRocks sites
             - plugins/multiarc/custom.ini — добавление архиваторов командной строки
-            - plugins/colorer — сюда можно класть свои настройки colorer'а, которые будут применяться поверх базовых
+            - plugins/colorer/config.ini — пользовательский конфиг Far Colorer, сюда же удобно класть
+                                           свои схемы colorer'а, которые будут применяться поверх базовых
+                                           (требуют явного прописывания в настройках Far Colorer)
         - clipboard — bash-скрипт (должен иметь права выполнения chmod +x) для работы с буфером обмена,
                       если встроенные средства почему-то не получают доступ
         - notify.sh, open.sh, ps.sh, trash.sh, view.sh — пользовательские скрипты кастомизации,
@@ -609,6 +611,7 @@ prompt to activate that backgrounded FAR2L instance.
         - про `cp` подробнее [ниже](#cp)
         - про `plugins/NetRocks/sites.cfg` см.: https://github.com/elfmz/far2l/issues/874#issuecomment-758384645
         - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
+        - про `plugins/colorer`: <sub>пользовательские файлы синтаксиса можно класть куда угодно, главное **путь к ним указать в настройках плагина** (F9⇒Options⇒Plugins configuration / Alt+Shift+F9 ⇒ FarColorer ⇒ Users file of... или в соотв. поля файла `~/.config/far2l/plugins/colorer/config.ini`), см. также общую, не привязанную к Линукс инструкцию https://github.com/colorer/Colorer-library/blob/master/docs/custom.md </sub>
         - про `clipboard` подробности [выше](#clipboard_workaround)
         - про скрипты кастомизации:
             - <sub>`open.sh` — пользовательский скрипт для переопределения `EXEC_TERM=` — эмулятора терминала, используемого при **Shift-Enter** внутри `$FARHOME/open.sh`, если Вы хотите использовать отличный от системного из /etc/alternatives/x-terminal-emulator</sub>
