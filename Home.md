@@ -6,7 +6,7 @@
 
 Данное wiki наполняется на основе обсуждений/разъяснений в дружном ![image](https://github.com/user-attachments/assets/e07e773b-1843-40b8-8c57-7f03d64aa006) https://t.me/far2l_ru
 
-
+<a name="Backends"></a>
 # Варианты сборок
 У far2l три основных бекенда отрисовки:
 * **GUI** — на базе wxWidgets, работает в графическом режиме, **идеальный UX**, куча зависимостей;
@@ -948,7 +948,7 @@ prompt to activate that backgrounded FAR2L instance.
         ![image](https://github.com/user-attachments/assets/6f4b3938-ba4f-420d-b7e8-ee6993d4b36a)
 
         - для существующих профилей нужно убить вашу текущую раскраску F9⇒Options⇒Files highlighting and sort groups / F9⇒Параметры⇒Раскраска файлов и группы сортировки и нажать **Ctrl+R** (кому её жалко сохраните предварительно `~/.config/far2l/settings/colors.ini`)
-        - быстрое глобальное переключение отображения маркеров на панелях через **Ctrl+Alt+M** или диалог F9->Panel settings
+        - быстрое глобальное переключение отображения маркеров на панелях через **Ctrl+Alt+M** или диалог F9⇒Panel settings
 
         <details>
             <summary>расшифровка символов по аналогии с man mc <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
@@ -1146,7 +1146,8 @@ prompt to activate that backgrounded FAR2L instance.
 * Ins или Shift-Down — пометить/снять пометку файла и сдвинуться вниз
 * Shift-Up — пометить/снять пометку файла и сдвинуться вверх
 
-* Ctrl-\ — Сменить каталог на корневой
+* Ctrl-\ — Сменить каталог на корневой (/)
+* Ctrl-Alt-\ — Сменить каталог на точку монтирования файловой системы текущего каталога
 * Ctrl-` — Сменить каталог на домашний (~)
 * Ctrl-PgDn — Смена каталога, вход в архив
 * Ctrl-Shift-PgDn — аналогично Ctrl-PgDn + для symlink переход к расположению оригинального файла
