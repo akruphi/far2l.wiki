@@ -950,20 +950,23 @@ prompt to activate that backgrounded FAR2L instance.
         - для существующих профилей нужно убить вашу текущую раскраску F9⇒Options⇒Files highlighting and sort groups / F9⇒Параметры⇒Раскраска файлов и группы сортировки и нажать **Ctrl+R** (кому её жалко сохраните предварительно `~/.config/far2l/settings/colors.ini`)
         - быстрое глобальное переключение отображения маркеров на панелях через **Ctrl+Alt+M** или диалог F9⇒Panel settings
 
-        <details>
-            <summary>расшифровка символов по аналогии с man mc <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+        - в текущей схеме по традиции windows far исполняемые файлы после получения маркера `*` **подсвечиваются по расширению** за счёт `[x] Continue processing` (о чем в списке групп "Раскраска файлов" свидетельствут пометка `↓`);
+        - если Вы хотите, чтобы **все исполняемые** имели **единый цвет**, то для записи с маркером `*` **вы**ключите `[ ] Continue processing`.
 
-            ```
-             ! for broken
-             * for executable files (with X mode)
-             / for directories
-             ~ for symbolic links to directories
-             @ for links
-             = for sockets
-             - for character devices
-             + for block devices
-             | for pipes
-            ```
+
+        <details><summary>расшифровка символов по аналогии с man mc <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
+        ```
+        ! for broken
+        * for executable files (with X mode)
+        / for directories
+        ~ for symbolic links to directories
+        @ for links
+        = for sockets
+        - for character devices
+        + for block devices
+        | for pipes
+        ```
 
         </details>
 
@@ -971,9 +974,9 @@ prompt to activate that backgrounded FAR2L instance.
         <summary>пример самостоятельной настройки на скриншоте (именно в такой последовательности) <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
         ![image](https://github.com/user-attachments/assets/6e5463de-33c1-4e7b-af32-23978421065b)
-        Если вы хотите, чтобы исполняемые файлы подсвечивались по расширению, то для записи с маркером `*` включите `[x] Continue processing`
 
         </details>
+
 
 * <a name="PCRE"></a>Использование **регулярных выражений** ([PCRE](https://www.opennet.ru/base/dev/pcre_perl_intro.txt.html)) в группах файловых масок (доступны везде, где маски, в том числе и поиске имен файлов по **Alt-F7**): начиная с [#1395](https://github.com/elfmz/far2l/pull/1395) в группах файловых масок корректно работают регулярные выражения. Пример использования регистронезависимого расширения для картинок:
 
