@@ -278,7 +278,7 @@
 
 Больше не надо использовать TTY|Xi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
 
-* Встроенный **терминал far2l-gui** (_Linux_, _macOS_, _*BSD_):
+* <a name="ttyf"></a> Встроенный **терминал far2l-gui** (_Linux_, _macOS_, _*BSD_):
     + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
     + запускаем графический `far2l`, внутри него делаем `ssh example.com` (лучше из NetRocks plugin, но можно и просто в командной строке), там запускаем удаленный `far2l` в консольном режиме: `far2l` в командной строке локального far2l на панели активного соединения NetRocks (если far2l на той стороне не в $PATH, то явный путь), ключи никакие не нужны, дальний far2l сам понимает, что здесь его собрат и использует обмен в формате TTY|F.
     + выдержка из помощи far2l по F1 раздел _Режимы интерфейса_ / _UI backends_:
@@ -541,12 +541,6 @@ prompt to activate that backgrounded FAR2L instance.
         - Konsole ⇒ "Открыть меню" ⇒ "Настройка" ⇒ "Создать новый профиль" (или "Управление профилями") ⇒ раздел "Внешний вид" ⇒ выбрать другую цветовую схему;
         - потом ещё можно: "Открыть меню" ⇒ "Настройка" ⇒ "Настроить Konsole" ⇒ "Профили" ⇒ выбрать созданный профиль ⇒ "Сделать основным".
 
-* <a name="NetRocks-SFTP"></a>**Скорость NetRocks-SFTP**:
-    - На **скорость NetRocks-SFTP** заметно влияет настройка:
-    `Site connection settings ⇒ Protocol options ⇒ Max read block size, bytes`.
-    По умолчанию 32768, а это очень малое значение, попробуйте поставить, например, 131072.
-    - Еще, если в настройке `Site connection settings ⇒ Extra options ⇒ Keepalive, seconds` стоит не 0, то потери скорости.
-
 # Полезности
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а; [про артефакты и опечатки](https://github.com/elfmz/far2l/discussions/1249)).
 
@@ -656,108 +650,6 @@ prompt to activate that backgrounded FAR2L instance.
               end;
             }
             ```
-
-* <a name="copy_background"></a>**Фоновое копирование** можно осуществлять через протокол `file` из NetRocks Plugin:
-    > небольшой лайфхак: far2l не умеет в фоновое копирование, а NetRocks - умеет. А еще NetRocks имеет псевдопротокол file:
-Так вот, если сейчас в far2l консоли набрать file: - то в панели откроется NetRocks'овый обзор ФС, не сильно не отличающийся от обычного. Но если оттуда начать копирование - то откроется окно "скачивания" NetRocks. С возможностью вывода в фон.
-
-    (источник: https://github.com/elfmz/far2l/issues/247#issuecomment-493710827 )
-
-    > А как мониторить/прерывать фоновое копирование?
-
-    > фоновое копирование - там пункт появляется в F11. Или через F9/Options/Plugins configuration
-
-    (источник: https://github.com/elfmz/far2l/issues/247#issuecomment-493738355 )
-
-* <a name="NetRocks_CascadeSSH"></a>**Каскадное SSH соединения в NetRocks Plugin**:
-    + Вопрос: есть ssh до сервера а, а с него ссш до сервера б, реально ли нетроксу объяснить как ходить на сервер б?
-
-    + <details>
-        <summary>Ответ <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
-
-        - В файле `~/.ssh/config` надо указать цепочку серверов для соединения таким образом <sub>(Hostname может быть не только IP адресом, но и именем, которое знает "прокси" хост)</sub>
-            ```SSH Config
-            Host test2.domain
-             IdentityFile ~/.ssh/id_rsa.test1
-             Hostname 1.2.3.4
-             ProxyJump user1@test1.tld:22
-
-            Host test3.abc
-             IdentityFile ~/.ssh/id_rsa.test2
-             Hostname 5.6.7.8
-             ProxyJump user2@test2.domain:22
-            ```            
-        - цепочка соединений здесь такая:
-            ```
-            ( test2.domain ): myhost == >> test1.tld:22 == >> 1.2.3.4
-            ( test3.abc ): myhost == >> test2.domain:22 == >> 5.6.7.8
-            ```
-        - проверяйте в командной строке с помощью ssh клиента
-            ```shell
-            ssh -v user3@test3.abc
-            ```
-            заодно подтвердите по "отпечаткам" хостов, что доверяете им
-        - затем тот же самый хост
-            `user3@test3.abc`
-            прописывайте в NetRocks плагине или в других ssh / sftp клиентах.
-
-    </details>
-
-* <a name="rclone"></a>**Использование rclone в NetRocks** для различных протоколов (Amazon S3, etc):
-    https://github.com/elfmz/far2l/issues/1816#issuecomment-2267081585
-
-    - <details>
-        <summary><sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
-
-        1. Устанавливаем rclone: `sudo apt install rclone`
-        2. Настраиваем подключение, запоминаем его имя (name): `rclone config`
-        3. Создаем в домашней папке два скрипта:
-            - `nr_rclone_up.sh`
-                ```shell
-                #!/bin/sh
-                if [ "$SINGULAR" = 1 ] ; then 
-                	rclone serve sftp "$EXTRA": --user "$USER" --pass "$PASSWORD" --addr :"$PORT" >/dev/null 2>&1 &
-                	sleep 3
-                	echo $! >"$STORAGE"
-                fi
-                ```
-                Для быстрых соединений `sleep 3` можно заменить на `2` или `1`. Для медленных — увеличить.
-            - `nr_rclone_down.sh`
-                ```shell
-                #!/bin/sh
-                if [ "$SINGULAR" = 1 ] && [ -r "$STORAGE" ]; then 
-                	kill $(cat "$STORAGE") 
-                	unlink "$STORAGE"
-                fi
-                ```
-        4. Ставим им право на выполнение: `chmod +x nr_rclone*`
-        5. Создаем новое соединение в **NetRocks**:
-
-            - **Протокол**: `sftp`
-
-            - **Хост**: `localhost`
-
-            - **Порт**: `2022`
-
-            - **Режим входа**: `сохраненный пароль (saved password)`
-
-            - **Имя пользователя**: `1111` (любое не пустое, на самом деле)
-
-            - **Пароль**: `1111` (любой не пустой, на самом деле)
-
-            - Идём в **Extra options**
-
-                - **Command to execute on connect**: `~/nr_rclone_up.sh`
-
-                - **Command to execute on disconnect**: `~/nr_rclone_down.sh`
-
-                - **Extra string passed to command**: `имя (name)` вашего соединения rclone с шага b.
-
-            Сохраняем всё. Подключаемся. Пользуемся.
-
-        Для каждого дополнительного соединения rclone указываем другой свободный порт: `2022`, `2023` и т.д. Это позволяет запускать несколько облачных источников одновременно. И копировать между ними, если открыты в разных панелях.
-
-    </details>
 
 * **Использование в качестве unix-редактора "по умолчанию"** (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)):
     - far2l можно прописать в переменной оболочки `EDITOR`, после чего far2l будет использоваться вместо стандартного `vi` при вызове всяких команд типа `sudo -e` или `crontab -e` или `vipw` (а также для редактирования описания при вызове `git commit` :)
@@ -1115,6 +1007,123 @@ prompt to activate that backgrounded FAR2L instance.
     - F9⇒Параметры⇒Настройки интерфейса⇒Выбрать шрифт (F9⇒Options⇒Interface settings⇒Change font)
     - Шрифт ttf 10x18 "FAR как в консоли windows": https://github.com/elfmz/far2l/issues/886
 
+
+# <a name="NetRocks"></a> Полезности и особенности NetRocks
+
+* Вход на удаленный сервер через NetRocks и затем запуск там far2l позволяет посредством **TTY|F режима** полноценно передавать ему комбинации клавиш и в обе стороны буфер обмена (см. [выше](#ttyf))
+
+* <a name="NetRocks-SFTP"></a>**Скорость NetRocks-SFTP**:
+    - На **скорость NetRocks-SFTP** заметно влияет настройка:
+    `Site connection settings ⇒ Protocol options ⇒ Max read block size, bytes`.
+    По умолчанию 32768, а это очень малое значение, попробуйте поставить, например, 131072.
+    - Еще, если в настройке `Site connection settings ⇒ Extra options ⇒ Keepalive, seconds` стоит не 0, то потери скорости.
+
+* <a name="NetRocks2old"></a> Соединение из **NetRocks** с **старыми серверами**
+    - на некоторые старые сервера вход получается только при выставленном в `[ Protocol options ]` ⇒ `Authentication:` ⇒ `Interactive login` / `[ Настр. протокола ]` ⇒ `Авторизация:` ⇒ `Интерактивный логин`
+
+* <a name="copy_background"></a>**Фоновое копирование** можно осуществлять через протокол `file` из NetRocks Plugin:
+    > небольшой лайфхак: far2l не умеет в фоновое копирование, а NetRocks - умеет. А еще NetRocks имеет псевдопротокол file:
+Так вот, если сейчас в far2l консоли набрать file: - то в панели откроется NetRocks'овый обзор ФС, не сильно не отличающийся от обычного. Но если оттуда начать копирование - то откроется окно "скачивания" NetRocks. С возможностью вывода в фон.
+
+    (источник: https://github.com/elfmz/far2l/issues/247#issuecomment-493710827 )
+
+    > А как мониторить/прерывать фоновое копирование?
+
+    > фоновое копирование - там пункт появляется в F11. Или через F9/Options/Plugins configuration
+
+    (источник: https://github.com/elfmz/far2l/issues/247#issuecomment-493738355 )
+
+* <a name="NetRocks_CascadeSSH"></a>**Каскадное SSH соединения в NetRocks Plugin**:
+    + Вопрос: есть ssh до сервера а, а с него ссш до сервера б, реально ли нетроксу объяснить как ходить на сервер б?
+
+    + <details>
+        <summary>Ответ <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
+        - В файле `~/.ssh/config` надо указать цепочку серверов для соединения таким образом <sub>(Hostname может быть не только IP адресом, но и именем, которое знает "прокси" хост)</sub>
+            ```SSH Config
+            Host test2.domain
+             IdentityFile ~/.ssh/id_rsa.test1
+             Hostname 1.2.3.4
+             ProxyJump user1@test1.tld:22
+
+            Host test3.abc
+             IdentityFile ~/.ssh/id_rsa.test2
+             Hostname 5.6.7.8
+             ProxyJump user2@test2.domain:22
+            ```            
+        - цепочка соединений здесь такая:
+            ```
+            ( test2.domain ): myhost == >> test1.tld:22 == >> 1.2.3.4
+            ( test3.abc ): myhost == >> test2.domain:22 == >> 5.6.7.8
+            ```
+        - проверяйте в командной строке с помощью ssh клиента
+            ```shell
+            ssh -v user3@test3.abc
+            ```
+            заодно подтвердите по "отпечаткам" хостов, что доверяете им
+        - затем тот же самый хост
+            `user3@test3.abc`
+            прописывайте в NetRocks плагине или в других ssh / sftp клиентах.
+
+    </details>
+
+* <a name="rclone"></a>**Использование rclone в NetRocks** для различных протоколов (Amazon S3, etc):
+    https://github.com/elfmz/far2l/issues/1816#issuecomment-2267081585
+
+    - <details>
+        <summary><sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
+        1. Устанавливаем rclone: `sudo apt install rclone`
+        2. Настраиваем подключение, запоминаем его имя (name): `rclone config`
+        3. Создаем в домашней папке два скрипта:
+            - `nr_rclone_up.sh`
+                ```shell
+                #!/bin/sh
+                if [ "$SINGULAR" = 1 ] ; then 
+                	rclone serve sftp "$EXTRA": --user "$USER" --pass "$PASSWORD" --addr :"$PORT" >/dev/null 2>&1 &
+                	sleep 3
+                	echo $! >"$STORAGE"
+                fi
+                ```
+                Для быстрых соединений `sleep 3` можно заменить на `2` или `1`. Для медленных — увеличить.
+            - `nr_rclone_down.sh`
+                ```shell
+                #!/bin/sh
+                if [ "$SINGULAR" = 1 ] && [ -r "$STORAGE" ]; then 
+                	kill $(cat "$STORAGE") 
+                	unlink "$STORAGE"
+                fi
+                ```
+        4. Ставим им право на выполнение: `chmod +x nr_rclone*`
+        5. Создаем новое соединение в **NetRocks**:
+
+            - **Протокол**: `sftp`
+
+            - **Хост**: `localhost`
+
+            - **Порт**: `2022`
+
+            - **Режим входа**: `сохраненный пароль (saved password)`
+
+            - **Имя пользователя**: `1111` (любое не пустое, на самом деле)
+
+            - **Пароль**: `1111` (любой не пустой, на самом деле)
+
+            - Идём в **Extra options**
+
+                - **Command to execute on connect**: `~/nr_rclone_up.sh`
+
+                - **Command to execute on disconnect**: `~/nr_rclone_down.sh`
+
+                - **Extra string passed to command**: `имя (name)` вашего соединения rclone с шага b.
+
+            Сохраняем всё. Подключаемся. Пользуемся.
+
+        Для каждого дополнительного соединения rclone указываем другой свободный порт: `2022`, `2023` и т.д. Это позволяет запускать несколько облачных источников одновременно. И копировать между ними, если открыты в разных панелях.
+
+    </details>
+
+
 # <a name="keys"></a> Выборочный список **комбинаций клавиш** far2l
 (подробнее см. в far2l по **F1** в **помощи**)
 ```
@@ -1207,6 +1216,8 @@ prompt to activate that backgrounded FAR2L instance.
    (внимание! в отличии от Alt-Ins не требует дальнейших действий, 
     а сразу при отпускании мыши закидывает в буфер обмена выделенный фрагмент
     ⇒ может быть нежданное затирание данных в буфере обмена)
+* Ctrl+Alt+Z — освобождение терминала = отправка в фон запущенной
+               в текущий момент в терминале команды (возврат через F12)
 
 В редакторе:
 * Ctrl-Up или Ctrl-Down — Прокрутка экрана вверх / вниз
