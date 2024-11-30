@@ -79,26 +79,13 @@
         - нюансы сборок **Portable** [см. ниже](#portables_nuance)
         - нюанс сборок **AppImage**: _не работает эскалация привилегий_<sub>, т.к. вызов `sudo` невозможен из-за ограничений FUSE, см. https://github.com/AppImageCrafters/AppRun/issues/64#issuecomment-2091079799 </sub>
 
-    + <a name="debian"></a>**Debian** [sid-unstable / 13 trixie-testing / 12 bookworm-backports] packages (_редко обновляется, обычно лишь после появления нового релиза у elfmz_):
-        - редко обновляемую только TTY|Xi сборку far2l можно ставить стандартным способом
-            ```shell
-            sudo apt install far2l
-            ```
-        - редко обновляемую GUI сборку far2l (начиная с far2l _2.6.4_) можно ставить стандартным способом
-            ```shell
-            sudo apt install far2l-wx
-            ```
-        - https://packages.debian.org/search?keywords=far2l
-        - http://ftp.debian.org/debian/pool/main/f/far2l
-        - https://tracker.debian.org/pkg/far2l
+    + <a name="debian"></a>**Debian**/**Ubuntu** официальные репозитории
 
-    + <a name="ubuntu"></a>**Ubuntu** [mantic 23.10 / noble 24.04] packages (_редко обновляется на основе пакета из Debian_):
-        - редко обновляемую только TTY|Xi сборку far2l можно ставить стандартным способом
-            ```shell
-            sudo apt install far2l
-            ```
-        - https://packages.ubuntu.com/search?keywords=far2l
-        - https://launchpad.net/ubuntu/+source/far2l
+        | сборка<br>far2l | **Debian**<br><sup>(_sid-unstable / 13 trixie-testing / 12 bookworm-backports_)</sup> | <a name="ubuntu"></a> **Ubuntu**<br><sup>(на основе пакета из Debian)</sup> |
+        | ---: | --- | --- |
+        | **TTY\|Xi** | `sudo apt install far2l` | `sudo apt install far2l`<br><sup>(начиная с _mantic 23.10_)</sup> |
+        | **GUI** (**WX**) | `sudo apt install far2l-wx`<br><sup>(начиная с _far2l 2.6.4_)</sup> | `sudo apt install far2l-wx`<br><sup>(начиная с _plucky 25.04_)</sup> |
+        | | https://packages.debian.org/search?keywords=far2l <br> http://ftp.debian.org/debian/pool/main/f/far2l <br> https://tracker.debian.org/pkg/far2l | https://packages.ubuntu.com/search?keywords=far2l <br> https://launchpad.net/ubuntu/+source/far2l |
 
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
 
