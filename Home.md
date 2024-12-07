@@ -55,9 +55,9 @@
                 sudo apt remove far2l*                      # нужно, если был установлен far2l
                 sudo apt install software-properties-common # нужно, если не установлен add-apt-repository
                 sudo add-apt-repository ppa:far2l-team/ppa
-                sudo apt install far2l-gui  # (!) из этих трёх строк
-                sudo apt install far2l-ttyx # (!) выполняете одну,
-                sudo apt install far2l      # (!) смотря какая версия вам нужна
+                #sudo apt install far2l-gui  # (!) если нужны бекенды чистый+GUI
+                #sudo apt install far2l-ttyx # (!) если нужны бекенды чистый+TTY|Xi
+                #sudo apt install far2l      # (!) если нужен только чистый бекенд
                 ```
 
             - Отключение PPA и **возвращение к бинарникам их родного репозитория** [Ubuntu](#ubuntu)
@@ -65,7 +65,8 @@
                 sudo apt remove far2l*                      # нужно, если был установлен far2l
                 sudo apt install software-properties-common # нужно, если не установлен add-apt-repository
                 sudo add-apt-repository --remove ppa:far2l-team/ppa
-                sudo apt install far2l
+                #sudo apt install far2l    # (!) если нужны бекенды чистый+TTY|Xi
+                #sudo apt install far2l-wx # (!) если нужны бекенды чистый+GUI
                 ```
 
           </details>
@@ -86,6 +87,8 @@
         | **TTY\|Xi** | `sudo apt install far2l` | `sudo apt install far2l`<br><sup>(начиная с _mantic 23.10_)</sup> |
         | **GUI** (**WX**) | `sudo apt install far2l-wx`<br><sup>(начиная с _far2l 2.6.4_)</sup> | `sudo apt install far2l-wx`<br><sup>(начиная с _plucky 25.04_)</sup> |
         | | <sup> https://packages.debian.org/search?keywords=far2l <br> http://ftp.debian.org/debian/pool/main/f/far2l <br> https://tracker.debian.org/pkg/far2l </sup> | <sup> https://packages.ubuntu.com/search?keywords=far2l <br> https://launchpad.net/ubuntu/+source/far2l </sup> |
+
+       <sub>Начиная с **far2l 2.6.4** Debian/Ubuntu пакеты собираются с **python** подплагинами.</sub>
 
     + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
 
