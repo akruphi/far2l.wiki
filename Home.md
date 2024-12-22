@@ -200,7 +200,7 @@
 * Клавиатурные макросы лежат в `~/.config/far2m/settings/key_macros.ini` (более точнее о расположении конфигов см. [ниже](#config))
     + Примеры клавиатурных макросов см. ниже: про [Colorer](#colorer) и [Разные макросы](#key_macros)
 
-* См. также [Для тех, кто коммитит](https://github.com/akruphi/far2l/wiki/%D0%94%D0%BB%D1%8F-%D1%82%D0%B5%D1%85,-%D0%BA%D1%82%D0%BE-%D0%BA%D0%BE%D0%BC%D0%BC%D0%B8%D1%82%D0%B8%D1%82)
+* См. также [Для тех, кто коммитит](../wiki/%D0%94%D0%BB%D1%8F-%D1%82%D0%B5%D1%85,-%D0%BA%D1%82%D0%BE-%D0%BA%D0%BE%D0%BC%D0%BC%D0%B8%D1%82%D0%B8%D1%82)
 
 # Источники far2m
 * <a name="far2m"></a>**far2m** — форк от shmuz с поддержкой **Lua**-макросов и плагинов (Lua-макросы и Lua-плагины введены и используются в windows far3): https://github.com/shmuz/far2m
@@ -268,6 +268,8 @@
 
 Больше не надо использовать TTY|Xi, для которой для удаленной работы приходилось x-forwarding включать и исковые либы на сервер ставить — теперь из коробки все (по крайней мере, в этих терминалах).
 
+См. также [Сравнение-терминалов](../wiki/%D0%A1%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2)
+
 * <a name="ttyf"></a> Встроенный **терминал far2l-gui** (_Linux_, _macOS_, _*BSD_):
     + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
     + запускаем графический `far2l`, внутри него делаем `ssh example.com` (лучше из NetRocks plugin, но можно и просто в командной строке), там запускаем удаленный `far2l` в консольном режиме: `far2l` в командной строке локального far2l на панели активного соединения NetRocks (если far2l на той стороне не в $PATH, то явный путь), ключи никакие не нужны, дальний far2l сам понимает, что здесь его собрат и использует обмен в формате TTY|F.
@@ -317,6 +319,15 @@ prompt to activate that backgrounded FAR2L instance.
         (pkill -f far2l || true) & sed -i 's/OSC52ClipSet=0/OSC52ClipSet=1/g' ~/.config/far2l/settings/config.ini; [ -f ~/.config/kitty/kitty.far2l.bak ] && exit; mv ~/.config/kitty/kitty.conf ~/.config/kitty/kitty.far2l.bak; echo -e "map shift+insert no_op\nmap ctrl+shift+right no_op\nmap ctrl+shift+left no_op\nmap ctrl+shift+home no_op\nmap ctrl+shift+end no_op\nenable_audio_bell no" > ~/.config/kitty/kitty.conf
         ```
     + BUG в старых версиях kitty "Copy selection to clipboard appends, does not replace": https://github.com/elfmz/far2l/issues/2038
+
+* <a name="alacritty"></a> **Alacritty** (_Linux/FreeBSD_, _macOS_, _Windows_): https://alacritty.org/
+    + **TTY|k режим** — расширенное взаимодействие клавиш осуществляется с помощью режима kitty
+    + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52), включен по умолчанию, нужно включать только внутри far2l
+    + в _Windows_ должен быть установлен [conpty.dll](https://github.com/alacritty/alacritty/issues/8360)
+
+* <a name="foot"></a> **foot** (_Linux Wayland_): https://codeberg.org/dnkl/foot
+    + **TTY|k режим** — расширенное взаимодействие клавиш осуществляется с помощью режима kitty
+    + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52), включен по умолчанию, нужно включать только внутри far2l
 
 * <a name="wezterm"></a> **Wez's Terminal Emulator** (_Linux_, _FreeBSD_, _Windows_): https://github.com/wez/wezterm & https://wezfurlong.org/wezterm (_поддерживается, начиная с версии far2l от 10.04.2023, commit [97aecaa](https://github.com/elfmz/far2l/commit/97aecaaa00915c704ed27586e2aa8266b52dcfaa)_)
     + расширенное взаимодействие клавиш осуществляется
