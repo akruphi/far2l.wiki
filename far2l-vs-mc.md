@@ -1,10 +1,10 @@
+<sup>_Сравнение не претендует на полноту и может содержать неточности - пинайте в телеграм-чате ![изображение](https://github.com/user-attachments/assets/d5de8cb4-3693-4aaf-85a0-015be5062407) https://t.me/far2l_ru , если что поправить._</sup>
+
 # Сравнение возможностей far2l и midnight-commander
 
 * far2l: https://github.com/elfmz/far2l
 * far2m: https://github.com/shmuz/far2m
 * midnight-commander: https://midnight-commander.org/
-
-<sup>_Сравнение не претендует на полноту и может содержать неточности - пинайте в телеграм-чате ![изображение](https://github.com/user-attachments/assets/d5de8cb4-3693-4aaf-85a0-015be5062407) https://t.me/far2l_ru , если что поправить._</sup>
 
 | Возможности | far2l / far2m | mc |
 | ---: | :---: | :---: |
