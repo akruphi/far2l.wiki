@@ -533,6 +533,7 @@ prompt to activate that backgrounded FAR2L instance.
     - Если по умолчанию ваша системная оболочка не bash, возможно, вам будет удобно также прописать ваши переменные среды, алиасы и т.п. в файлах запуска bash.
     - far2l в процессе работы выставляет переменную окружения `$HISTCONTROL=ignorespace` для исключения из истории bash рабочих обращений (far2l всегда начинает команды с пробела); если вы поменяли шелл на другой, который не понимает `$HISTCONTROL`, то в историю оболочки будут сыпаться рабочие команды
         - для **zsh** помогает добавить в **.zshrc** на выбор или глобально `setopt HIST_IGNORE_SPACE` (эквивалентно `setopt -g`) или только под far2l `[ -n "$FARPID" ] && setopt HIST_IGNORE_SPACE` или `[ -n "$FARPID" ] && unset HISTFILE`
+        - опыт прописывания на macOS переменных в bash: https://github.com/elfmz/far2l/issues/1900#issuecomment-2571637288
 
 
 * <a name="konsole_problems"></a>**Неадекватные цвета far2l в эмуляторе терминала Konsole**:
