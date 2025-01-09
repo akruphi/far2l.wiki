@@ -325,6 +325,10 @@ prompt to activate that backgrounded FAR2L instance.
     + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52), включен по умолчанию, нужно включать только внутри far2l
     + в _Windows_ должен быть установлен [conpty.dll](https://github.com/alacritty/alacritty/issues/8360)
 
+* <a name="rio"></a> **Rio Terminal** (_Linux/FreeBSD_, _macOS_, _Windows_): https://raphamorim.io/rio/
+    + **TTY|k режим** — расширенное взаимодействие клавиш осуществляется с помощью режима kitty
+    + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52), включен по умолчанию, нужно включать только внутри far2l
+
 * <a name="foot"></a> **foot** (_Linux Wayland_): https://codeberg.org/dnkl/foot
     + **TTY|k режим** — расширенное взаимодействие клавиш осуществляется с помощью режима kitty
     + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52), включен по умолчанию, нужно включать только внутри far2l
