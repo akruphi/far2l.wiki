@@ -1,6 +1,7 @@
 Оригинал документации на протокол китти: https://sw.kovidgoyal.net/kitty/keyboard-protocol/ 
 
 Непонятные места в протоколе, требующие уточнения:
+
 https://github.com/kovidgoyal/kitty/issues/8211
 
 _Ниже русский перевод спецификации._
