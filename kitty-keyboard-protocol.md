@@ -5,6 +5,9 @@
 * [В стандарте нечётко прописаны границы применимости режима 1](https://github.com/kovidgoyal/kitty/issues/8211)
 * [Не отличить нажатия от отпусканий клавиш в режиме 3](https://github.com/kovidgoyal/kitty/issues/8212)
 * [Неопределенное поведение, если установлен флаг 8, но не установлен флаг 1](https://github.com/kovidgoyal/kitty/issues/8214)
+* [При включенном IME поле associated text не передаётся](https://github.com/kovidgoyal/kitty/issues/6167) 
+
+todo: уточнить правила пропуска пустых полей
 
 _Ниже русский перевод спецификации._
 
