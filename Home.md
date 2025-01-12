@@ -320,12 +320,16 @@ prompt to activate that backgrounded FAR2L instance.
         ```
     + BUG в старых версиях kitty "Copy selection to clipboard appends, does not replace": https://github.com/elfmz/far2l/issues/2038
 
-* <a name="alacritty"></a> **Alacritty** (_Linux/FreeBSD_, _macOS_, _Windows_): https://alacritty.org/
+* <a name="alacritty"></a> **Alacritty** (_Linux/FreeBSD_, _macOS_, _Windows_): https://github.com/alacritty/alacritty & https://alacritty.org/
     + **TTY|k режим** — расширенное взаимодействие клавиш осуществляется с помощью режима kitty
     + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52), включен по умолчанию, нужно включать только внутри far2l
     + в _Windows_ должен быть установлен [conpty.dll](https://github.com/alacritty/alacritty/issues/8360)
 
-* <a name="rio"></a> **Rio Terminal** (_Linux/FreeBSD_, _macOS_, _Windows_): https://raphamorim.io/rio/
+* <a name="rio"></a> **Rio Terminal** (_Linux/FreeBSD_, _macOS_, _Windows_): https://github.com/raphamorim/rio & https://raphamorim.io/rio/
+    + **TTY|k режим** — расширенное взаимодействие клавиш осуществляется с помощью режима kitty
+    + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52), включен по умолчанию, нужно включать только внутри far2l
+
+* <a name="ghostty"></a> **Ghostty** (_Linux_, _macOS_): https://github.com/ghostty-org/ghostty & https://ghostty.org/
     + **TTY|k режим** — расширенное взаимодействие клавиш осуществляется с помощью режима kitty
     + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52), включен по умолчанию, нужно включать только внутри far2l
 
