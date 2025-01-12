@@ -3,6 +3,16 @@
 Непонятные места в протоколе, требующие уточнения:
 
 * [В стандарте не очевидно, что часть ESC последовательности "1;" может быть пропущена](https://github.com/kovidgoyal/kitty/issues/8211) (автор готов принять предложения по более понятным формулировкам)
+По сути,
+```
+CSI number; modifier u
+CSI 1; modifier [~ABCDEFHPQS]
+```
+следует читать как
+```
+CSI number; modifier u
+CSI modifier [~ABCDEFHPQS]
+```
 * [Не отличить нажатия от отпусканий клавиш в режиме 3](https://github.com/kovidgoyal/kitty/issues/8212) (исправлено)
 * [Неопределенное поведение, если установлен флаг 8, но не установлен флаг 1](https://github.com/kovidgoyal/kitty/issues/8214) (документировано, флаг 8 автоматически устанавливает и 1)
 * [При включенном IME поле associated text не передаётся](https://github.com/kovidgoyal/kitty/issues/6167) (не исправить)
