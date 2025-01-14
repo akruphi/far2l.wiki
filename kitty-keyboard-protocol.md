@@ -19,6 +19,7 @@ CSI 1; modifier [~ABCDEFHPQS]
 * [Неопределенное поведение, если установлен флаг 8, но не установлен флаг 1](https://github.com/kovidgoyal/kitty/issues/8214) (документировано, флаг 8 автоматически устанавливает и 1)
 * [При включенном IME поле associated text не передаётся](https://github.com/kovidgoyal/kitty/issues/6167) (не исправить)
 * [Порядок пропуска пустых полей хорошо бы ещё раз прояснить](https://github.com/kovidgoyal/kitty/issues/8215)
+* [Не различаются правые и левые модификаторы](https://github.com/kovidgoyal/kitty/issues/3248#issuecomment-2590980874)
 
 _Ниже русский перевод спецификации._
 
