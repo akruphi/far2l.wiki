@@ -1,6 +1,6 @@
 [Оригинал](https://sw.kovidgoyal.net/kitty/keyboard-protocol/) документации на протокол китти
 
-[Непонятные места](https://github.com/kovidgoyal/kitty/issues/3248#issuecomment-2618801836) в протоколе, требующие уточнения
+Ответы на вопросы про [непонятные места](https://github.com/kovidgoyal/kitty/issues/3248#issuecomment-2618801836) в протоколе
 
 _Ниже русский перевод спецификации._
 
