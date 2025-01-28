@@ -1,4 +1,5 @@
 Оригинал документации на протокол китти: https://sw.kovidgoyal.net/kitty/keyboard-protocol/ 
+Непонятные места в протоколе, требующие уточнения: https://github.com/kovidgoyal/kitty/issues/3248#issuecomment-2618801836
 
 _Ниже русский перевод спецификации._
 
@@ -483,27 +484,3 @@ SS3 {ABCDEFHPQRS}
 * Нет поддержки модификаторов, кроме основных четырёх.
 * Нет поддержки клавиш-блокировок (Num Lock, Caps Lock).
 * Полностью не специфицировано.  Лучшее описание — [здесь](https://invisible-island.net/xterm/modified-keys.html).  Оно не содержит спецификации, какие числа назначать функциональным клавишам, кроме запуска скрипта на Perl в X11!
-
-***
-
-# Непонятные места в протоколе, требующие уточнения:
-
-* [В стандарте не очевидно, что часть ESC последовательности "1;" может быть пропущена](https://github.com/kovidgoyal/kitty/issues/8211) (автор готов принять предложения по более понятным формулировкам)
-
-По сути,
-```
-CSI number; modifier u
-CSI 1; modifier [~ABCDEFHPQS]
-```
-следует читать как
-```
-CSI number; modifier u
-CSI modifier [~ABCDEFHPQS]
-CSI 1; modifier [~ABCDEFHPQS]
-```
-* [Не отличить нажатия от отпусканий клавиш в режиме 3](https://github.com/kovidgoyal/kitty/issues/8212) (исправлено)
-* [Неопределенное поведение, если установлен флаг 8, но не установлен флаг 1](https://github.com/kovidgoyal/kitty/issues/8214) (документировано, флаг 8 автоматически устанавливает и 1)
-* [При включенном IME поле associated text не передаётся](https://github.com/kovidgoyal/kitty/issues/6167) (не исправить)
-* [Порядок пропуска пустых полей хорошо бы ещё раз прояснить](https://github.com/kovidgoyal/kitty/issues/8215)
-* [Не различаются правые и левые модификаторы](https://github.com/kovidgoyal/kitty/issues/3248#issuecomment-2590980874)
-
