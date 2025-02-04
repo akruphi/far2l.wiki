@@ -412,6 +412,8 @@ prompt to activate that backgrounded FAR2L instance.
         + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
         + для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
 
+    * **putty 0.82+**: начиная с версии 0.82 в ванильном putty в настройках клвиатуры можно выставить `Xterm 216+` и `xterm-style bitmap` (подробнее: https://github.com/elfmz/far2l/issues/2630)
+
 # Известные проблемы и решения (перехват комбинаций клавиш оболочками, особенности far2l в терминалах и под Wayland, проблемы буфера обмена, проблема в macOS)
 
 * Оригинальный Putty не корректно пересылает в far2l некоторые клавиатурные комбинации. Под Windows используйте [специальные форки putty с поддержкой far2l TTY extensions support](#putty_forks).
