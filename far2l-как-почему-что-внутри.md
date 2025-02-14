@@ -16,6 +16,7 @@
 
 ### Полезные ссылки как/почему/что стало устроено внутри far2l
 
+- https://forum.farmanager.com/viewtopic.php?p=139821#p139821 (**Mon 08 Aug, 2016** - сообщение elfmz на форуме far о рождении far2l)
 - https://www.opennet.ru/opennews/art.shtml?num=56492 (см. коммент elfmz от `16:20, 19/01/2022`)
 - https://habr.com/ru/users/elfmz/comments/
 - https://github.com/elfmz/far2l/discussions/1063
