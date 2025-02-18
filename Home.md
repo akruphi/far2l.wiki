@@ -596,9 +596,9 @@ prompt to activate that backgrounded FAR2L instance.
         ```
         - settings/config.ini — основной конфиг
         - palette.ini — цветовая палитра консоли фара 16-32 цвета
-        - settings/farcolors.ini — текущие настройки цветов фара (цвета окон, панелей, файлов до применения раскраски)
+        - settings/farcolors.ini — цвета интерфейса (цвета окон, панелей, файлов до применения раскраски)
                                    (настраиваются через F9->Параметры->Цвета)
-        - settings/colors.ini — раскраска файлов и группы сортировки + временные цвета (раньше хранил и базовые цвета)
+        - settings/colors.ini — раскраска файлов и группы сортировки + временные цвета (раньше хранил и цвета интерфейса)
                                 (настраиваются через F9->Параметры->Раскраска файлов и группы сортировки)
         - settings/key_macros.ini — клавиатурные макросы [только far2l, в far2m вместо него Lua-макросы]
         - settings/user_menu.ini — главное меню пользователя (настраиваются через F9->Команды->Меню пользователя;
@@ -621,8 +621,8 @@ prompt to activate that backgrounded FAR2L instance.
                       вызываемые (при наличии) из базовых скриптов $FARHOME/open.sh и т.д.
         ```
         - про формат ini-файлов: https://github.com/elfmz/far2l/wiki/INI-files-format
-        - `farcolors.ini` — текущий формат хранения цветов фара (цвета окон, панелей, файлов на панелях до применения раскраски), <sub>введён, начиная с сборки [07fe3a8](https://github.com/elfmz/far2l/commit/07fe3a8b47e9e985108fd7beb7122cdcfbb46d47) от 15.02.2025; при отсутствии `farcolors.ini` базовые цвета пробуют браться из старого формата из `colors.ini`</sub>
-         - `colors.ini` — раскраска файлов и групп сортировки и временные цвета из дилога цветов <sub>(до сборки [07fe3a8](https://github.com/elfmz/far2l/commit/07fe3a8b47e9e985108fd7beb7122cdcfbb46d47) хранил и базовые цвета)</sub>
+        - `farcolors.ini` — цвета интерфейса (цвета окон, панелей, файлов на панелях до применения раскраски), <sub>введён, начиная с сборки [07fe3a8](https://github.com/elfmz/far2l/commit/07fe3a8b47e9e985108fd7beb7122cdcfbb46d47) от 15.02.2025; при отсутствии `farcolors.ini` цвета интерфейса пробуют браться из старого формата из `colors.ini`</sub>
+         - `colors.ini` — раскраска файлов и групп сортировки и временные цвета из дилога цветов <sub>(до сборки [07fe3a8](https://github.com/elfmz/far2l/commit/07fe3a8b47e9e985108fd7beb7122cdcfbb46d47) хранил и цвета интерфейса)</sub>
         - про `favorites` см.: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
         - про `cp` подробнее [ниже](#cp)
         - про `plugins/NetRocks/sites.cfg` см.: https://github.com/elfmz/far2l/issues/874#issuecomment-758384645
