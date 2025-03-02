@@ -412,7 +412,17 @@ prompt to activate that backgrounded FAR2L instance.
         + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
         + для поддержки far2l включите опции `Global Settings` ⇒ `Global Far2l Support` (подробнее: https://sourceforge.net/p/putty-nd/feature-requests/36/)
 
-    * **putty 0.82+**: начиная с версии 0.82 в ванильном putty в настройках клвиатуры можно выставить `Xterm 216+` и `xterm-style bitmap` (подробнее: https://github.com/elfmz/far2l/issues/2630)
+    * **putty 0.82+**: начиная с версии 0.82 в ванильном putty в настройках клвиатуры можно выставить `Xterm 216+` и `xterm-style bitmap` (подробнее: https://github.com/elfmz/far2l/issues/2630), но оригинальный PuTTY не может передавать буфер обмена.
+
+
+* <a name="xterm"></a> **xterm** (_Linux/FreeBSD_): https://invisible-island.net/xterm/
+    + **TTY режим** — передачу буфера обмена через `OSC 52` не поддерживает; часть из расширенных сочетаний клавиш доступны, если запускать
+        ```
+        term -fa 'Monospace' -fs 12 -xrm '*modifyOtherKeys:2' -xrm '*formatOtherKeys:1' -e "printf '\033[?1036h' && far2l --tty --nodetect=xi" &
+        ```
+        где `modifyOtherKeys:1` — работает меньше сочетаний клавиш; `modifyOtherKeys:2` — Alt+буквы работают только на латинице (баг в xterm).
+
+
 
 # Известные проблемы и решения (перехват комбинаций клавиш оболочками, особенности far2l в терминалах и под Wayland, проблемы буфера обмена, проблема в macOS)
 
