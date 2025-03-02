@@ -420,7 +420,7 @@ prompt to activate that backgrounded FAR2L instance.
         ```
         term -fa 'Monospace' -fs 12 -xrm '*modifyOtherKeys:2' -xrm '*formatOtherKeys:1' -e "printf '\033[?1036h' && far2l --tty --nodetect=xi" &
         ```
-        где `modifyOtherKeys:1` — работает меньше сочетаний клавиш; `modifyOtherKeys:2` — Alt+буквы работают только на латинице (баг в xterm).
+        где `modifyOtherKeys:1` — работает меньше сочетаний клавиш; `modifyOtherKeys:2` — Alt+буквы работают только на латинице ([баг](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1093056) в xterm).
 
 
 
