@@ -1,5 +1,6 @@
 <sup>_Текст не претендует на полноту и может содержать неточности - пинайте в телеграм-чате ![изображение](https://github.com/user-attachments/assets/d5de8cb4-3693-4aaf-85a0-015be5062407) https://t.me/far2l_ru , если что поправить._</sup>
 
+<a name="elfmz_cites"></a>
 # Немного цитат elfmz
 * <sub> https://github.com/elfmz/far2l/issues/802#issuecomment-711093913 </sub>
     > Вот зачем фигак фигак и в продакшен, этож не энтерпрайз, тут можно по-человечески.
@@ -10,6 +11,7 @@
 - <sub> https://github.com/elfmz/far2l/issues/2230#issuecomment-2230572396 </sub>
     > самая большая разница между программирвоанием под винду и под юникс вовсе не в том что в винде CreateFile(), а в юниксе open(), а в том, что под виндой у тебя уютный компилятор любимой версии и унифицированное окружение, а юниксы - зоопарк окружений, причем твой проект собирают вооще другие люди с большинством из которых ты ваще никак не знаком, под железо которое ты никогда не брал в свои руки...
 
+<a name="info"></a>
 # Как, что, где
 * **Wiki от elfmz**: https://github.com/elfmz/far2l/wiki
 
@@ -33,6 +35,7 @@
 
 * String encoding functions in far2l code: https://github.com/elfmz/far2l/discussions/1063
 
+<a name="printf_debug"></a>
 # Отладочные `fprintf` с выводом логов в терминал или в файл
 * включение вывода логгирования и выбор куда: https://github.com/elfmz/far2l/wiki/Running-far2l-with-debug-logging-enabled
     + в терминале `export FAR2L_STD=/path/to/log` для лога в файл или `export FAR2L_STD=-` для лога в stdout терминала, также по необходимости `export NETROCKS_VERBOSE=9` и/или `export COLORER_VERBOSE=debug` и затем в этом же терминале запустить far2l
@@ -123,6 +126,15 @@
 
         Про wxString: https://docs.wxwidgets.org/3.0/classwx_string.html#string_vararg
 
+<a name="custom_wx"></a>
+# Сборка с кастомными wx
+
+У `cmake` ключ `-DwxWidgets_CONFIG_EXECUTABLE=`_путь_к_кастомному_wx_, например:
+```sh
+cmake -DwxWidgets_CONFIG_EXECUTABLE=/home/unxed/far2l/wx/wxWidgets/gtk-build/wx-config -DPYTHON=no -DUSEWX=yes -DFARFTP=no -DLEGACY=no -DCMAKE_BUILD_TYPE=Debug ../far2l
+```
+
+<a name="gdb"></a>
 # Про отладочную информацию через **gdb**
 
 * https://github.com/elfmz/far2l/issues/856#issuecomment-742854104
