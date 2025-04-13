@@ -129,9 +129,9 @@
 <a name="custom_wx"></a>
 # Сборка с кастомными wx
 
-У `cmake` ключ `-DwxWidgets_CONFIG_EXECUTABLE=`_путь_к_кастомному_wx_, например:
+У `cmake` ключ `-DwxWidgets_CONFIG_EXECUTABLE=`_путь_к_wx-config_от_кастомной_сборки_wx_, например:
 ```sh
-cmake -DwxWidgets_CONFIG_EXECUTABLE=/home/unxed/far2l/wx/wxWidgets/gtk-build/wx-config -DPYTHON=no -DUSEWX=yes -DFARFTP=no -DLEGACY=no -DCMAKE_BUILD_TYPE=Debug ../far2l
+cmake -DwxWidgets_CONFIG_EXECUTABLE=/home/unxed/far2l/wx/wxWidgets/gtk-build/wx-config -DUSEWX=yes -DCMAKE_BUILD_TYPE=Debug ../far2l
 ```
 
 <a name="gdb"></a>
