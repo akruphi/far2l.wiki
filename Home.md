@@ -440,8 +440,9 @@ prompt to activate that backgrounded FAR2L instance.
 
 * <a name="keysshells"></a>Многие комбинации клавиш **Alt-F1**, **Alt-F2**, **Alt-F7**, **Ctrl-стрелки** и т.п. используются как **общесистемные хоткеи** и глобально **перехватываются оболочками** _GNOME_, _KDE_, _Xfce_, _macOS_ и т.п. Для работы отключайте их в настройках оболочек (desktop environment = DE).
     - Отключение возможно визуально в настройках оболочек (например в _GNOME 42_: Settings ⇒ Keyboard ⇒ Keyboard Shortcuts ⇒ View and Customize Shortcuts) - нудно по всем пройтись и отключить лишние.
+        - Под _GNOME_ и построенных на его основе (_Unity_, _Mate_, _Cinnamon_, ...) можно использовать `dconf-editor org.gnome.desktop.wm.keybindings` для просмотра и изменения глобальных сочетаний клавиш.
+        - **Alt-F1** в _GNOME_ открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
     - При переключении языка по **Ctrl-Shift** из-за перехвата оболочкой могут не работать все комбинации с ней (**Ctrl-Shift-стрелки** — пометка в редакторе по словам, **Ctrl-Shift-PgDn** — переход на symlink и т.п.).
-    - **Alt-F1** в _GNOME_ открывает "Applications" menu и не настраивается через стандартные настройки; для освобождения данной комбинации использовать `dconf-editor` и в нём в `/org/gnome/shell/extensions/apps-menu/apps-menu-toggle-menu` снять переключатель `Use default value []`.
     - подборка скриптов для **отключения глобальных клавиш** через `gsettings` и конфигурационные файлы: https://github.com/unxed/far2ltricks/tree/main/unbindkeys и https://github.com/elfmz/far2l/issues/2326
         - <details>
             <summary>в частности, отключение глобальных клавиш в GNOME или Cinnamon через gsettings <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
