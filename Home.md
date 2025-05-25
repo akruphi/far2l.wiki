@@ -65,8 +65,9 @@
                 sudo apt remove far2l*                      # нужно, если был установлен far2l
                 sudo apt install software-properties-common # нужно, если не установлен add-apt-repository
                 sudo add-apt-repository --remove ppa:far2l-team/ppa
+                #sudo apt install far2l-wx # (!) если нужны бекенды чистый+TTY|Xi+GUI
                 #sudo apt install far2l    # (!) если нужны бекенды чистый+TTY|Xi
-                #sudo apt install far2l-wx # (!) если нужны бекенды чистый+GUI
+                #sudo apt install --no-install-recommends far2l # (!) начиная с 2.6.5~ds-3 в 25.10, если нужен только чистый бекенд
                 ```
 
           </details>
@@ -84,8 +85,9 @@
 
         | сборка<br>far2l | **Debian**<br><sup>(_sid-unstable / 13 trixie-testing / 12 bookworm-backports_)</sup> | <a name="ubuntu"></a> **Ubuntu**<br><sup>(на основе пакета из Debian)</sup> |
         | ---: | --- | --- |
-        | **TTY\|Xi** | `sudo apt install far2l` | `sudo apt install far2l`<br><sup>(начиная с _mantic 23.10_)</sup> |
         | **GUI** (**WX**) | `sudo apt install far2l-wx`<br><sup>(начиная с _far2l 2.6.4_)</sup> | `sudo apt install far2l-wx`<br><sup>(начиная с _plucky 25.04_)</sup> |
+        | **TTY\|Xi** | `sudo apt install far2l` | `sudo apt install far2l`<br><sup>(начиная с _mantic 23.10_)</sup> |
+        | **TTY** | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная с _far2l 2.6.5~ds-3_)</sup> | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная _questing 25.10_)</sup> |
         | | <sup> https://packages.debian.org/search?keywords=far2l <br> http://ftp.debian.org/debian/pool/main/f/far2l <br> https://tracker.debian.org/pkg/far2l <br> https://buildd.debian.org/status/package.php?p=far2l </sup> | <sup> https://packages.ubuntu.com/search?keywords=far2l <br> https://launchpad.net/ubuntu/+source/far2l </sup> |
 
        <sub>Начиная с **far2l 2.6.4** Debian/Ubuntu пакеты собираются с **python** подплагинами.</sub>
@@ -595,6 +597,8 @@ prompt to activate that backgrounded FAR2L instance.
         + (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)): в `~/.config/far2l/settings/panel.ini` в секции `[Panel/Left]` или `[Panel/Right]` прописать `Folder=$PWD` (!) внимание: любое сохранение настроек перезапишет этот пункт и надо будет прописывать заново;
         + (спасибо за совет [unxed](https://github.com/unxed)): `far2l .` или `far2l --tty .` или `far2l --tty -cd .` (можно сделать короткий alias, например, `alias f='far2l --tty -cd .'` и дальше запускать просто по команде `f`).
     - Запуск **портабельной версии** надо с **двойным указанием первого параметра**, то есть `far2l_<что-то-там>.run -- --tty -cd .` (первый пустой параметр `--`, относится к самому архиву, а затем уже указываются последующие ключи, передающиеся внутрь в far2l).
+    - Запуск из консоли и завершение с **изменением каталога терминала** <sub>(начиная с сборки [b59a0f1](https://github.com/elfmz/far2l/commit/b59a0f10e605b8b9fafe9f7d1aaf269219037c02) от 25.05.2025)</sub>:
+        + запускать через `far2l-cd.sh` - подробности в [#2758](https://github.com/elfmz/far2l/issues/2758)
 
 * <a name="FARHOME"></a>**Каталог с установленным far2l** — после запуска far2l определяет переменную `$FARHOME`, соответственно во внутреннем терминале быстрый переход к каталогу `cd $FARHOME`.
 
@@ -656,7 +660,7 @@ prompt to activate that backgrounded FAR2L instance.
     - **эскалация привилегий** — редактируешь конфиг в /etc, а при сохранении far2l если нужно запросит права рута (не надо заранее помнить и делать sudo).
 
 * Получить **имя/путь к файлу** с панелей:
-    - вставка с **ккранированием `\` в командную строку**:
+    - вставка с **экранированием `\` в командную строку**:
         + **Ctrl-Enter** — _имя файла_ или **Ctrl-F** — _полный путь к файлу_ из активной панели, **Ctrl-Shift-Enter** — _имя файла_ или **Ctrl-;** — _полный путь к файлу_ из пассивной панели, **Ctrl-[** и **Ctrl-]** — _полный путь к каталогу_ из левой или правой панели;
         + если в имени/пути есть пробелы, кавычки и прочие подобные символы, то они экранируются слешом `\`, т.к. в Linux (в отличии от Windows) в именах допустимы любые символы (в том числе кавычки `"`) кроме `/`;
     - копирование **в буфер обмена без экранирования обратным слешом** в far2l:
