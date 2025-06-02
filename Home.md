@@ -88,7 +88,7 @@
         | **GUI** (**WX**) | `sudo apt install far2l-wx`<br><sup>(начиная с _far2l 2.6.4_)</sup> | `sudo apt install far2l-wx`<br><sup>(начиная с _plucky 25.04_)</sup> |
         | **TTY\|Xi** | `sudo apt install far2l` | `sudo apt install far2l`<br><sup>(начиная с _mantic 23.10_)</sup> |
         | **TTY** | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная с _far2l 2.6.5~ds-3_)</sup> | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная _questing 25.10_)</sup> |
-        | | <sup> https://packages.debian.org/search?keywords=far2l <br> http://ftp.debian.org/debian/pool/main/f/far2l <br> https://tracker.debian.org/pkg/far2l <br> https://buildd.debian.org/status/package.php?p=far2l </sup> | <sup> https://packages.ubuntu.com/search?keywords=far2l <br> https://launchpad.net/ubuntu/+source/far2l </sup> |
+        | | <sup> https://packages.debian.org/search?keywords=far2l <br> http://ftp.debian.org/debian/pool/main/f/far2l <br> https://tracker.debian.org/pkg/far2l <br> https://buildd.debian.org/status/package.php?p=far2l </sup> | <sup> https://packages.ubuntu.com/search?keywords=far2l <br> http://ftp.ubuntu.com/ubuntu/pool/universe/f/far2l/ <br> https://launchpad.net/ubuntu/+source/far2l </sup> |
 
        <sub>Начиная с **far2l 2.6.4** Debian/Ubuntu пакеты собираются с **python** подплагинами.</sub>
 
@@ -500,9 +500,6 @@ prompt to activate that backgrounded FAR2L instance.
 * <a name="keysshells_exclusive"></a>В **far2l-GUI** (только под X11, _к сожалению, под Wyalnd / xwayland не работает_) есть возможность **эксклюзивного захвата модификаторов** (F9⇒Options⇒Input settings⇒Exclusively handle hotkeys that include / F9⇒Параметры⇒Параметры ввода⇒Эксклюзивная обработка нажатий, включающих), что позволит не переназначать комбинации в оболочке, но, например, при захвате **Alt** также обломится и глобальный **Alt-Tab**. Обсуждение: https://github.com/elfmz/far2l/issues/2007
     - <sub>в KDE Plasma 6.1 включение эксклюзивного захвата из внутри far2l не работает; помогает только установка свойств приложения через меню окна: `Дополнительно` ⇒ `Настроить индивидуальные параметры приложения`, кнопка `Добавить свойство`, и там, в подразделе `Внешний вид и обход проблем`, пункт `Игнорировать глобальные комбинации клавиш`.</sub>
 
-
-* На внешних клавиатурах macOS меняет местами **Alt** и **Win** (считая что ближняя к пробелу клавиша слева — это **Command**, как на клавиатуре макбука).
-
 * <a name="keysterms"></a>**Эмуляторы терминалов** также часто не передают запущенным в них консольным приложениям часть комбинаций клавиш, или не различают нажатие различных комбинаций модификаторов (Ctrl, Alt и т.п.).
     - стандартный **gnome-terminal** в Ubuntu перехватывает **F10** (настраивается 
 ![](https://user-images.githubusercontent.com/92621645/230721117-66db280a-46f7-454d-a4f7-dcf9e0c659b6.png)
@@ -543,6 +540,10 @@ prompt to activate that backgrounded FAR2L instance.
     - `~/.config/far2l/clipboard` — bash-скрипт (должен иметь права выполнения chmod +x) для работы с буфером обмена, если встроенные средства почему-то не получают доступ (также можно указывать разово на произвольный файл скрипта через аргумент командной строки `--clipboard`)
     - Подробнее: https://github.com/elfmz/far2l/issues/1658#issuecomment-1546638648 и [commit от 13.05.23](https://github.com/elfmz/far2l/commit/f87b91e3d8326ce4970de9b8238c69c6d8d2850b)
     - Варианты скриптов для не X11 сред: https://github.com/elfmz/far2l/issues/1520
+
+* <a name="macOS_keyboard"></a>**Особенность клавиатур в macOS**
+    - far2l-GUI под macOS интерпретирует клавиши **Command ⌘** как **Left Ctrl**, клавиши **Option ⌥** как **Alt**, клавишу **Ctrl ^** как **Right Ctrl** (см. [#2761](https://github.com/elfmz/far2l/issues/2761#issuecomment-2928007674));
+    - на внешних windows-клавиатурах macOS меняет местами **Alt** и **Win** (считая что ближняя к пробелу клавиша слева — это **Command**, как на клавиатуре макбука).
 
 * <a name="macOS_workaround"></a>Костыль решения **проблемы macOS версии** при навязчивом регулярном **запросе разрешения при переходе по каталогам**:
     - Многим помогает
