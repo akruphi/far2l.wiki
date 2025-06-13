@@ -1049,6 +1049,21 @@ prompt to activate that backgrounded FAR2L instance.
         Sequence=Alt0 BS
         ```
 
+    - XLAT переконвертация выделенного фрагмента или последнего слова по **Ctrl**+**Shift**+**X**
+        ```ini
+        [KeyMacros/Shell/CtrlShiftX]
+        DisableOutput=0x1
+        NotEmptyCommandLine=0x1
+        Sequence=$If (Selected) $XLat $Else CtrlShiftLeft $XLat CtrlRight $End
+        Description=XLat selected text or last word
+
+        [KeyMacros/Common/CtrlShiftX]
+        DisableOutput=0x1
+        Sequence=$If (Selected) $XLat $Else CtrlShiftLeft $XLat CtrlRight $End
+        Description=XLat selected text or last word
+        ```
+        <sup>т.к. `NotEmptyCommandLine` применимо только к области Shell, то для корректного действия и на панелях и в остальных (редакторе, полях ввода диалогов,...) приходится делать 2 макроса.</sup>
+
 * **Быстрый переход к точке монтирования** файловой системы текущего каталога по **Ctrl-Alt-\\** (начиная с [сборки 26.10.2024](https://github.com/elfmz/far2l/commit/1e0607021c12bebb226ecec91f9817c4f064cbad), для более старых версий можно использовать макрос из https://github.com/elfmz/far2l/issues/2010#issuecomment-1975182538 )
 
 * Показ/скрытие **точек монтирования в меню Перейти**
