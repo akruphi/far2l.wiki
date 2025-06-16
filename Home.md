@@ -565,7 +565,7 @@ prompt to activate that backgrounded FAR2L instance.
 <sub>_Особенность сборок под macOS (спасибо за уточнение t.me/vitalyster): wxWidgets на маке рисуется нативно без иксов и зависимостей от иксов там нет вообще, тогда как TTY|Xi — наиболее "жирный" вариант, потому что требует иксы._</sub>
 
 * <a name="macOS_keyboard"></a>**Особенность клавиатур в macOS**
-    - клавиши **⌥ Option** соответствуют модификаторам **Alt** (левая) и **Grey** (правая);
+    - клавиши **⌥ Option** соответствуют модификаторам **Alt**;
     - _far2l-GUI только_: обе клавиши **⌘ Command** работают как левый **Ctrl**, обе клавиши **^ Ctrl** — как правый **Ctrl** (см. [#2761](https://github.com/elfmz/far2l/issues/2761#issuecomment-2928007674), [код far2l-GUI](https://github.com/elfmz/far2l/blob/822f92982e6e681f09f99f4dc213992611e46e15/WinPort/src/Backend/WX/wxWinTranslations.cpp#L37));
     - клавиша **⌧ Clear** на цифровой клавиатуре переключает режим NumLock ([код far2l-GUI](https://github.com/elfmz/far2l/blob/822f92982e6e681f09f99f4dc213992611e46e15/WinPort/src/Backend/WX/wxWinTranslations.cpp#L614));
     - клавиша **0** на цифровой клавиатуре выполняет функцию **Insert**, когда NumLock выключен; 
