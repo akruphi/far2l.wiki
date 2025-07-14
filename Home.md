@@ -112,10 +112,15 @@
         - <sub>`far2l-core` - только терминал (базовый)</sub>
         - <sub>`far2l-ttyxi` - добавление keys/clipboard через X</sub>
         - <sub>`far2l-wxgtk` - добавление графического фронт-энда</sub>
-        - <sub>плагины нетрокса, россыпью: `far2l-plugins-netrocks-ftp`, `far2l-plugins-netrocks-nfs`, `far2l-plugins-netrocks-sftp`, `far2l-plugins-netrocks-shell`, `far2l-plugins-netrocks-smb`, `far2l-plugins-netrocks-webdav`</sub>
-        - <sub>`far2l-full` - классическая сборка одним пакетом (но без пайтона, этот всегда отдельно) `= far2l-core + far2l-ttyxi + far2l-wxgtk + far2l-plugins-netrocks-*`</sub>
+        - <sub>плагины нетрокса, россыпью: `far2l-plugins-netrocks-ftp`, `far2l-plugins-netrocks-nfs`, `far2l-plugins-netrocks-sftp`, `far2l-plugins-netrocks-shell`, `far2l-plugins-netrocks-smb`, `far2l-plugins-netrocks-webdav`, `far2l-plugins-netrocks-aws-s3`</sub>
+        - <sub>`far2l-plugins-arclite`</sub>
         - <sub>`far2l-plugins-python` - пайтон, кому надо, без virtualenv - пользуется системным</sub>
         - <sub>дополнительные плагины не из far2l, написанные отдельно: `far2l-plugins-editwrap`, `far2l-plugins-jumpword`, `far2l-plugins-netcfg`, `far2l-plugins-processes`, `far2l-plugins-sqlite`</sub>
+        - <sub>Мета-пакеты для тех, кому удобно поставить одной командой все и сразу:</sub>
+            - <sub>`far2l-desktop` - объединяет установку `far2l-core`, `far2l-ttyxi`, `far2l-wxgtk`, `far2l-plugins-netrocks-ftp`, `far2l-plugins-netrocks-nfs`, `far2l-plugins-netrocks-sftp`, `far2l-plugins-netrocks-shell`, `far2l-plugins-netrocks-smb`, `far2l-plugins-netrocks-webdav`, `far2l-plugins-netcfg`, `far2l-plugins-processes`, `far2l-plugins-sqlite`</sub>
+            - <sub>`far2l-server` - объединяет установку `far2l-core`, `far2l-ttyxi`, `far2l-plugins-netrocks-ftp`, `far2l-plugins-netrocks-sftp`, `far2l-plugins-netrocks-shell`</sub>
+
+      <sub>Также, можно скомбинировать свою личную сборку из пакетов поменьше.</sub>
 
       <sub>в sources.list добавлять так: `deb https://downloadcontentcdn.opensuse.org/repositories/home:/viklequick/<ос_версия> ./`</sub>
 
