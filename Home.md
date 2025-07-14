@@ -85,7 +85,7 @@
         | ---: | --- | --- |
         | **GUI** (**WX**) | `sudo apt install far2l-wx`<br><sup>(начиная с _far2l 2.6.4_)</sup> | `sudo apt install far2l-wx`<br><sup>(начиная с _plucky 25.04_)</sup> |
         | **TTY\|Xi** | `sudo apt install far2l` | `sudo apt install far2l`<br><sup>(начиная с _mantic 23.10_)</sup> |
-        | **TTY** | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная с _far2l 2.6.5~ds-3_)</sup> | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная _questing 25.10_)</sup> |
+        | **TTY**<br><sub>(без автоматической<br>установки зависимостей,<br>используемых<br>TTY\|X и Netrocks)</sub> | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная с _far2l 2.6.5~ds-3_)</sup> | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная _questing 25.10_)</sup> |
         | | <sup> https://packages.debian.org/search?keywords=far2l <br> http://ftp.debian.org/debian/pool/main/f/far2l <br> https://tracker.debian.org/pkg/far2l <br> https://buildd.debian.org/status/package.php?p=far2l </sup> | <sup> https://packages.ubuntu.com/search?keywords=far2l <br> http://ftp.ubuntu.com/ubuntu/pool/universe/f/far2l/ <br> https://launchpad.net/ubuntu/+source/far2l </sup> |
 
        <sub>Начиная с **far2l 2.6.4** Debian/Ubuntu пакеты собираются с **python** подплагинами.</sub>
