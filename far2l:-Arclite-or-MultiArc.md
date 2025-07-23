@@ -11,7 +11,7 @@ Arclite добавлен в far2l, начиная с сборки [3b60489](http
 * F9 → Options → Plugins configuration (Alt+Shift+F9) → Выбрать ArcLite → Поставить галочку `[x] Enable Arclite plugin`
 * или в ~/.config/far2l/plugins/arclite/arclite.ini прописать `plugin_enabled=1`.
 
-<sub>_Нюанс_: рекомендуется значение `[?]` опции `File processing (OpenFilePlugin)` (из диалога F9 → Options → "Plugins manager settings"), тогда плагины обрабатываются внутри far2l по алфавиту, соответственно Arclite гарантированно получает управление первым, а что он не умеет, то это дойдёт далее стандартным образом в MultiArc.</sub>
+<sub>_Нюанс_: рекомендуется значение `[?]` опции `File processing (OpenFilePlugin)` (из диалога F9 → Options → "Plugins manager settings"), тогда плагины обрабатываются внутри far2l по алфавиту, соответственно Arclite гарантированно получает управление первым, а что он не умеет, то это дойдёт далее стандартным образом в MultiArc ([пояснение](https://github.com/elfmz/far2l/pull/2670#issuecomment-2664040997)).</sub>
 
 ## Что такое Arclite
 Arclite — ещё один **плагин для работы с архивами**; альтернатива MultiArc (есть функции, которые поддерживает только MultiArc, и наоборот) с продвинутой обработкой некоторых форматов архивов (7z, zip, tar, ...):
