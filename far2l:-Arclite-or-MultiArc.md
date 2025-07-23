@@ -24,9 +24,11 @@ Arclite — ещё один **плагин для работы с архивам
 * запакованные с паролем (в том числе с **зашифрованным оглавлением**) архивы понимает и обрабатывает.
 
 ## Известные особенности и их решения:
-* при упаковке в **tar** ошибка <img width="250" height="77" alt="изображение" src="https://github.com/user-attachments/assets/a395b131-3e7c-4810-ac99-797d03a66179" />
+* При упаковке в **tar** ошибка <img width="250" height="77" alt="изображение" src="https://github.com/user-attachments/assets/a395b131-3e7c-4810-ac99-797d03a66179" />
     - решение: такое возникает при работе с старой `7z.so` из p7zip — попробуйте выбрать **Method** — **Default**.
-* в F9 → Options → Plugins configuration (Alt+Shift+F9) → ArcLite → 7z library info версии используемых динамических библиотек показываются как 0.0.0.0
+* В F9 → Options → Plugins configuration (Alt+Shift+F9) → ArcLite → 7z library info версии используемых динамических библиотек показываются как 0.0.0.0
     - объяснение: это признак работы с старой `7z.so` из p7zip.
-* не работает эскалация привелегий
+* Не работает эскалация привелегий
     - решение: следите за [#2812](https://github.com/elfmz/far2l/issues/2812)
+* ⚠️⛔️ При компиляции arclite с включенной 
+[<img width="16" height="13" alt="image" src="https://github.com/user-attachments/assets/6eba92cb-a566-4b7c-b925-c59d72e3a0c4" /> LTO-оптимизацией](https://en.wikipedia.org/wiki/Interprocedural_optimization) `-DCMAKE_CXX_FLAGS="-flto=auto -ffat-lto-objects"` упаковка файлов (не каталогов) в архив может приводить к быстрому выжиранию ресурсов вплоть до подвисания системы, требующему хард ресет.
