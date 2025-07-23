@@ -29,7 +29,7 @@ Arclite — ещё один **плагин для работы с архивам
 * В F9 → Options → Plugins configuration (Alt+Shift+F9) → ArcLite → 7z library info версии используемых динамических библиотек показываются как 0.0.0.0
     - объяснение: это признак работы с старой `7z.so` из p7zip.
 * Не работает эскалация привелегий
-    - решение1: не забывайте при распаковке вставлять нужные галочки <img width="291" height="155" alt="изображение" src="https://github.com/user-attachments/assets/91a6dc8d-87e4-4ce5-b379-93ad06f5f7c2" />
+    - решение1: не забывайте при распаковке выставлять нужные галочки <img width="291" height="155" alt="изображение" src="https://github.com/user-attachments/assets/91a6dc8d-87e4-4ce5-b379-93ad06f5f7c2" />
     - решение2: следите за [#2812](https://github.com/elfmz/far2l/issues/2812)
 * ⚠️⛔️ При компиляции arclite с включенной 
 [<img width="16" height="13" alt="image" src="https://github.com/user-attachments/assets/6eba92cb-a566-4b7c-b925-c59d72e3a0c4" /> LTO-оптимизацией](https://en.wikipedia.org/wiki/Interprocedural_optimization) `-DCMAKE_CXX_FLAGS="-flto=auto -ffat-lto-objects"` упаковка файлов (не каталогов) в архив может приводить к быстрому выжиранию ресурсов вплоть до подвисания системы, требующему хард ресет.
