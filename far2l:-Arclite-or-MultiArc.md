@@ -11,7 +11,7 @@ Arclite добавлен в far2l, начиная с сборки [3b60489](http
 * F9 → Options → Plugins configuration (Alt+Shift+F9) → Выбрать ArcLite → Поставить галочку `[x] Enable Arclite plugin`
 * или в ~/.config/far2l/plugins/arclite/arclite.ini прописать `plugin_enabled=1`.
 
-<sub>_Нюанс_: рекомендуется значение `[?] опции Opt.PluginConfirm.OpenFilePlugin` (из диалога F9 → Options → "Plugins manager settings"), тогда плагины обрабатываются внутри far2l по алфавиту, соответственно Arclite гарантированно получает управление первым, а что он не умеет, то это дойдёт далее стандартным образом в MultiArc.</sub>
+<sub>_Нюанс_: рекомендуется значение `[?]` опции `File processing (OpenFilePlugin)` (из диалога F9 → Options → "Plugins manager settings"), тогда плагины обрабатываются внутри far2l по алфавиту, соответственно Arclite гарантированно получает управление первым, а что он не умеет, то это дойдёт далее стандартным образом в MultiArc.</sub>
 
 ## Что такое Arclite
 Arclite — ещё один **плагин для работы с архивами**; альтернатива MultiArc (есть функции, которые поддерживает только MultiArc, и наоборот) с продвинутой обработкой некоторых форматов архивов (7z, zip, tar, ...):
@@ -29,6 +29,8 @@ Arclite — ещё один **плагин для работы с архивам
 * В F9 → Options → Plugins configuration (Alt+Shift+F9) → ArcLite → 7z library info версии используемых динамических библиотек показываются как 0.0.0.0
     - объяснение: это признак работы с старой `7z.so` из p7zip.
 * Не работает эскалация привелегий
-    - решение: следите за [#2812](https://github.com/elfmz/far2l/issues/2812)
+    - решение1: не забывайте при распаковке вставлять нужные галочки <img width="291" height="155" alt="изображение" src="https://github.com/user-attachments/assets/91a6dc8d-87e4-4ce5-b379-93ad06f5f7c2" />
+    - решение2: следите за [#2812](https://github.com/elfmz/far2l/issues/2812)
 * ⚠️⛔️ При компиляции arclite с включенной 
 [<img width="16" height="13" alt="image" src="https://github.com/user-attachments/assets/6eba92cb-a566-4b7c-b925-c59d72e3a0c4" /> LTO-оптимизацией](https://en.wikipedia.org/wiki/Interprocedural_optimization) `-DCMAKE_CXX_FLAGS="-flto=auto -ffat-lto-objects"` упаковка файлов (не каталогов) в архив может приводить к быстрому выжиранию ресурсов вплоть до подвисания системы, требующему хард ресет.
+    - решение: следите за [#2814](https://github.com/elfmz/far2l/issues/2814)
