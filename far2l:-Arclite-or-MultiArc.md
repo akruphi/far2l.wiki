@@ -24,7 +24,7 @@ Arclite — ещё один **плагин для работы с архивам
 * запакованные с паролем (в том числе с **зашифрованным оглавлением**) архивы понимает и обрабатывает.
 
 ## Известные особенности и их решения:
-* В настройках F9 → Options → Plugins configuration (Alt+Shift+F9) → Выбрать ArcLite обратите внимание на галочку `[x] Use own panel view mode` - возможно Вам комфортнее её снять, чтобы наследовать режимы панелей.
+* В настройках F9 → Options → Plugins configuration (Alt+Shift+F9) → ArcLite обратите внимание на галочку `[x] Use own panel view mode` — возможно Вам комфортнее её снять, чтобы наследовать режимы панелей.
 * При упаковке в **tar** ошибка <img width="250" height="77" alt="изображение" src="https://github.com/user-attachments/assets/a395b131-3e7c-4810-ac99-797d03a66179" />
     - решение: такое возникает при работе с старой `7z.so` из p7zip — попробуйте выбрать **Method** — **Default**.
 * В F9 → Options → Plugins configuration (Alt+Shift+F9) → ArcLite → **7z library info** версии используемых динамических библиотек показываются как 0.0.0.0:
