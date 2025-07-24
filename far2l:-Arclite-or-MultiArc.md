@@ -36,5 +36,5 @@ Arclite — ещё один **плагин для работы с архивам
 * Не работает **эскалация привелегий** <img width="278" height="83" alt="изображение" src="https://github.com/user-attachments/assets/893d1990-f183-48d0-b36d-10d104e6c3a5" />
     - решение: следите за [#2812](https://github.com/elfmz/far2l/issues/2812)
 * ⚠️⛔️ При сборке arclite с включенной 
-[<img width="16" height="13" alt="image" src="https://github.com/user-attachments/assets/6eba92cb-a566-4b7c-b925-c59d72e3a0c4" /> LTO-оптимизацией](https://en.wikipedia.org/wiki/Interprocedural_optimization) `-DCMAKE_CXX_FLAGS="-flto=auto -ffat-lto-objects"` <sub>(так собирается в [ppa](../#ppa) и в некоторых дистрибутивах)</sub> упаковка файлов (не каталогов) в архив может приводить к быстрому выжиранию ресурсов вплоть до **подвисания системы**, требующему **хард ресет**:
+[<img width="16" height="13" alt="image" src="https://github.com/user-attachments/assets/6eba92cb-a566-4b7c-b925-c59d72e3a0c4" /> LTO-оптимизацией](https://en.wikipedia.org/wiki/Interprocedural_optimization) `-DCMAKE_CXX_FLAGS="-flto=auto -ffat-lto-objects"` <sub>(так собирается в [ppa](./#ppa) и в некоторых дистрибутивах)</sub> упаковка файлов (не каталогов) в архив может приводить к быстрому выжиранию ресурсов вплоть до **подвисания системы**, требующему **хард ресет**:
     - решение: следите за [#2814](https://github.com/elfmz/far2l/issues/2814)
