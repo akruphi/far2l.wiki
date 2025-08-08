@@ -33,7 +33,7 @@
 # Источники far2l
 * **far2l** — основной проект от elfmz: https://github.com/elfmz/far2l
 
-    <sub>Перечисленные далее пакеты и сборки бинарников собирают энтузиасты или майнтейнеры официальных репозитариев, беря версию из проекта от elfmz и иногда немного подкручивая настройки и комплектацию.</sub>
+    <sub>Перечисленные далее пакеты и сборки бинарников собирают энтузиасты или майнтейнеры официальных репозиториев, беря версию из проекта от elfmz и иногда немного подкручивая настройки и комплектацию.</sub>
 
     + <a name="PPA"></a>**PPA** (deb-пакеты для **семейства Ubuntu** и совместимых дистрибутивов **Linux Mint**, _обновляется регулярно, обычно в течении суток после обновления у elfmz в ветке master_): https://launchpad.net/~far2l-team/+archive/ubuntu/ppa
 
@@ -85,12 +85,13 @@
         | ---: | --- | --- |
         | **GUI** (**WX**) | `sudo apt install far2l-wx`<br><sup>(начиная с _far2l 2.6.4_)</sup> | `sudo apt install far2l-wx`<br><sup>(начиная с _plucky 25.04_)</sup> |
         | **TTY\|Xi** | `sudo apt install far2l` | `sudo apt install far2l`<br><sup>(начиная с _mantic 23.10_)</sup> |
-        | **TTY**<br><sub>(без автоматической<br>установки зависимостей,<br>используемых<br>TTY\|X и Netrocks)</sub> | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная с _far2l 2.6.5~ds-3_)</sup> | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная _questing 25.10_)</sup> |
+        | **TTY**<br><sub>(без автоматической<br>установки зависимостей,<br>используемых<br>TTY\|X и Netrocks)</sub> | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная с _far2l 2.6.5~ds-3_)</sup> | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная с _questing 25.10_)</sup> |
         | | <sup> https://packages.debian.org/search?keywords=far2l <br> http://ftp.debian.org/debian/pool/main/f/far2l <br> https://tracker.debian.org/pkg/far2l <br> https://buildd.debian.org/status/package.php?p=far2l </sup> | <sup> https://packages.ubuntu.com/search?keywords=far2l <br> http://ftp.ubuntu.com/ubuntu/pool/universe/f/far2l/ <br> https://launchpad.net/ubuntu/+source/far2l </sup> |
 
-       <sub>Начиная с **far2l 2.6.4** Debian/Ubuntu пакеты собираются с **python** подплагинами.</sub>
+        - <sub>Начиная с **far2l 2.6.4** Debian/Ubuntu пакеты собираются с **python** подплагинами.</sub>
+        - <sub>В Debian / Ubuntu версия пакета, попавшая в дистрибутив, **фиксируется** и получает только обновления безопасности/исправления существенных багов. Однако в старых дистрибутивах через **backports** возможно получение версий пакета соответствующих свежему дистрибутиву — подключение **backports**: [Debian Backports](https://backports.debian.org/Instructions/) и [Ubuntu Backports](https://help.ubuntu.com/community/UbuntuBackports).</sub>
 
-    + Список дистрибутивов куда попал far2l (_к сожалению, много устаревших необновляемых версий_): https://repology.org/project/far2l/versions
+    + **Список дистрибутивов куда попал far2l**: https://repology.org/project/far2l/versions
 
     + Сборки и инструкции по сборке для разных ОС и дистров: https://github.com/elfmz/far2l/issues/647
 
