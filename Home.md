@@ -77,7 +77,9 @@
         - по умолчанию хранит настройки где и [обычная](#config) в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
         - нюансы сборок **Portable** [см. ниже](#portables_nuance)
-        - нюанс сборок **AppImage**: _не работает эскалация привилегий_<sub>, т.к. вызов `sudo` невозможен из-за ограничений FUSE, см. https://github.com/AppImageCrafters/AppRun/issues/64#issuecomment-2091079799 </sub>
+        - нюанс сборок **AppImage**: _не работает эскалация привилегий_<sub>, т.к. вызов `sudo` невозможен из-за ограничений FUSE, см. https://github.com/AppImageCrafters/AppRun/issues/64#issuecomment-2091079799 </sub>.
+        - **AppImage** и портативный **far2l...-glibc.run** содержат внутри себя и [arclite](./far2l:-Arclite-or-MultiArc) и свежий собранный **7z.so**, остальные портативные не содержат плагина **arclite**.
+
 
     + <a name="debian"></a>**Debian**/**Ubuntu** официальные репозитории
 
@@ -1329,8 +1331,8 @@ prompt to activate that backgrounded FAR2L instance.
 
 * Все выкладываемые в настоящий момент на https://github.com/spvkgn/far2l-portable/releases и https://github.com/spvkgn/far2m-portable/releases сборки собраны:
     - **Portable** (_with TTY X/Xi backend_) — на основе **TTY|Xi** под соответствующую платформу (aarch64, amd64, i386); в сборках опции «одиночное нажатие ESC», «поддержка OSC 52» и «автосохранение настроек» включены по умолчанию.
-    - **AppImage** (_with wx-GUI and some extra plugins_) — на основе **GUI** — _не работает эскалация привилегий_<sub>, т.к. вызов `sudo` невозможен из-за ограничений FUSE, см. https://github.com/AppImageCrafters/AppRun/issues/64#issuecomment-2091079799 </sub>
-
+    - **AppImage** (_with wx-GUI and some extra plugins_) — на основе **GUI** — _не работает эскалация привилегий_<sub>, т.к. вызов `sudo` невозможен из-за ограничений FUSE, см. https://github.com/AppImageCrafters/AppRun/issues/64#issuecomment-2091079799 </sub>.
+    - **AppImage** и портативный **far2l...-glibc.run** содержат внутри себя и [arclite](./far2l:-Arclite-or-MultiArc) и свежий собранный **7z.so**, остальные портативные не содержат плагина **arclite**.
 
 * Portable-сборка является файлом с именем `far2l_<что-то-там>.run`, который при запуске разворачивается в `/tmp` и затем стартует **корректно увязывая** относительные пути ко всем интегрированным в архив библиотекам
     - брать `<что-то-там>` соответствующий выводу в вашей системе команды `uname -m`, т.е. `far2l_$(uname -m).run.tar`. Например, `far2l_x86_64.run.tar`
