@@ -38,16 +38,20 @@ Arclite — ещё один **плагин для работы с архивам
     - решение: не забывайте при распаковке выставлять нужные галочки <img width="291" height="155" alt="изображение" src="https://github.com/user-attachments/assets/91a6dc8d-87e4-4ce5-b379-93ad06f5f7c2" />
 * в [портативной версии far2l](./#portables) arclite автоматически не подхватывает внешние библиотеки 7z.so из системы
     - объяснение: портативная версия собрана со своей libc, поэтому, если 7z.so из системы использует другой libc, то динамическая линковка с ним не сработает;
-    - решение: с 10.08.2025 **AppImage** и портативный **far2l...-glibc.run** содержат внутри себя и [arclite](./far2l:-Arclite-or-MultiArc) и свежий собранный **7z.so**, остальные портативные не содержат плагина **arclite**
+    - решение: с 10.08.2025 **AppImage** и портативный **far2l...-glibc.run** содержат внутри себя и **arclite** и свежий собранный **7z.so**, остальные портативные не содержат плагина **arclite**
 
 ## Известные проблемы Arclite
 _В настоящий момент нет известных серьёзных проблем arclite_
 
-## Решенные проблемы Arclite
+<details>
+<summary>Решенные проблемы Arclite <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
 * Не работает **эскалация привелегий** <img width="278" height="83" alt="изображение" src="https://github.com/user-attachments/assets/893d1990-f183-48d0-b36d-10d104e6c3a5" />
     - решение: следите за [#2812](https://github.com/elfmz/far2l/issues/2812)
 
 * ⚠️⛔️ При сборке arclite с включенной
 [<img width="16" height="13" alt="image" src="https://github.com/user-attachments/assets/6eba92cb-a566-4b7c-b925-c59d72e3a0c4" /> LTO-оптимизацией](https://en.wikipedia.org/wiki/Interprocedural_optimization) `-DCMAKE_CXX_FLAGS="-flto=auto -ffat-lto-objects"` <sub>(так собирается в [ppa](./#ppa) и в некоторых дистрибутивах)</sub> упаковка файлов (не каталогов) в архив может приводить к быстрому выжиранию ресурсов вплоть до **подвисания системы**, требующему **хард ресет**:
     - решение: следите за [#2814](https://github.com/elfmz/far2l/issues/2814)
+
+</details>
 
