@@ -83,7 +83,7 @@
 
     + <a name="debian"></a>**Debian**/**Ubuntu** официальные репозитории
 
-        | сборка<br>far2l | **Debian**<br><sup>(_sid-unstable / 13 trixie-testing / 12 bookworm-backports_)</sup> | <a name="ubuntu"></a> **Ubuntu**<br><sup>(на основе пакета из Debian)</sup> |
+        | сборка<br>far2l | **Debian**<br><sup>(_sid (unstable) / 14 forky (testing) / 13 trixie (stable) / 12 bookworm-backports_)</sup> | <a name="ubuntu"></a> **Ubuntu**<br><sup>(на основе пакета из Debian)</sup> |
         | ---: | --- | --- |
         | **GUI** (**WX**) | `sudo apt install far2l-wx`<br><sup>(начиная с _far2l 2.6.4_)</sup> | `sudo apt install far2l-wx`<br><sup>(начиная с _plucky 25.04_)</sup> |
         | **TTY\|Xi** | `sudo apt install far2l` | `sudo apt install far2l`<br><sup>(начиная с _mantic 23.10_)</sup> |
