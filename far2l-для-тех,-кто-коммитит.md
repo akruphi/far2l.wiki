@@ -137,6 +137,17 @@ cmake -DwxWidgets_CONFIG_EXECUTABLE=/home/unxed/far2l/wx/wxWidgets/gtk-build/wx-
 <a name="gdb"></a>
 # Про отладочную информацию через **gdb**
 
+* В случае зависаний far2l:
+    - запустить far2l под `gdb` и когда зависнет посмотреть
+        ```
+        thread apply all bt
+        ```
+    - либо подключиться к зависшему процессу
+        ```
+        gdb -p $(pgrep far2l) -batch -ex 'thread apply all bt' -ex detach
+        ```
+
+
 * https://github.com/elfmz/far2l/issues/856#issuecomment-742854104
     > * запустите графический вариант под дебаггером: `gdb far2l` и далее
     >     * `run`
