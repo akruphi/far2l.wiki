@@ -543,10 +543,24 @@ prompt to activate that backgrounded FAR2L instance.
 
     - <sub>про причины таких ограничений Wayland: ![image](https://github.com/user-attachments/assets/e07e773b-1843-40b8-8c57-7f03d64aa006) https://t.me/far2l_ru/13852, https://t.me/far2l_ru/13853 и далее.</sub>
 
+* <a name="clipboard_wsl"></a>Проблема с **буфером обмена под WSL**:
+    - после отключения замусоривание **$PATH** в `/etc/wsl.conf` через
+        ```
+        [interop]
+        appendWindowsPath=false
+        ```
+        буфер обмена в far2l и far2m перестает работать (и копирование в буфер, и вставка из буфера)
+    - решение — добавить в `/home/user/.profile`:
+        ```
+        export PATH="$PATH:/mnt/c/Windows/system32"
+        ```
+    - Источник: https://github.com/elfmz/far2l/issues/1658#issuecomment-3279302313
+
 * <a name="clipboard_workaround"></a>Костыль решения **проблем с буфером обмена** (использования внешних консольных утилит для работы с буфером обмена) — решение, если встроенные средства почему-то не получают доступ к буферу обмена (замечено в не X11-средах: wayland и wslg):
     - `~/.config/far2l/clipboard` — bash-скрипт (должен иметь права выполнения chmod +x) для работы с буфером обмена, если встроенные средства почему-то не получают доступ (также можно указывать разово на произвольный файл скрипта через аргумент командной строки `--clipboard`)
     - Подробнее: https://github.com/elfmz/far2l/issues/1658#issuecomment-1546638648 и [commit от 13.05.23](https://github.com/elfmz/far2l/commit/f87b91e3d8326ce4970de9b8238c69c6d8d2850b)
     - Варианты скриптов для не X11 сред: https://github.com/elfmz/far2l/issues/1520
+
 
 * <a name="shell"></a>Внутренняя командная строка far2l полноценно работает только через **bash**:
     - Можно сменить оболочку через **F9⇒Параметры⇒Настройки командной строки⇒Использовать шелл**, но тогда командная строка будет работать с значительными ограничениями/ошибками, особенно с собственными командами оболочки, см. https://github.com/elfmz/far2l/issues/1264#issuecomment-1045334082
