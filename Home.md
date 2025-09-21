@@ -157,10 +157,12 @@
     + **editcase** (Change Case / Регистр): _плагин редактора_
     + **editorcomp** (Editor Autocomplete / Автодополнение редактора): _плагин редактора_
     + **filecase** (Case conversion / Преобразование регистра): _плагин панелей_
+    + **hexitor** (Hex editor / Шестнадцатеричный редактор): _плагин панелей, редактора, просмоторщика_ <sub>(добавлен 21.09.2025)</sub>
     + **incsrch** (Incremental Search / Быстрый поиск): _плагин редактора_
     + **inside** (Inside - внутрь ELF файлов и документов по Ctrl+PgDown): _плагин панелей_
     + **multiarc** (Archive support / Работа с архивами): _плагин панелей_
     + **NetRocks** (NetRocks - SFTP/SCP/SHELL/NFS/SMB/WebDAV connectivity): _плагин панелей_
+    + **OpenWith** (OpenWith): _плагин панелей_ <sub>(добавлен 21.09.2025)</sub>
     + **SimpleIndent** (отступ по Tab/Shift-Tab выделенного блока в редактора): _плагин редактора_
     + **tmppanel** (Temporary panel / Временная панель): _плагин панелей_
 
