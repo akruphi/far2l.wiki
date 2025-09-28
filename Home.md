@@ -54,8 +54,8 @@
                 sudo apt install software-properties-common # нужно, если не установлен add-apt-repository
                 sudo add-apt-repository ppa:far2l-team/ppa
                 #sudo apt install far2l-gui  # (!) если нужны бекенды чистый+GUI
-                #sudo apt install far2l-ttyx # (!) если нужны бекенды чистый+TTY|Xi
-                #sudo apt install far2l      # (!) если нужен только чистый бекенд
+                #sudo apt install --no-install-recommends far2l-ttyx # (!) если нужны бекенды чистый+TTY|Xi
+                #sudo apt install --no-install-recommends far2l      # (!) если нужен только чистый бекенд
                 ```
 
             - Отключение PPA и **возвращение к бинарникам их родного репозитория** [Ubuntu](#ubuntu)
