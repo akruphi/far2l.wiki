@@ -126,6 +126,10 @@
 
         Про wxString: https://docs.wxwidgets.org/3.0/classwx_string.html#string_vararg
 
+<a name="damper"></a>
+# Отладочный вывод через DUMPER
+См. [elfmz/far2l/DUMPER.md](https://github.com/elfmz/far2l/blob/master/DUMPER.md)
+
 <a name="custom_wx"></a>
 # Сборка с кастомными wx
 
