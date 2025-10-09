@@ -20,3 +20,4 @@ https://deejayy.github.io/far-color-configurator/
 * темная тема от VVakko: https://github.com/elfmz/far2l/discussions/2927
 * темная тема от sclea: https://github.com/sclea/far2l-starry-dark-theme
 * темная тема от P@V: https://t.me/far2l_ru/35251
+* тема от tempergate: https://github.com/elfmz/far2l/discussions/2974
