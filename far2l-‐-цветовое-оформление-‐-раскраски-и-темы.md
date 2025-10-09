@@ -18,3 +18,4 @@ https://deejayy.github.io/far-color-configurator/
 # Известные схемы
 * темная тема от unxed: https://github.com/unxed/far2ltricks/tree/main/themes
 * темная тема от VVakko: https://github.com/elfmz/far2l/discussions/2927
+* темная тема от sclea: https://github.com/sclea/far2l-starry-dark-theme
