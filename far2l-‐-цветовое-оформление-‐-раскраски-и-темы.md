@@ -1,0 +1,20 @@
+# Переключение цветового оформления  — раскраски и темы
+
+В настоящий момент в far2l нет тем и соответственно возможности быстро переключать цветовое оформление.
+
+Настроенные цвета и раскраски можно передавать, используя сохраненные в файлах из профиля пользователя <sub>(расположены в `~/.config/far2l/` или `$XDG_CONFIG_HOME/far2l/`)</sub>:
+* `palette.ini` — цветовая палитра консоли фара 16-32 цвета
+* `settings/farcolors.ini` — цвета интерфейса (цвета окон, панелей, файлов на панелях до применения раскраски) <sub>[настраиваются через **F9**⇒Параметры⇒Цвета]</sub>
+* `settings/colors.ini` — раскраска файлов и групп сортировки и временные цвета из диалога цветов <sub>[настраиваются через **F9**⇒Параметры⇒Раскраска файлов и группы сортировки]</sub>
+* `plugins/colorer/*` — настройки плагина FarColorer <sub>[настраиваются в редакторе: **F11**⇒FarColorer⇒Настройка⇒"Цветовой стиль"]</sub>
+
+# Импорт цветовых схем из windows far
+* из windows far2: https://github.com/unxed/far2ltricks/blob/main/misc/far2l_import.pl
+* из windows far3: https://github.com/elfmz/far2l/discussions/2927
+
+# Online подбор раскрасок под windows far3
+https://deejayy.github.io/far-color-configurator/
+
+# Известные схемы
+* темная тема от unxed: https://github.com/unxed/far2ltricks/tree/main/themes
+* темная тема от VVakko: https://github.com/elfmz/far2l/discussions/2927
