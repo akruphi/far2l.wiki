@@ -27,7 +27,7 @@
 
   </details>
 
-- https://www.opennet.ru/opennews/art.shtml?num=56492 (см. коммент elfmz от `16:20, 19/01/2022`)
+- https://opennet.ru/56492/#261 (см. коммент elfmz от `16:20, 19/01/2022`)
 - https://habr.com/ru/users/elfmz/comments/
 - https://github.com/elfmz/far2l/discussions/1063
 - https://github.com/elfmz/far2l/issues/1248#issuecomment-1039240046
