@@ -612,19 +612,20 @@ prompt to activate that backgrounded FAR2L instance.
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а; [про артефакты и опечатки](https://github.com/elfmz/far2l/discussions/1249)).
 
 * Серия (еже/полу)годовых обзоров достижений far2l от [unxed](https://github.com/unxed):
+    - https://opennet.ru/64120/
     - https://habr.com/ru/articles/951256/
     - https://habr.com/ru/articles/903796/
-    - https://www.opennet.ru/opennews/art.shtml?num=62386
+    - https://opennet.ru/62386/
     - https://habr.com/ru/articles/845998/
     - https://habr.com/ru/articles/768328/
     - https://habr.com/ru/articles/724118/
     - https://habr.com/ru/articles/698450/
     - https://habr.com/ru/articles/645475/
-    - https://www.opennet.ru/opennews/art.shtml?num=56492
+    - https://opennet.ru/56492/
     - https://habr.com/ru/articles/593451/
     - https://habr.com/ru/articles/524370/
-    - https://www.opennet.ru/opennews/art.shtml?num=49454
-    - https://www.opennet.ru/opennews/art.shtml?num=44975
+    - https://opennet.ru/49454/
+    - https://opennet.ru/44975/
 
 * **Запуск из консоли**:
     - `far2l` — если установлен far2l-gui, то даже при запуске из эмулятора-терминала в графической среде запустится wx-версия;
