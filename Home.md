@@ -117,6 +117,7 @@
         - <sub>`far2l-wxgtk` - добавление графического фронт-энда</sub>
         - <sub>плагины нетрокса, россыпью: `far2l-plugins-netrocks-ftp`, `far2l-plugins-netrocks-nfs`, `far2l-plugins-netrocks-sftp`, `far2l-plugins-netrocks-shell`, `far2l-plugins-netrocks-smb`, `far2l-plugins-netrocks-webdav`, `far2l-plugins-netrocks-aws-s3`</sub>
         - <sub>`far2l-plugins-arclite`</sub>
+        - <sub>`far2l-plugins-imageview`</sub>
         - <sub>`far2l-plugins-python` - пайтон, кому надо, без virtualenv - пользуется системным</sub>
         - <sub>дополнительные плагины не из far2l, написанные отдельно: `far2l-plugins-editwrap`, `far2l-plugins-jumpword`, `far2l-plugins-netcfg`, `far2l-plugins-processes`, `far2l-plugins-sqlite`</sub>
         - <sub>Мета-пакеты для тех, кому удобно поставить одной командой все и сразу:</sub>
@@ -158,6 +159,7 @@
     + **editorcomp** (Editor Autocomplete / Автодополнение редактора): _плагин редактора_
     + **filecase** (Case conversion / Преобразование регистра): _плагин панелей_
     + **hexitor** (Hex editor / Шестнадцатеричный редактор): _плагин панелей, редактора, просмоторщика_ <sub>(добавлен 21.09.2025)</sub>
+    + **ImageViewer** (Image Viewer): _плагин панелей_ <sub>(добавлен 08.11.2025 - пока _черновой_, активно дорабатывается)</sub>
     + **incsrch** (Incremental Search / Быстрый поиск): _плагин редактора_
     + **inside** (Inside - внутрь ELF файлов и документов по Ctrl+PgDown): _плагин панелей_
     + **multiarc** (Archive support / Работа с архивами): _плагин панелей_
