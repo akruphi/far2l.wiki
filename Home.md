@@ -206,7 +206,7 @@
 * <a name="encyclopedia"></a>**far 2 encyclopedia** (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
     + CHM: https://github.com/elfmz/far2l/issues/1135
     + Оригинальный CHM лежит внутри MSI-пакетов far2.x86.msi/far2.x64.msi, которые можно скачать из https://farmanager.com/history.php (две самые последние ссылки)
-    + Online (раздел по макросам _по far3, часть информации не совместима с far2l_): https://api.farmanager.com/ru/macro/
+    + Online (раздел по макросам _по древнему far3, часть информации не совместима с far2l_): https://api.farmanager.com/ru/macro/
         - области действия макросов: https://api.farmanager.com/ru/macro/about/macroarea.html
     + Online (раздел по языку разметки помощи): https://api.farmanager.com/ru/language/
 
@@ -976,6 +976,7 @@ prompt to activate that backgrounded FAR2L instance.
         <sub>В far2m поиск/замену на нескольких строках умеет lua-плагин **LF Search**.</sub>
 
 * <a name="key_macros"></a>**Разные макросы и кастомизации** (клавиатурные макросы дописывать в файл `~/.config/far2l/settings/key_macros.ini`, затем закрыть и открыть far2l):
+    - (!) _Оригинальную инструкцию про макроязык far2 см. в [far 2 encyclopedia](#encyclopedia)_
     - костыль по вызову внешних программ сравнения выбранных на панелях файлов (спасибо [bigvax](https://github.com/bigvax)): https://github.com/elfmz/far2l/issues/1042#issuecomment-983533025
     - костыль подсветки как выполняемых только с атрибутом X (по умолчанию также по списку расширений): https://github.com/elfmz/far2l/issues/1377#issuecomment-1304708792
     - альтернативный режим панели файлов (спасибо [bigvax](https://github.com/bigvax)): https://github.com/elfmz/far2l/discussions/1300
