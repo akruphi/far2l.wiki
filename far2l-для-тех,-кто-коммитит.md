@@ -18,7 +18,7 @@
 * <a name="encyclopedia"></a> **far 2 encyclopedia** (от виндовой версии, но много полезного, например, там про макро язык, разметку языка помощи и т.п.):
     + CHM: https://github.com/elfmz/far2l/issues/1135
     + Оригинальный CHM лежит внутри MSI-пакетов far2.x86.msi/far2.x64.msi, которые можно скачать из https://farmanager.com/history.php (две самые последние ссылки)
-    + Online (раздел по макросам _по древнему far3, часть информации не совместима с far2l_): https://api.farmanager.com/ru/macro/
+    + Online (раздел по макросам _из раннего far3, часть информации не совместима с far2l_): https://api.farmanager.com/ru/macro/
         - области действия макросов: https://api.farmanager.com/ru/macro/about/macroarea.html
     + Online (раздел по языку разметки помощи): https://api.farmanager.com/ru/language/
 
