@@ -985,33 +985,33 @@ prompt to activate that backgrounded FAR2L instance.
 
     - макросы для работы с выделением и для навигации по папкам от [michel-nk](https://github.com/michel-nk): https://github.com/elfmz/far2l/discussions/2266
 
-    - Lynx-like motion:
+    - Lynx-like motion <sub>(использованы функции из https://api.farmanager.com/ru/macro/macrocmd/prop_func/panels.html и дублирование макросов для обычных стрелок и NumPad-ных)</sub>:
         ```ini
         [KeyMacros/Shell/Left]
         Description=Lynx-like motion: left (from .. to parent)
         DisableOutput=0x1
         EmptyCommandLine=0x1
-        Sequence=$If (APanel.Current=="..") CtrlPgUp $End
+        Sequence=$If (APanel.Current=="..") CtrlPgUp $Else Left $End
 
         [KeyMacros/Shell/Num4]
-        Description=Lynx-like motion: left (from .. to parent)
+        Description=Lynx-like motion: numpad-left (from .. to parent)
         DisableOutput=0x1
         EmptyCommandLine=0x1
-        Sequence=$If (APanel.Current=="..") CtrlPgUp $End
+        Sequence=$If (APanel.Current=="..") CtrlPgUp $Else Num4 $End
 
         [KeyMacros/Shell/Right]
         Description=Lynx-like motion: right (inside directory)
         DisableOutput=0x1
         EmptyCommandLine=0x1
-        Sequence=$If (APanel.Folder) CtrlPgDn $End
+        Sequence=$If (APanel.Folder) CtrlPgDn $Else Right $End
 
         [KeyMacros/Shell/Num6]
-        Description=Lynx-like motion: right (inside directory)
+        Description=Lynx-like motion: numpad-right (inside directory)
         DisableOutput=0x1
         EmptyCommandLine=0x1
-        Sequence=$If (APanel.Folder) CtrlPgDn $End
+        Sequence=$If (APanel.Folder) CtrlPgDn $Else Num6 $End
         ```
-
+        
     - <a name="key_macros4keyboards"></a>клавиатурные макросы **для урезанных клавиатур** (без **Grey NumPad** и, например, в MacBookPro 13" клавиатура не имеет **Ins** и т.п.)
         - https://github.com/corporateshark/far2l-macros/issues/6
 
