@@ -1003,13 +1003,13 @@ prompt to activate that backgrounded FAR2L instance.
         Description=Lynx-like motion: right (inside directory)
         DisableOutput=0x1
         EmptyCommandLine=0x1
-        Sequence=$If (APanel.Folder & APanel.Current!="..") CtrlPgDn $Else Right $End
+        Sequence=$If (APanel.Folder && APanel.Current!="..") CtrlPgDn $Else Right $End
 
         [KeyMacros/Shell/Num6]
         Description=Lynx-like motion: numpad-right (inside directory)
         DisableOutput=0x1
         EmptyCommandLine=0x1
-        Sequence=$If (APanel.Folder & APanel.Current!="..") CtrlPgDn $Else Num6 $End
+        Sequence=$If (APanel.Folder && APanel.Current!="..") CtrlPgDn $Else Num6 $End
         ```
         
     - <a name="key_macros4keyboards"></a>клавиатурные макросы **для урезанных клавиатур** (без **Grey NumPad** и, например, в MacBookPro 13" клавиатура не имеет **Ins** и т.п.)
