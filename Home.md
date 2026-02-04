@@ -615,6 +615,7 @@ prompt to activate that backgrounded FAR2L instance.
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а; [про артефакты и опечатки](https://github.com/elfmz/far2l/discussions/1249)).
 
 * Серия (еже/полу)годовых обзоров достижений far2l от [unxed](https://github.com/unxed):
+    - https://habr.com/ru/articles/992736/
     - https://opennet.ru/64120/
     - https://habr.com/ru/articles/951256/
     - https://habr.com/ru/articles/903796/
