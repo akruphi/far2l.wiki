@@ -1387,7 +1387,7 @@ prompt to activate that backgrounded FAR2L instance.
 # <a name="portables_nuance"></a>Особенности работы с portable-сборками
 
 * Все выкладываемые в настоящий момент на https://github.com/spvkgn/far2l-portable/releases и https://github.com/spvkgn/far2m-portable/releases сборки собраны:
-    - **Portable** (_with TTY X/Xi backend_) — на основе **TTY|Xi** под соответствующую платформу (aarch64, amd64, i386); в сборках опции «одиночное нажатие ESC», «поддержка OSC 52» и «автосохранение настроек» включены по умолчанию.
+    - **Portable** (_with TTY X/Xi backend_) — на основе **TTY|Xi** под соответствующую платформу (aarch64, amd64, i386); в сборках опции «одиночное нажатие ESC», «поддержка OSC 52» и «автосохранение настроек» включены по умолчанию <sub>(**far2l....run** — собраны, используя musl; **far2l...-glibc.run** — собран, используя glibc).</sub>
     - **AppImage** (_with wx-GUI and some extra plugins_) — на основе **GUI** — _не работает эскалация привилегий_<sub>, т.к. вызов `sudo` невозможен из-за ограничений FUSE, см. https://github.com/AppImageCrafters/AppRun/issues/64#issuecomment-2091079799 </sub>.
     - **AppImage** и портативный **far2l...-glibc.run** содержат внутри себя и [arclite](./far2l:-Arclite-or-MultiArc) и свежий собранный **7z.so**, остальные портативные не содержат плагина **arclite**.
 
