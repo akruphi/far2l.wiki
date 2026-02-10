@@ -687,7 +687,7 @@ prompt to activate that backgrounded FAR2L instance.
         - про `cp` подробнее [ниже](#cp)
         - про `plugins/NetRocks/sites.cfg` см.: https://github.com/elfmz/far2l/issues/874#issuecomment-758384645
         - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
-        - про `plugins/colorer`: <sub>пользовательские файлы синтаксиса можно класть куда угодно, главное **путь к ним указать в настройках плагина** (F9⇒Options⇒Plugins configuration / Alt+Shift+F9 ⇒ FarColorer ⇒ Users file of... или в соотв. поля файла `~/.config/far2l/plugins/colorer/config.ini`), см. также общую, не привязанную к Линукс инструкцию https://colorer.github.io/advanced/custom/ </sub>
+        - <a name="colorer_settings"></a>про `plugins/colorer`: <sub>пользовательские файлы синтаксиса можно класть куда угодно, главное **путь к ним указать в настройках плагина** (F9⇒Options⇒Plugins configuration / Alt+Shift+F9 ⇒ FarColorer ⇒ Custom... или в соотв. поля файла `~/.config/far2l/plugins/colorer/config.ini`), см. также общую, не привязанную к Линукс инструкцию https://colorer.github.io/advanced/custom/ </sub>
         - про `clipboard` подробности [выше](#clipboard_workaround)
         - про скрипты кастомизации:
             - <sub>`open.sh` — пользовательский скрипт для переопределения `EXEC_TERM=` — эмулятора терминала, используемого при **Shift-Enter** внутри `$FARHOME/open.sh`, если Вы хотите использовать отличный от системного из /etc/alternatives/x-terminal-emulator</sub>
@@ -885,6 +885,8 @@ prompt to activate that backgrounded FAR2L instance.
             ```
 
             </details>
+
+        <sup>См. также про [настройки colorer](#colorer_settings).</sup>
 
     - <a name="colorer_large_quick"></a> **Colorer** и **большие файлы**
         + для экономии ресурсов Colorer при открытии файла обрабатывает только **первые 6000 строк файла** (в отличии от версии под windows тут это пока не настраивается);
