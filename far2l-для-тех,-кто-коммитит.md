@@ -31,9 +31,29 @@
     + https://github.com/elfmz/far2l/pull/1864#issuecomment-1738077196
         > В новом коде (новые функции) переменные - snake_case, функции - CamelCase. Если изменение в старом коде - то лучше подстраиваться под то что есть. Старый код надо будет когда нибудь в светлом будущем автоматически переформатировать (clang-tidy как я понимаю это умеет). Но тут с отступами была целая эпопея, включавшая в себя кастомный clang-format, так что передеделывать имена переменных чета вообще боязно) Но придется..
 
-* Про исторически сложившиеся разные строковые типы (`FARString`, `std::wstring`, `TCHAR`,...) и их использование: https://github.com/elfmz/far2l/issues/802#issuecomment-1694758391
+* Про **строки** внутри far2l
 
-* String encoding functions in far2l code: https://github.com/elfmz/far2l/discussions/1063
+    + Про исторически сложившиеся разные строковые типы (`FARString`, `std::wstring`, `TCHAR`,...) и их использование: https://github.com/elfmz/far2l/issues/802#issuecomment-1694758391
+
+    + String encoding functions in far2l code: https://github.com/elfmz/far2l/discussions/1063
+
+    + Про строки и экономию памяти: https://github.com/elfmz/far2l/pull/1813#issuecomment-1694753821
+
+* Про far2l и **плагины**:
+
+    + внутри структуры `struct FarStandardFunctions` **новые функции** следует **добавлять в конец**
+        <sub> (совет от @shmuz https://github.com/elfmz/far2l/pull/2269#issuecomment-2204277534 ): </sub> 
+        > Если кто-то использует сторонние плагины в бинарном виде, они могут сломаться. Новые функции следует добавлять в конец, а не вставлять в середину.
+
+    + совет от @shmuz https://github.com/elfmz/far2l/pull/2907#issuecomment-3341995697
+
+* Про цикломатическую сложность ([wikipedia](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D0%BB%D0%BE%D0%B6%D0%BD%D0%BE%D1%81%D1%82%D1%8C)):
+
+    + <sub> https://github.com/elfmz/far2l/pull/2361#discussion_r1739910984 </sub>
+        > Есть еще такая штука - цикломатическая сложность. В некоторых местах она у фара достигает инфернальных значений, не стоит из плодить без необходимости..
+
+    +  <sub> https://github.com/elfmz/far2l/pull/3110#issuecomment-3575425167 </sub>
+
 
 <a name="printf_debug"></a>
 # Отладочные `fprintf` с выводом логов в терминал или в файл
