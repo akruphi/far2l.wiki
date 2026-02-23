@@ -891,7 +891,12 @@ prompt to activate that backgrounded FAR2L instance.
         <sup>См. также про [настройки colorer](#colorer_settings).</sup>
 
     - <a name="colorer_large_quick"></a> **Colorer** и **большие файлы**
-        + для экономии ресурсов Colorer при открытии файла обрабатывает только **первые 6000 строк файла** (в отличии от версии под windows тут это через диалоговое окно настроек Colorer не настраивается)
+        + для экономии ресурсов Colorer при открытии файла обрабатывает только **первые 6000 строк файла**
+            - возможна настройка через диалог **F9**⇒Options⇒Plugins configuration⇒FarColorer⇒[ Scheme settings ]:
+                - обязательно выбрать `Scheme other: default type`, чтобы применилось глобально <sub>(default — это фактически настроки по умолчанию, от него наследуются все остальные типы)</sub>
+                - изменить параметр `backparse`
+                  <img width="199" height="187" alt="изображение" src="https://github.com/user-attachments/assets/184af672-fddf-47c8-811a-c235a4e3bf91" />
+
             - <sub>возможна настройка через задание пользовательского `hrcsettings.xml` (скопировать из `$FARHOME/Plugins/colorer/plug/hrcsettings.xml`, например, в `~/.config/far2l/plugins/colorer` и прописать в настройках Colorer), в котором заменить число в строке `<param name="backparse" value="6000"`, см. https://colorer.github.io/advanced/hrcsettings/ </sub>
         + если в файле больше 6000 строк, то при переходе на них раскраска Colorer работает как бы в фоне - в рамках общего/одного потока far - и чтобы в far был отзывчивым, там идут прерывания (вроде ждем события от far2l c типом idle и на каждое такое событие разбирается условно 500 строк) - выглядит это медленным;
         + для принудительной раскраски всего большого файла из редактора в меню плагина Colorer F11⇒FarColorer⇒ **9 Update highlighting** / **9 Обновить раскраску**; при этом запускается разбор файла без прерываний на другие действия (**редактор подвисает**).
