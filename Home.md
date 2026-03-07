@@ -160,14 +160,16 @@
     + **edsort** (Sort rows / Сортировать строки): _плагин редактора_ <sub>(добавлен 12.11.2025)</sub>
     + **filecase** (Case conversion / Преобразование регистра): _плагин панелей_
     + **hexitor** (Hex editor / Шестнадцатеричный редактор): _плагин панелей, редактора, просмоторщика_ <sub>(добавлен 21.09.2025)</sub>
-    + **ImageViewer** (Image Viewer): _плагин панелей_ <sub>(добавлен 08.11.2025 - пока _черновой_, активно дорабатывается)</sub>
+    + **ImageViewer** (Image Viewer): _плагин панелей_ <sub>(добавлен 08.11.2025)</sub>
     + **incsrch** (Incremental Search / Быстрый поиск): _плагин редактора_
     + **inside** (Inside - внутрь ELF файлов и документов по Ctrl+PgDown): _плагин панелей_
+    + **memo** (Memo - см. [memo/README.md](https://github.com/elfmz/far2l/tree/master/memo/README.md)): _плагин панелей, просмоторщика, диалогов_ <sub>(добавлен 07.03.2026)</sub>
     + **multiarc** (Archive support / Работа с архивами): _плагин панелей_
-    + **NetRocks** (NetRocks - SFTP/SCP/SHELL/NFS/SMB/WebDAV connectivity): _плагин панелей_
+    + **NetRocks** (NetRocks - SFTP/SCP/SHELL/FTP/FTPS/SMB/NFS/WebDAV/AWS S3 connectivity, <sub>AWS S3 доступен, только если far2l собирался при установенном AWSSDK</sub>): _плагин панелей_
     + **OpenWith** (OpenWith): _плагин панелей_ <sub>(добавлен 21.09.2025)</sub>
     + **SimpleIndent** (отступ по Tab/Shift-Tab выделенного блока в редактора): _плагин редактора_
     + **tmppanel** (Temporary panel / Временная панель): _плагин панелей_
+    + **truncate** (Truncate File / Обрезать файл - <sub>удаляет концевые пробелы/табуляции в строках и пустые строки в конце файла</sub>): _плагин редактора_ <sub>(добавлен 31.01.2026)</sub>
 
 * <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & [#694](https://github.com/elfmz/far2l/issues/694) & [#982](https://github.com/elfmz/far2l/issues/982) & [#1261](https://github.com/elfmz/far2l/issues/1261)
     + _Python plugins **входят** в far2l от elfmz_, **по умолчанию отключены**; для использования far2l должен быть собран (в системе должны стоять пакеты `python3-dev`, `python3-cffi`):
@@ -269,7 +271,7 @@
 
 * <a name="termpaste"></a>Особенность **вставки** в **терминалах**:
     - Есть комбинация **вставки терминала** (терминал имитирует ввод с клавиатуры) и есть **вставка самого фара** (сам far2l делает paste). При этом комбинация вставки терминала в разных терминалах разная (и может перекрывать стандартные клавиши вставки far2l **Shift-Ins** или **Ctrl-V**).
-    - В версии без TTY|X или TTY|F (или без включенной поддержки `OSC 52` как в far2l, так и в терминале) вставка самого фара использует его **внутренний буфер** (т.к. far2l не получает доступ к системному буферу обмена), а вставка терминала — **системный буфер обмена**.
+    - В версии без TTY|X или TTY|F (или без включенной поддержки `OSC 52` как в far2l, так и в терминале) вставка самого фара использует его **внутренний буфер** (т.к. far2l не получает доступ к системному буферу обмена), а вставка терминала — **системный буфер обмена** (см. пояснения в [#3286](https://github.com/elfmz/far2l/issues/3286#issuecomment-4017143063)).
     - Ни гном, ни кде не хотят `OSC 52` целиком поддерживать из соображений безопасности: записать в клипборд — пожалуйста, а вот читать оттуда — ни-ни (см. в [#1110](https://github.com/elfmz/far2l/issues/1110#issuecomment-948434163)).
 
 
