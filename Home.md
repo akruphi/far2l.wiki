@@ -163,7 +163,7 @@
     + **ImageViewer** (Image Viewer): _плагин панелей_ <sub>(добавлен 08.11.2025)</sub>
     + **incsrch** (Incremental Search / Быстрый поиск): _плагин редактора_
     + **inside** (Inside - внутрь ELF файлов и документов по Ctrl+PgDown): _плагин панелей_
-    + **memo** (Memo - см. [memo/README.md](https://github.com/elfmz/far2l/tree/master/memo/README.md)): _плагин панелей, просмоторщика, диалогов_ <sub>(добавлен 07.03.2026)</sub>
+    + **memo** (Memo - см. [memo/README.md](https://github.com/elfmz/far2l/tree/master/memo/README.md)): _общий плагин панелей, просмоторщика, редактора, диалогов_ <sub>(добавлен 07.03.2026)</sub>
     + **multiarc** (Archive support / Работа с архивами): _плагин панелей_
     + **NetRocks** (NetRocks - SFTP/SCP/SHELL/FTP/FTPS/SMB/NFS/WebDAV/AWS S3 connectivity, <sub>AWS S3 доступен, только если far2l собирался при установенном AWSSDK</sub>): _плагин панелей_
     + **OpenWith** (OpenWith): _плагин панелей_ <sub>(добавлен 21.09.2025)</sub>
