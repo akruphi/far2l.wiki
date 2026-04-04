@@ -131,8 +131,8 @@
     + **Termux**: https://github.com/spvkgn/far2l-termux
         - про разные способы запуска far2l под Android см. в ![image](https://github.com/user-attachments/assets/e07e773b-1843-40b8-8c57-7f03d64aa006) https://t.me/far2l_ru/39960 и https://t.me/far2l_ru/39962
 
-    + **macOS** https://github.com/elfmz/far2l#osxmacos-binaries :
-        - `brew install --cask far2l`
+    + **macOS** https://github.com/elfmz/far2l#macos-binaries :
+        - `brew install --cask far2l` <sub>(см. https://formulae.brew.sh/cask/far2l )</sub>
         - готовые (_редко обновляется_) dmg: https://github.com/elfmz/far2l/releases
 
 
