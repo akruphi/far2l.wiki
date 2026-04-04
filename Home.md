@@ -768,42 +768,42 @@ prompt to activate that backgrounded FAR2L instance.
 
             ```ini
             [KeyMacros/Editor/AltL]
-            DisableOutput=0x1
+            DisableOutput=1
             Sequence=F11 F 1
             Description=Editor->FarColorer->List types
 
             [KeyMacros/Editor/Alt[]
-            DisableOutput=0x1
+            DisableOutput=1
             Sequence=F11 F 2
             Description=Editor->FarColorer->Match pair
 
             [KeyMacros/Editor/Alt]]
-            DisableOutput=0x1
+            DisableOutput=1
             Sequence=F11 F 3
             Description=Editor->FarColorer->Select block
 
             [KeyMacros/Editor/AltP]
-            DisableOutput=0x1
+            DisableOutput=1
             Sequence=F11 F 4
             Description=Editor->FarColorer->Select pair
 
             [KeyMacros/Editor/Alt;]
-            DisableOutput=0x1
+            DisableOutput=1
             Sequence=F11 F 5
             Description=Editor->FarColorer->Outliner list
 
             [KeyMacros/Editor/Alt']
-            DisableOutput=0x1
+            DisableOutput=1
             Sequence=F11 F 6
             Description=Editor->FarColorer->Errors list
 
             [KeyMacros/Editor/AltK]
-            DisableOutput=0x1
+            DisableOutput=1
             Sequence=F11 F 7
             Description=Editor->FarColorer->Select region
 
             [KeyMacros/Editor/AltO]
-            DisableOutput=0x1
+            DisableOutput=1
             Sequence=F11 F 8
             Description=Editor->FarColorer->Find Function
             ```
@@ -1003,26 +1003,26 @@ prompt to activate that backgrounded FAR2L instance.
         ```ini
         [KeyMacros/Shell/Left]
         Description=Lynx-like motion: left (from .. to parent)
-        DisableOutput=0x1
-        EmptyCommandLine=0x1
+        DisableOutput=1
+        EmptyCommandLine=1
         Sequence=$If (APanel.Visible && APanel.Current=="..") CtrlPgUp $Else Left $End
 
         [KeyMacros/Shell/Num4]
         Description=Lynx-like motion: numpad-left (from .. to parent)
-        DisableOutput=0x1
-        EmptyCommandLine=0x1
+        DisableOutput=1
+        EmptyCommandLine=1
         Sequence=$If (APanel.Visible && APanel.Current=="..") CtrlPgUp $Else Num4 $End
 
         [KeyMacros/Shell/Right]
         Description=Lynx-like motion: right (inside directory)
-        DisableOutput=0x1
-        EmptyCommandLine=0x1
+        DisableOutput=1
+        EmptyCommandLine=1
         Sequence=$If (APanel.Visible && APanel.Folder && APanel.Current!="..") CtrlPgDn $Else Right $End
 
         [KeyMacros/Shell/Num6]
         Description=Lynx-like motion: numpad-right (inside directory)
-        DisableOutput=0x1
-        EmptyCommandLine=0x1
+        DisableOutput=1
+        EmptyCommandLine=1
         Sequence=$If (APanel.Visible && APanel.Folder && APanel.Current!="..") CtrlPgDn $Else Num6 $End
         ```
         
@@ -1033,31 +1033,31 @@ prompt to activate that backgrounded FAR2L instance.
             ```ini
             [KeyMacros/Shell/Ctrl=]
             Description=Select group
-            DisableOutput=0x1
+            DisableOutput=1
             Sequence=Add
 
             [KeyMacros/Shell/Ctrl-]
             Description=Deselect group
-            DisableOutput=0x1
+            DisableOutput=1
             Sequence=Subtract
 
             [KeyMacros/Shell/CtrlShift8]
             Description=Invert selection
-            DisableOutput=0x1
+            DisableOutput=1
             Sequence=Multiply
             ```
         - в качестве **Ins** использовать **пробел** (только на панелях)
             ```ini
             [KeyMacros/Shell/Space]
-            DisableOutput=0x1
-            EmptyCommandLine=0x1
-            NoSendKeysToPlugins=0x1
+            DisableOutput=1
+            EmptyCommandLine=1
+            NoSendKeysToPlugins=1
             Sequence=Num0
             ```
         - в качестве **Ins** использовать **Ctrl-Shift-T** (везде, в том числе и в меню по **F2**)
             ```ini
             [KeyMacros/Common/CtrlShiftT]
-            DisableOutput=0x1
+            DisableOutput=1
             Sequence=Ins
             ```
 
@@ -1107,34 +1107,34 @@ prompt to activate that backgrounded FAR2L instance.
     - переход на неактивной панели не только в тот же каталог, но и позиционирование курсора на тот же файл, что и в исходной панели (в примере навешено на **Alt-]**)
         ```ini
         [KeyMacros/Shell/Alt]]
-        DisableOutput=0x1
+        DisableOutput=1
         Sequence=Tab Ctrl\ CtrlPgUp - Tab $If (((APanel.Bof && APanel.Root) || ! APanel.Bof) && PPanel.Visible) Panel.SetPath(1,PPanel.Path,APanel.Current) $Else $End
         ```
 
     - пример вызова плагина по имени (к сожалению GUID плагина добавлены только с far3)
         ```ini
         [KeyMacros/Shell/AltC]
-        DisableOutput=0x1
+        DisableOutput=1
         Sequence=F11 $If (Menu.Select("Advanced compare",3) || Menu.Select("Расширенное сравнение",3)) Enter $Else Esc MsgBox("Warning","Advanced compare plugin is not installed!",1) $End
         ```
 
     - поиск в панелях аналогично MC по нажатию **Ctrl-S**
         ```ini
         [KeyMacros/Shell/CtrlS]
-        DisableOutput=0x1
+        DisableOutput=1
         Sequence=Alt0 BS
         ```
 
     - XLAT переконвертация выделенного фрагмента или последнего слова по **Ctrl**+**Shift**+**X**
         ```ini
         [KeyMacros/Shell/CtrlShiftX]
-        DisableOutput=0x1
-        NotEmptyCommandLine=0x1
+        DisableOutput=1
+        NotEmptyCommandLine=1
         Sequence=$If (Selected) $XLat $Else CtrlShiftLeft $XLat CtrlRight $End
         Description=XLat selected text or last word
 
         [KeyMacros/Common/CtrlShiftX]
-        DisableOutput=0x1
+        DisableOutput=1
         Sequence=$If (Selected) $XLat $Else CtrlShiftLeft $XLat CtrlRight $End
         Description=XLat selected text or last word
         ```
