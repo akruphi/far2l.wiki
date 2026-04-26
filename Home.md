@@ -8,8 +8,9 @@
 
 <a name="Backends"></a>
 # Варианты сборок
-У far2l три основных бекенда отрисовки:
-* **GUI** — на базе wxWidgets, работает в графическом режиме, **идеальный UX**, куча зависимостей;
+У far2l следюущие основные бекенды отрисовки:
+* **GUI|WX** (на базе wxWidgets) или **GUI|SDL** — работает в графическом режиме, **идеальный UX**, куча зависимостей
+  <sub>(экспериментальный бекенд **GUI|SDL** добавлен в сборке [d968f85](https://github.com/elfmz/far2l/commit/d968f859864461d99dc74c1fed89f2aa82248969) от 22.04.2026 и собирается только при явном указании флага компиляции `-DUSESDL=YES`)</sub>;
 * **TTY|Xi** — работает в консоли, зависимости буквально от пары иксовых либ (для поддержки всех-всех сочетаний клавиш и буфера обмена), **почти идеальный UX**;
     + <sub>**TTY|X** — через X11 поддержка буфера обмена, клавиатура через возможности терминала</sub>
     + <sub>(для TTY|Xi получение расширенных данных клавиатуры не работает под Wayland из-за модели безопасности Wayland, при его запуске far2l, начиная с версии 2.6.1, переключается на TTY|X без i; см. подробности [ниже](#wayland))</sub>
@@ -17,15 +18,16 @@
 
 **(!)** Подробнее про эти и остальные бекенды (**TTY|X**, **TTY|F**, **TTY|w** и т.п.) см. в far2l в встроенной помощи по **F1** в разделе **Режимы интерфейса** / **UI backends**.
 
-<sub>При сборке вручную `-DUSEWX=no` отключает сборку GUI бекенда. Если wxWidgets не установлены, тоже будет собираться без него. Будет ли собираться модуль TTY|Xi, зависит от наличия в системе пакетов libx11-dev и libxi-dev. TTY версия собирается всегда. Подробности: https://github.com/elfmz/far2l#additional-build-configuration-options </sub>
+<sub>При сборке вручную `-DUSEWX=no` отключает сборку GUI\|WX бекенда. Если wxWidgets не установлены, тоже будет собираться без него. Будет ли собираться модуль TTY|Xi, зависит от наличия в системе пакетов libx11-dev и libxi-dev. TTY версия собирается всегда. Подробности: https://github.com/elfmz/far2l#additional-build-configuration-options </sub>
 
 Версию FAR2L и используемый бекенд можно увидеть в заголовке окна или через псевдо-команду `far:about` <sub>(в far2m через `lm:farabout`)</sub>.
 
-- Если у Вас установлена версия **GUI**, то при запуске `far2l` без параметров будет пытаться использоваться она;
+- Если у Вас установлена версия с собранным **GUI** бекендом, то при запуске `far2l` без параметров будет пытаться использоваться он;
 - для принудительного запуска терминального варианта **TTY|Xi** используйте в командной строке: `far2l --tty`;
 - для принудительного запуска терминального варианта **TTY|X** используйте в командной строке: `far2l --tty --nodetect=xi`;
 - для принудительного запуска минимального варианта **TTY** используйте в командной строке: `far2l --tty --nodetect=x`;
-- фоновый запуск FAR2L-GUI из командной строки без блокировки терминала: `far2l --notty &`
+- фоновый запуск FAR2L-GUI из командной строки без блокировки терминала: `far2l --notty &`;
+- если у Вас FAR2L-GUI скомпилирован и с **SDL** и с **WX**, то принудительный запуск **GUI|SDL**: `far2l --SDL`
 
 (подробнее про ключи запуска см. `far2l --help`).
 
@@ -39,7 +41,7 @@
 
         Пакеты называются так:
         * **far2l** — базовая версия, только TTY бекенд;
-        * **far2l-gui** — отдельно бекенд GUI (_зависимостями сам притянет базовую far2l_);
+        * **far2l-gui** — отдельно бекенд GUI|WX (_зависимостями сам притянет базовую far2l_);
         * **far2l-ttyx** — отдельно бекенд TTY|Xi (_зависимостями сам притянет базовую far2l_);
         * **far2l-tiny** — compact version (no GUI, no plugins, no manuals, only English).
 
@@ -53,7 +55,7 @@
                 sudo apt remove far2l*                      # нужно, если был установлен far2l
                 sudo apt install software-properties-common # нужно, если не установлен add-apt-repository
                 sudo add-apt-repository ppa:far2l-team/ppa
-                #sudo apt install far2l-gui  # (!) если нужны бекенды чистый+GUI
+                #sudo apt install far2l-gui  # (!) если нужны бекенды чистый+GUI|WX
                 #sudo apt install --no-install-recommends far2l-ttyx # (!) если нужны бекенды чистый+TTY|Xi
                 #sudo apt install --no-install-recommends far2l      # (!) если нужен только чистый бекенд
                 ```
@@ -63,7 +65,7 @@
                 sudo apt remove far2l*                      # нужно, если был установлен far2l
                 sudo apt install software-properties-common # нужно, если не установлен add-apt-repository
                 sudo add-apt-repository --remove ppa:far2l-team/ppa
-                #sudo apt install far2l-wx # (!) если нужны бекенды чистый+TTY|Xi+GUI
+                #sudo apt install far2l-wx # (!) если нужны бекенды чистый+TTY|Xi+GUI|WX
                 #sudo apt install far2l    # (!) если нужны бекенды чистый+TTY|Xi
                 #sudo apt install --no-install-recommends far2l # (!) начиная с 2.6.5~ds-3 в 25.10, если нужен только чистый бекенд
                 ```
@@ -72,7 +74,7 @@
 
     + **Fedora** and **CentOS** packages (_обновляется примерно раз в месяц_): https://copr.fedorainfracloud.org/coprs/polter/far2l
 
-    + <a name="portables"></a>**Portable** (_with TTY X/Xi backend_) | **AppImage** (_with wx-GUI and some extra plugins_): https://github.com/spvkgn/far2l-portable/releases
+    + <a name="portables"></a>**Portable** (_with TTY X/Xi backend_) | **AppImage** (_with GUI|WX and some extra plugins_): https://github.com/spvkgn/far2l-portable/releases
         - _пересобираются при появлении свежих коммитов у elfmz в ветке master_
         - по умолчанию хранит настройки где и [обычная](#config) в `~/.config/far2l`, но можно при запуске в командной строке задать, например,
 `./far2l_<что-то-там>.run -- -u $(pwd)/far2l_profile` будет сохранять все настройки в папку far2l_profile внутри текущей (если не задан параметр `-u`, то используется каталог из переменной окружения `FARSETTINGS` и только при её отсутствии каталог по умолчанию)
@@ -85,7 +87,7 @@
 
         | сборка<br>far2l | **Debian**<br><sup>(_sid (unstable) / 14 forky (testing) / 13 trixie / 12 bookworm-backports_)</sup> | <a name="ubuntu"></a> **Ubuntu**<br><sup>(на основе пакета из Debian)</sup> |
         | ---: | --- | --- |
-        | **GUI** (**WX**) | `sudo apt install far2l-wx`<br><sup>(начиная с _far2l 2.6.4_)</sup> | `sudo apt install far2l-wx`<br><sup>(начиная с _plucky 25.04_)</sup> |
+        | **GUI\|WX** | `sudo apt install far2l-wx`<br><sup>(начиная с _far2l 2.6.4_)</sup> | `sudo apt install far2l-wx`<br><sup>(начиная с _plucky 25.04_)</sup> |
         | **TTY\|Xi** | `sudo apt install far2l` | `sudo apt install far2l`<br><sup>(начиная с _mantic 23.10_)</sup> |
         | **TTY**<br><sub>(без автоматической<br>установки зависимостей,<br>используемых<br>TTY\|X и Netrocks)</sub> | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная с _far2l 2.6.5~ds-3_)</sup> | `sudo apt install --no-install-recommends far2l`<br><sup>(начиная с _questing 25.10_)</sup> |
         | | <sup> https://packages.debian.org/search?keywords=far2l <br> http://ftp.debian.org/debian/pool/main/f/far2l <br> https://tracker.debian.org/pkg/far2l <br> https://buildd.debian.org/status/package.php?p=far2l </sup> | <sup> https://packages.ubuntu.com/search?keywords=far2l <br> http://ftp.ubuntu.com/ubuntu/pool/universe/f/far2l/ <br> https://launchpad.net/ubuntu/+source/far2l </sup> |
@@ -226,13 +228,13 @@
 
     + **Макросы и плагины** для Lua-форка: https://github.com/shmuz/luafar2m
     + **PPA** (deb-пакеты для **семейства Ubuntu** и совместимых дистрибутивов **Linux Mint**, _обновляется регулярно, обычно в течении суток после обновления у shmuz в master_): https://launchpad.net/~far2l-team/+archive/ubuntu/lua
-        - *в едином deb пакете сразу все бекенды TTY+TTY|Xi+GUI, соответственно зависимости X11, которые при установке на сервера потянут излишние пакеты.*
+        - *в едином deb пакете сразу все бекенды TTY+TTY|Xi+GUI|WX, соответственно зависимости X11, которые при установке на сервера потянут излишние пакеты.*
     + <a name="portables_far2m"></a>**Portable**: 
         - **Portable** (_with TTY X/Xi backend_): https://github.com/spvkgn/far2m-portable/
             - _пересобирается при появлении свежих коммитов у shmuz в ветке master_
             - запуск без параметров — запуск с плагинами и **всеми** lua-макросами, взятыми из https://github.com/shmuz/luafar2m (список всех макросов и клавиши их вызывающие см. через плагин **Macro Browser**)
             - запуск c параметром `./far2m*.run -- --nomacros` — запуск с плагинами, но **без** lua-макросов (вы можете отдельно скачать только нужные вам макросы, размещая их в пользовательском каталоге `~/.config/far2m/Macros/scripts`)
-        - <sub>Устарелые варианты Portable (_with GUI backend_)</sub>
+        - <sub>Устарелые варианты Portable (_with GUI|WX backend_)</sub>
             - <sub>https://github.com/sorcodiv/far2lua-build/releases (вариант от sorcodiv)</sub>
             - <sub>https://github.com/Zeroes1/far2m-portable (вариант от Zeroes1)</sub>
             - <sub>оба варианта включают _нечасто обновляемый бинарник amd64_ и скрипты для самостоятельной portable сборки</sub>
@@ -617,6 +619,7 @@ prompt to activate that backgrounded FAR2L instance.
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а; [про артефакты и опечатки](https://github.com/elfmz/far2l/discussions/1249)).
 
 * Серия (еже/полу)годовых обзоров достижений far2l от [unxed](https://github.com/unxed):
+    - https://habr.com/ru/articles/1028064/
     - https://habr.com/ru/articles/993348/
     - https://habr.com/ru/articles/992736/
     - https://opennet.ru/64120/
@@ -635,9 +638,10 @@ prompt to activate that backgrounded FAR2L instance.
     - https://opennet.ru/44975/
 
 * **Запуск из консоли**:
-    - `far2l` — если установлен far2l-gui, то даже при запуске из эмулятора-терминала в графической среде запустится wx-версия;
+    - `far2l` — если установлена версия с собранным **GUI** бекендом, то даже при запуске из эмулятора-терминала в графической среде запустится GUI-версия;
     - `far2l --tty` — запуск в консоли всегда именно консольной версии TTY|Xi;
     - `far2l --tty --nodetect=xi` — запуск минимальной консольной версии TTY;
+    - если у Вас FAR2L-GUI скомпилирован и с **SDL** и с **WX**, то принудительный запуск **GUI|SDL**: `far2l --SDL`;
     - `far2l --help` — список ключей запуска, в том числе и FAR2L backend-specific options.
     - Запуск из консоли и **открытие** на панели **текущей директории**:
         + (спасибо за совет [ivanshatsky](https://github.com/ivanshatsky)): в `~/.config/far2l/settings/panel.ini` в секции `[Panel/Left]` или `[Panel/Right]` прописать `Folder=$PWD` (!) внимание: любое сохранение настроек перезапишет этот пункт и надо будет прописывать заново;
@@ -1396,7 +1400,7 @@ prompt to activate that backgrounded FAR2L instance.
 
 * Все выкладываемые в настоящий момент на https://github.com/spvkgn/far2l-portable/releases и https://github.com/spvkgn/far2m-portable/releases сборки собраны:
     - **Portable** (_with TTY X/Xi backend_) — на основе **TTY|Xi** под соответствующую платформу (aarch64, amd64, i386); в сборках опции «одиночное нажатие ESC», «поддержка OSC 52» и «автосохранение настроек» включены по умолчанию (собраные, используя musl, или, используя glibc).
-    - **AppImage** (_with wx-GUI and some extra plugins_) — на основе **GUI** — _не работает эскалация привилегий_<sub>, т.к. вызов `sudo` невозможен из-за ограничений FUSE, см. https://github.com/AppImageCrafters/AppRun/issues/64#issuecomment-2091079799 </sub>.
+    - **AppImage** (_with GUI|WX and some extra plugins_) — на основе **GUI|WX** — _не работает эскалация привилегий_<sub>, т.к. вызов `sudo` невозможен из-за ограничений FUSE, см. https://github.com/AppImageCrafters/AppRun/issues/64#issuecomment-2091079799 </sub>.
     - **AppImage** и портативный **far2l...-glibc.run** содержат внутри себя и [arclite](./far2l:-Arclite-or-MultiArc) и свежий собранный **7z.so**, остальные портативные не содержат плагина **arclite**.
 
 * Portable-сборка является файлом с именем `far2l_<что-то-там>.run`, который при запуске разворачивается в `/tmp` и затем стартует **корректно увязывая** относительные пути ко всем интегрированным в архив библиотекам
