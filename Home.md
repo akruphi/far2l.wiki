@@ -619,23 +619,23 @@ prompt to activate that backgrounded FAR2L instance.
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а; [про артефакты и опечатки](https://github.com/elfmz/far2l/discussions/1249)).
 
 * Серия (еже/полу)годовых обзоров достижений far2l от [unxed](https://github.com/unxed):
-    - 26.04.2026 https://habr.com/ru/articles/1028064/ _far2l 2.8.0 в Ubuntu 26.04: новые классные фичи_
-    - 05.02.2026 https://habr.com/ru/articles/993348/ _far2l и буфер обмена: ускоряем bracketed paste_
-    - 04.02.2026 https://habr.com/ru/articles/992736/ _Как я делал перенос по словам в редакторе far2l_
-    - 27.10.2025 https://opennet.ru/64120/ _Выпуск двухпанельного файлового менеджера far2l 2.7.0_
-    - 27.09.2025 https://habr.com/ru/articles/951256/ _far2l: что нового за 2025й?_
-    - 24.04.2025 https://habr.com/ru/articles/903796/ _far2l в Ubuntu 25.04: наконец-то GUI-версия из коробки_
-    - 11.12.2024 https://opennet.ru/62386/ _В Debian testing добавлена графическая версия файлового менеджера far2l_
-    - 06.10.2024 https://habr.com/ru/articles/845998/ _far2l в Ubuntu 24.04 LTS готов для повседневного использования_
-    - 18.10.2023 https://habr.com/ru/articles/768328/ _far2l в Ubuntu 23.10_
-    - 22.03.2023 https://habr.com/ru/articles/724118/ _Linux-порт Far Manager: новости весны 2023_
-    - 09.11.2022 https://habr.com/ru/articles/698450/ _Linux-порт Far Manager: что нового за 2022й?_
-    - 13.01.2022 https://habr.com/ru/articles/645475/ _Linux-порт Far Manager: теперь beta_
-    - 12.01.2022 https://opennet.ru/56492/ _Доступна бета-версия порта файлового менеджера Far для Linux, BSD и macOS_
-    - 05.12.2021 https://habr.com/ru/articles/593451/ _Линукс-порт Far Manager: что нового за 2021_
-    - 20.10.2020 https://habr.com/ru/articles/524370/ _Линукс-порт Far Manager: прогресс за 4 года_
-    - 18.10.2018 https://opennet.ru/49454/ _В linux-порт файлового менеджера Far2 добавлен консольный режим_
-    - 16.08.2016 https://opennet.ru/44975/ _Пре-альфа версия порта Far Manager под Linux_
+    - 26.04.2026 https://habr.com/ru/articles/1028064/ <sub>_far2l 2.8.0 в Ubuntu 26.04: новые классные фичи_</sub>
+    - 05.02.2026 https://habr.com/ru/articles/993348/ <sub>_far2l и буфер обмена: ускоряем bracketed paste_</sub>
+    - 04.02.2026 https://habr.com/ru/articles/992736/ <sub>_Как я делал перенос по словам в редакторе far2l_</sub>
+    - 27.10.2025 https://opennet.ru/64120/ <sub>_Выпуск двухпанельного файлового менеджера far2l 2.7.0_</sub>
+    - 27.09.2025 https://habr.com/ru/articles/951256/ <sub>_far2l: что нового за 2025й?_</sub>
+    - 24.04.2025 https://habr.com/ru/articles/903796/ <sub>_far2l в Ubuntu 25.04: наконец-то GUI-версия из коробки_</sub>
+    - 11.12.2024 https://opennet.ru/62386/ <sub>_В Debian testing добавлена графическая версия файлового менеджера far2l_</sub>
+    - 06.10.2024 https://habr.com/ru/articles/845998/ <sub>_far2l в Ubuntu 24.04 LTS готов для повседневного использования_</sub>
+    - 18.10.2023 https://habr.com/ru/articles/768328/ <sub>_far2l в Ubuntu 23.10_</sub>
+    - 22.03.2023 https://habr.com/ru/articles/724118/ <sub>_Linux-порт Far Manager: новости весны 2023_</sub>
+    - 09.11.2022 https://habr.com/ru/articles/698450/ <sub>_Linux-порт Far Manager: что нового за 2022й?_</sub>
+    - 13.01.2022 https://habr.com/ru/articles/645475/ <sub>_Linux-порт Far Manager: теперь beta_</sub>
+    - 12.01.2022 https://opennet.ru/56492/ <sub>_Доступна бета-версия порта файлового менеджера Far для Linux, BSD и macOS_</sub>
+    - 05.12.2021 https://habr.com/ru/articles/593451/ <sub>_Линукс-порт Far Manager: что нового за 2021_</sub>
+    - 20.10.2020 https://habr.com/ru/articles/524370/ <sub>_Линукс-порт Far Manager: прогресс за 4 года_</sub>
+    - 18.10.2018 https://opennet.ru/49454/ <sub>_В linux-порт файлового менеджера Far2 добавлен консольный режим_</sub>
+    - 16.08.2016 https://opennet.ru/44975/ <sub>_Пре-альфа версия порта Far Manager под Linux_</sub>
 
 * **Запуск из консоли**:
     - `far2l` — если установлена версия с собранным **GUI** бекендом, то даже при запуске из эмулятора-терминала в графической среде запустится GUI-версия;
