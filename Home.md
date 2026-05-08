@@ -616,8 +616,8 @@ prompt to activate that backgrounded FAR2L instance.
         <sup>далее хватает 1 разрешения. Подробности и обсуждение: https://github.com/elfmz/far2l/issues/1754</sup>
 
 * <a name="macOS_apppath"></a>Взаимодействие с другими программами (в частности плагин Image Viewer не находит ImageMagick convert, поставленный из brew)
-    - на маке .app обычно не знают про PATH из `.bashrc/.zshrc`
-    - решение: врчуную в `/etc/paths` добавить `/opt/homebrew/bin`, если его там нет
+    - причина: на маке .app обычно не знают про PATH из `.bashrc/.zshrc`
+    - решение: вручную в `/etc/paths` добавить `/opt/homebrew/bin`, если его там нет
 
 
 # Полезности
