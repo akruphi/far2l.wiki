@@ -615,6 +615,10 @@ prompt to activate that backgrounded FAR2L instance.
         ```
         <sup>далее хватает 1 разрешения. Подробности и обсуждение: https://github.com/elfmz/far2l/issues/1754</sup>
 
+* <a name="macOS_apppath"></a>Взаимодействие с другими программами (в частности плагин Image Viewer не находит ImageMagick convert, поставленный из brew)
+    - на маке .app обычно не знают про PATH из `.bashrc/.zshrc`
+    - решение: врчуную в `/etc/paths` добавить `/opt/homebrew/bin`, если его там нет
+
 
 # Полезности
 * **Помощь** самого far2l по **F1** внутри программы (при этом много разделов не актуализированы или описывают артефакты исходной windows версии far'а; [про артефакты и опечатки](https://github.com/elfmz/far2l/discussions/1249)).
