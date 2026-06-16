@@ -1039,22 +1039,18 @@ prompt to activate that backgrounded FAR2L instance.
     - <a name="key_macros4keyboards"></a>клавиатурные макросы **для урезанных клавиатур** (без **Grey NumPad** и, например, в MacBookPro 13" клавиатура не имеет **Ins** и т.п.)
         - https://github.com/corporateshark/far2l-macros/issues/6
 
-        - макросы аналогично клавишам Grey NumPad **+**, **-** и __*__ (<sub>Ctrl+= как аналог __Grey+__, Ctrl+- как аналог __Grey-__ и Ctrl+Shift+8 как аналог __Grey*__</sub>):
+        - начиная с сборки [2.6.4-2024-08-12-94a39f63](https://github.com/elfmz/far2l/commit/94a39f63d6ea7a3b5f338d280f02cecb14fc4f0b) при пустой командной строке обычные клавиши `+`, `-` и `*` рабатывают для пометки группы соответствуя __Gray +__, __Gray -__ и __Gray *__, однако для Ctrl+__Gray +__ и Ctrl+__Gray -__ таких аналогов из коробки не заложено;
+        - макросы аналогично клавишам **Ctrl** + Grey NumPad **+** и **-** (<sub>Ctrl+= как аналог Ctrl+__Grey+__ и Ctrl+- как аналог Ctrl+__Grey-__</sub>):
             ```ini
             [KeyMacros/Shell/Ctrl=]
-            Description=Select group
+            Description=Select files with the same name as the current file current file
             DisableOutput=1
-            Sequence=Add
+            Sequence=CtrlAdd
 
             [KeyMacros/Shell/Ctrl-]
-            Description=Deselect group
+            Description=Deselect files with the same extension as the current file
             DisableOutput=1
-            Sequence=Subtract
-
-            [KeyMacros/Shell/CtrlShift8]
-            Description=Invert selection
-            DisableOutput=1
-            Sequence=Multiply
+            Sequence=CtrlSubtract
             ```
         - в качестве **Ins** использовать **пробел** (только на панелях)
             ```ini
