@@ -389,10 +389,16 @@ prompt to activate that backgrounded FAR2L instance.
         - правый **Option** (версия **Alt** на маках) трактуется  как правый **Control**, т.к. правый **Control** есть не на всех мак-клавиатурах (**Command** использовать нельзя — он занят хоткеями самого терминала, а правый **Alt** в far2l всё равно не используется);
         - после Paste режим расширенной поддержки клавиатуры включается не сразу, а после **первого нажатия** любой кнопки из тех, что работают в **классическом терминальном режиме**.
 
+* <a name="conhost"></a> в _Windows 11_ предпочтительно использование консольных программ, настроенных на работу через **классический Windows Console Host (conhost)**, и затем по `ssh` уже заходить на удаленный хост, где используется far2l
+    + например `conhost cmd`, затем вручную `ssh`
+    + или сразу `conhost ssh <ваше подключение>`
+    + или `conhost far` - запустит windows far2 или windows far3 (см. https://forum.farmanager.com/viewtopic.php?p=172575#p172575 ) и из под него уже `ssh`
+
 * свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) (_поддерживается, начиная с версии far2l от конца марта 2023 года_)
     + **TTY|w режим** — расширенное взаимодействие клавиш осуществляется с помощью [win32-input-mode](https://github.com/microsoft/terminal/pull/6309)
     + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52)
     + (!) в Windows Terminal присутствуют **баг с мышью** ([15083](https://github.com/microsoft/terminal/issues/15083)) и **баг сброса палитры при переключении раскладки клавиатуры** ([11522](https://github.com/microsoft/terminal/issues/11522) и [19460](https://github.com/microsoft/terminal/issues/19460)), которые возможно когда-нибудь поправят в microsoft
+    + рекомендуется отключить перехват самим windows-terminal ряда традиционных для Far клавиш: https://github.com/FarGroup/FarManager/issues/845#issuecomment-2195521262
 
 * <a name="putty_forks"></a> (!) _Оригинальный Putty не корректно пересылает в far2l некоторые клавиатурные комбинации_. Под Windows используйте специальные форки putty с поддержкой _far2l TTY extensions support_:
 
