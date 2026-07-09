@@ -389,16 +389,12 @@ prompt to activate that backgrounded FAR2L instance.
         - правый **Option** (версия **Alt** на маках) трактуется  как правый **Control**, т.к. правый **Control** есть не на всех мак-клавиатурах (**Command** использовать нельзя — он занят хоткеями самого терминала, а правый **Alt** в far2l всё равно не используется);
         - после Paste режим расширенной поддержки клавиатуры включается не сразу, а после **первого нажатия** любой кнопки из тех, что работают в **классическом терминальном режиме**.
 
-* <a name="conhost"></a> в _Windows 11_ предпочтительно использование консольных терминалов, настроенных на работу через **классический Windows Console Host (conhost)** или через [ConEmu](https://conemu.github.io), и затем по `ssh` уже заходить на удаленный хост, где используется far2l
-    + например `conhost cmd`, затем вручную `ssh`
-    + или сразу `conhost ssh <ваше подключение>`
-    + или `conhost far` - запустит windows far2 или windows far3 (см. https://forum.farmanager.com/viewtopic.php?p=172575#p172575 ) и из под него уже `ssh`
-
-* свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) (_поддерживается, начиная с версии far2l от конца марта 2023 года_)
-    + **TTY|w режим** — расширенное взаимодействие клавиш осуществляется с помощью [win32-input-mode](https://github.com/microsoft/terminal/pull/6309)
-    + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52)
-    + (!) в Windows Terminal присутствуют **баг с мышью** ([15083](https://github.com/microsoft/terminal/issues/15083)) и **баг сброса палитры при переключении раскладки клавиатуры** ([11522](https://github.com/microsoft/terminal/issues/11522) и [19460](https://github.com/microsoft/terminal/issues/19460)), которые возможно когда-нибудь поправят в microsoft
-    + рекомендуется отключить перехват самим windows-terminal ряда традиционных для Far клавиш: https://github.com/FarGroup/FarManager/issues/845#issuecomment-2195521262
+* <a name="xterm"></a> **xterm** (_Linux/FreeBSD_): https://invisible-island.net/xterm/
+    + **TTY режим** — передачу буфера обмена через `OSC 52` не поддерживает; часть из расширенных сочетаний клавиш доступны, если запускать
+        ```
+        term -fa 'Monospace' -fs 12 -xrm '*modifyOtherKeys:2' -xrm '*formatOtherKeys:1' -e "printf '\033[?1036h' && far2l --tty --nodetect=xi" &
+        ```
+        где `modifyOtherKeys:1` — работает меньше сочетаний клавиш; `modifyOtherKeys:2` — Alt+буквы работают только на латинице ([баг](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1093056) в xterm).
 
 * <a name="putty_forks"></a> (!) _Оригинальный Putty не корректно пересылает в far2l некоторые клавиатурные комбинации_. Под Windows используйте специальные форки putty с поддержкой _far2l TTY extensions support_:
 
@@ -440,13 +436,45 @@ prompt to activate that backgrounded FAR2L instance.
 
     * **putty 0.82+**: начиная с версии 0.82 в ванильном putty в настройках клвиатуры можно выставить `Xterm 216+` и `xterm-style bitmap` (подробнее: https://github.com/elfmz/far2l/issues/2630), но оригинальный PuTTY не может передавать буфер обмена.
 
+* <a name="conhost"></a> в _Windows 11_ предпочтительно использование консольных терминалов, настроенных на работу через **классический Windows Console Host (conhost)** или через [ConEmu](https://conemu.github.io), и затем по `ssh` уже заходить на удаленный хост, где используется far2l
+    + например `conhost cmd`, затем вручную `ssh`
+    + или сразу `conhost ssh <ваше подключение>`
+    + или `conhost far` - запустит windows far2 или windows far3 (см. https://forum.farmanager.com/viewtopic.php?p=172575#p172575 ) и из под него уже `ssh`
 
-* <a name="xterm"></a> **xterm** (_Linux/FreeBSD_): https://invisible-island.net/xterm/
-    + **TTY режим** — передачу буфера обмена через `OSC 52` не поддерживает; часть из расширенных сочетаний клавиш доступны, если запускать
+* свежий **Windows Terminal** (в win11 стоит из коробки, в win10 надо ставить) (_поддерживается, начиная с версии far2l от конца марта 2023 года_)
+    + **TTY|w режим** — расширенное взаимодействие клавиш осуществляется с помощью [win32-input-mode](https://github.com/microsoft/terminal/pull/6309)
+    + для взаимодействия с клипбордом необходимо включить режим [OSC 52](#osc52)
+    + (!) в Windows Terminal присутствуют **баг с мышью** ([15083](https://github.com/microsoft/terminal/issues/15083)) и **баг сброса палитры при переключении раскладки клавиатуры** ([11522](https://github.com/microsoft/terminal/issues/11522) и [19460](https://github.com/microsoft/terminal/issues/19460)), которые возможно когда-нибудь поправят в microsoft
+    + рекомендуется отключить перехват самим windows-terminal ряда традиционных для Far клавиш: https://github.com/FarGroup/FarManager/issues/845#issuecomment-2195521262
+
+* <a name="windows_ssh_CtrlC"></a> **Несовместимость дистанционного доступа из-под Windows** через клиент **ssh.exe** и комбинации **Ctrl+C**
+
+    - <details>
+       <summary>Подробное описание <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
+        Под Windows Terminal (а также WezTerm / Alacritty / прочее) есть проблема, выглядящая так
+
+        1. Запускаем WT
+        2. Запускаем в нем ssh.exe
+        3. Запускаем удаленный far2l
+        4. Иногда (!) **Ctrl+C** приводит к разрыву сессии ssh
+
+        Связана она с тем, что ssh.exe это консольный (в терминах микрософта — Conhost) порт OpenSSH, и запуск выглядит так
         ```
-        term -fa 'Monospace' -fs 12 -xrm '*modifyOtherKeys:2' -xrm '*formatOtherKeys:1' -e "printf '\033[?1036h' && far2l --tty --nodetect=xi" &
+        WindowsTerminal.exe
+          └── ConPTY
+                └── conhost.exe
+                      └── ssh.exe
         ```
-        где `modifyOtherKeys:1` — работает меньше сочетаний клавиш; `modifyOtherKeys:2` — Alt+буквы работают только на латинице ([баг](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1093056) в xterm).
+        И при нажатии на **Ctrl+C** ssh иногда получает `CTRL_C_EVENT` и разрывает сессию.
+
+        Никакие настройки far2l, Windows Terminal и т д никак не влияют на это поведение.
+
+        Рекомендуется использовать ssh, который не использует conhost, например, встроенный в графический терминальный эмулятор (встроенный SSH клиент в WezTerm; KiTTY (GUI mode); OpenSSH из WSL; OpenSSH из MSYS2 через mintty или Konsole; OpenSSH из Cygwin через mintty и т.п.
+
+    </details>
+
+    - Решение на данный момент известно только одно — **не использовать консольный ssh.exe**, который использует **conhost**.
 
 
 
