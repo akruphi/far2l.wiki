@@ -449,7 +449,7 @@ prompt to activate that backgrounded FAR2L instance.
 
 * <a name="windows_ssh_CtrlC"></a> **Рекомендуемая связка для Windows → Linux → far2l** (несовместимость дистанционного доступа из-под Windows через клиент **ssh.exe** и комбинации **Ctrl+C**)
 
-    - Рекомендация от @michaellukashov:
+    - Рекомендация от [michaellukashov](https://github.com/michaellukashov):
 
         самая удобная и беспроблемная связка: **Windows Terminal** + **PowerShell** + `C:\Windows\System32\OpenSSH\ssh.exe` (или `C:\Programs\OpenSSH-Win64\ssh.exe`) + **far2l**
 
