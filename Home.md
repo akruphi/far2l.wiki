@@ -401,6 +401,16 @@ prompt to activate that backgrounded FAR2L instance.
     * **putty4far2l** (Windows ssh-клиент): https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
         + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
 
+    * **Putty-Zeroes-Mod** (Windows ssh-клиент на базе 0.84 putty): https://github.com/Zeroes1/Putty-Zeroes-Mod
+        + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
+        + <sub>OSC52 support with dynamic buffer</sub>
+        + <sub>Auto-login password [saved without encode]</sub>
+        + <sub>Smooth scroll</sub>
+        + <sub>Fix Modern Standby</sub>
+        + <sub>Change font size with CTRL[Shift]+MOUSEWHEEL</sub>
+        + <sub>Portable Mode [Options: -export-to-ini \ -export-to-reg]</sub>
+        + <sub>автор обещает обновлять по мере обновления putty</sub>
+
     * <a name="cyd01_KiTTY"></a> **cyd01's KiTTY** (Windows ssh-клиент): https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty
         + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
         + выключение перехвата клавиш **Ctrl-F3**...**Ctrl-F7** самим KiTTY: в файле `%APPDATA%\Roaming\KiTTY\kitty.ini` заменить `shortcuts=yes` на `shortcuts=no`; если нужно отключить только какие-то специфические шорткаты, их можно переназначить на другие сочетания в секции `[Shortcuts]` того же файла (например **F7** обычно перехватывается принтером `print=` и `printall={CONTROL}p`)
