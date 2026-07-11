@@ -449,9 +449,9 @@ prompt to activate that backgrounded FAR2L instance.
 
 * <a name="windows_ssh_CtrlC"></a> **Рекомендуемая связка для Windows → Linux → far2l** (несовместимость дистанционного доступа из-под Windows через клиент **ssh.exe** и комбинации **Ctrl+C**)
 
-    - По практическому опыту, самая удобная и беспроблемная связка:
+    - Рекомендация от @michaellukashov:
 
-        **Windows Terminal** + **PowerShell** + `C:\Windows\System32\OpenSSH\ssh.exe` (или `C:\Programs\OpenSSH-Win64\ssh.exe`) + **far2l**
+        самая удобная и беспроблемная связка: **Windows Terminal** + **PowerShell** + `C:\Windows\System32\OpenSSH\ssh.exe` (или `C:\Programs\OpenSSH-Win64\ssh.exe`) + **far2l**
 
         В этой конфигурации:
 
@@ -498,7 +498,7 @@ prompt to activate that backgrounded FAR2L instance.
             - `C:\Programs\OpenSSH-Win64\ssh.exe` (нативный Win32 от Microsoft) **работает корректно** внутри дочернего процесса
             - WSL `ssh` (Linux OpenSSH внутри WSL) работает: вообще не задействует ConPTY
 
-        - **Решение 1:** использовать нативный Win32 ssh.exe (рекомендуется)
+        - **Решение 1:** использовать нативный Win32 `ssh.exe` (рекомендуется)
             - Самое простое решение — убедиться, что вызывается именно нативный порт Microsoft, а не MSYS2-сборка. См. [как проверить, какой ssh.exe вызывается](#ssh-which).
 
         - **Решение 2:** альтернативные ssh-клиенты, не использующие ConPTY
