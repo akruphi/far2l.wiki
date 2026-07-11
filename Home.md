@@ -398,18 +398,23 @@ prompt to activate that backgrounded FAR2L instance.
 
 * <a name="putty_forks"></a> (!) _Оригинальный Putty не корректно пересылает в far2l некоторые клавиатурные комбинации_. Под Windows используйте специальные форки putty с поддержкой _far2l TTY extensions support_:
 
-    * **putty4far2l** (Windows ssh-клиент): https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
+    * **putty4far2l** (Windows ssh-клиент на базе _старой версии 0.78 putty_): https://github.com/unxed/putty4far2l & https://github.com/ivanshatsky/putty4far2l/releases
         + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
 
-    * **Putty-Zeroes-Mod** (Windows ssh-клиент на базе 0.84 putty): https://github.com/Zeroes1/Putty-Zeroes-Mod
+    * **Putty-Zeroes-Mod** (Windows ssh-клиент на базе _0.84 putty_): https://github.com/Zeroes1/Putty-Zeroes-Mod
         + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
-        + <sub>OSC52 support with dynamic buffer</sub>
-        + <sub>Auto-login password [saved without encode]</sub>
-        + <sub>Smooth scroll</sub>
-        + <sub>Fix Modern Standby</sub>
-        + <sub>Change font size with CTRL[Shift]+MOUSEWHEEL</sub>
-        + <sub>Portable Mode [Options: -export-to-ini \ -export-to-reg]</sub>
-        + <sub>автор обещает обновлять по мере обновления putty</sub>
+        + <details>
+           <summary>Особенности проекта <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+
+            + <sub>OSC52 support with dynamic buffer</sub>
+            + <sub>Auto-login password [saved without encode]</sub>
+            + <sub>Smooth scroll</sub>
+            + <sub>Fix Modern Standby</sub>
+            + <sub>Change font size with CTRL[Shift]+MOUSEWHEEL</sub>
+            + <sub>Portable Mode [Options: -export-to-ini \ -export-to-reg]</sub>
+            + <sub>автор обещает обновлять по мере обновления putty</sub>
+
+        </details>
 
     * <a name="cyd01_KiTTY"></a> **cyd01's KiTTY** (Windows ssh-клиент): https://github.com/cyd01/KiTTY & https://www.9bis.net/kitty
         + **TTY|F режим** — клавиши и буфер обмена через _far2l TTY extensions support_
