@@ -447,36 +447,85 @@ prompt to activate that backgrounded FAR2L instance.
     + (!) в Windows Terminal присутствуют **баг с мышью** ([15083](https://github.com/microsoft/terminal/issues/15083)) и **баг сброса палитры при переключении раскладки клавиатуры** ([11522](https://github.com/microsoft/terminal/issues/11522) и [19460](https://github.com/microsoft/terminal/issues/19460)), которые возможно когда-нибудь поправят в microsoft
     + рекомендуется отключить перехват самим windows-terminal ряда традиционных для Far клавиш: https://github.com/FarGroup/FarManager/issues/845#issuecomment-2195521262
 
-* <a name="windows_ssh_CtrlC"></a> **Несовместимость дистанционного доступа из-под Windows** через клиент **ssh.exe** и комбинации **Ctrl+C**
+* <a name="windows_ssh_CtrlC"></a> **Рекомендуемая связка для Windows → Linux → far2l** (несовместимость дистанционного доступа из-под Windows через клиент **ssh.exe** и комбинации **Ctrl+C**)
+
+    - По практическому опыту, самая удобная и беспроблемная связка:
+
+        **Windows Terminal** + **PowerShell** + `C:\Windows\System32\OpenSSH\ssh.exe` (или `C:\Programs\OpenSSH-Win64\ssh.exe`) + **far2l**
+
+        В этой конфигурации:
+
+        - **Ctrl+C** работает корректно — и в самом far2l, и в запущенных под far2l консольных приложениях (`omp`, `htop`, и т.п.);
+
+        - расширенные сочетания клавиш передаются через **TTY\|w режим** ([win32-input-mode](https://github.com/microsoft/terminal/pull/6309));
+
+        - буфер обмена — через [OSC 52](#osc52).
+
+        (!) **Избегайте** `C:\Programs\Git\usr\bin\ssh.exe` для подключения к far2l — этот MSYS2-based порт некорректно обрабатывает `CTRL_C_EVENT` под ConPTY и **рвёт сессию** по **Ctrl+C**.
+
 
     - <details>
        <summary>Подробное описание <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
-        Под Windows Terminal (а также WezTerm / Alacritty / прочее) есть проблема, выглядящая так
+        - Под Windows Terminal (а также WezTerm / Alacritty / прочее) есть проблема, выглядящая так
 
-        1. Запускаем WT
-        2. Запускаем в нем ssh.exe
-        3. Запускаем удаленный far2l
-        4. Иногда (!) **Ctrl+C** приводит к разрыву сессии ssh
+            1. Запускаем WT
+            2. Запускаем в нем ssh.exe
+            3. Запускаем удаленный far2l
+            4. Иногда (!) **Ctrl+C** приводит к разрыву сессии ssh
 
-        Связана она с тем, что ssh.exe это консольный (в терминах микрософта — Conhost) порт OpenSSH, и запуск выглядит так
-        ```
-        WindowsTerminal.exe
-          └── ConPTY
-                └── conhost.exe
-                      └── ssh.exe
-        ```
-        И при нажатии на **Ctrl+C** ssh иногда получает `CTRL_C_EVENT` и разрывает сессию.
+            Связана она с тем, что ssh.exe это консольный (в терминах микрософта — Conhost) порт OpenSSH, и запуск выглядит так
+            ```txt
+            WindowsTerminal.exe
+              └── ConPTY                        ← здесь генерируется CTRL_C_EVENT (двойная доставка)
+                    └── conhost.exe             ← владелец process group
+                          └── ssh.exe
+                                ├── MSYS2-сборка (Git\usr\bin, Cygwin):
+                                │     трансляция сигнала ломается → разрыв сессии
+                                └── Win32-сборка (OpenSSH-Win64, System32\OpenSSH):
+                                      корректно отличает input byte от CTRL_C_EVENT → работает
+            ```
 
-        Никакие настройки far2l, Windows Terminal и т д никак не влияют на это поведение.
+            При нажатии **Ctrl+C** под ConPTY возникает **двойная доставка**:
 
-        Рекомендуется использовать ssh, который не использует conhost, например, встроенный в графический терминальный эмулятор (встроенный SSH клиент в WezTerm; KiTTY (GUI mode); OpenSSH из WSL; OpenSSH из MSYS2 через mintty или Konsole; OpenSSH из Cygwin через mintty и т.п.
+            - **input byte** `0x03` — пишется в stdin ssh.exe → пересылается на удалённую сторону как данные;
+            - **console control event** `CTRL_C_EVENT` — генерируется через `GenerateConsoleCtrlEvent` против process group, в которой работает ssh.exe.
 
+            Дальнейшее поведение зависит от того, **какой именно** `ssh.exe` обрабатывает этот event:
+
+            - `C:\Programs\Git\usr\bin\ssh.exe` (MSYS2-based) **рвёт сессию**
+            - `C:\Windows\System32\OpenSSH\ssh.exe` (нативный Win32 от Microsoft) **работает корректно** внутри дочернего процесса
+            - `C:\Programs\OpenSSH-Win64\ssh.exe` (нативный Win32 от Microsoft) **работает корректно** внутри дочернего процесса
+            - WSL `ssh` (Linux OpenSSH внутри WSL) работает: вообще не задействует ConPTY
+
+        - **Решение 1:** использовать нативный Win32 ssh.exe (рекомендуется)
+            - Самое простое решение — убедиться, что вызывается именно нативный порт Microsoft, а не MSYS2-сборка. См. [как проверить, какой ssh.exe вызывается](#ssh-which).
+
+        - **Решение 2:** альтернативные ssh-клиенты, не использующие ConPTY
+            - **putty4far2l** (см. [выше](#putty_forks)) — с поддержкой **TTY\|F режима** (far2l TTY extensions), рекомендуется при работе с far2l;
+            - **KiTTY** (GUI mode) — также поддерживает TTY\|F;
+            - **встроенный SSH в WezTerm** (`wezterm ssh user@host`) — поддерживает TTY\|k (режим kitty);
+            - **mintty** (из Cygwin/MSYS2) — `mintty ssh user@host`. mintty вообще не использует ConPTY и потому не страдает проблемой Ctrl+C. *Оговорка:* mintty не поддерживает win32-input-mode, поэтому расширенные сочетания клавиш far2l в нём работают с ограничениями (аналогично чистому TTY-режиму);
+            - **WSL** (`wsl ssh user@host`) — OpenSSH из Linux-подсистемы, полностью обходит ConPTY.
+
+        - <a name="ssh-ctrlc-git"></a> Почему `Git\usr\bin\ssh.exe` рвёт сессию по **Ctrl+C**
+            - `ssh.exe` из Git for Windows — это MSYS2-based сборка. MSYS2 предоставляет слой POSIX-совместимости (cygwin1.dll), который перехватывает Win32 console control events (`CTRL_C_EVENT` через `GenerateConsoleCtrlEvent`) и пытается транслировать их в POSIX-сигналы (`SIGINT`). При работе под ConPTY (Windows Terminal) эта трансляция срабатывает **некорректно**: MSYS2-слой интерпретирует `CTRL_C_EVENT` как сигнал для *самого ssh-клиента*, и ssh разрывает соединение.
+            - Нативный `OpenSSH-Win64\ssh.exe` от Microsoft не использует MSYS2-слой и корректно отличает «Ctrl+C как input byte `0x03` для удалённой стороны» от «Ctrl+C как `CTRL_C_EVENT` для локального процесса».
+
+         - <a name="ssh-which"></a> Как узнать, какой `ssh.exe` вызывается
+            - Пользователи часто не знают, какой именно `ssh.exe` вызывается — `PATH` может подставить Git'овский вместо системного.
+            - В PowerShell:
+            ```powershell
+            Get-Command ssh | Select-Object Source
+            ```
+            - Если путь содержит Git\usr\bin — это проблемная MSYS2-сборка;
+            - Если путь — C:\Windows\System32\OpenSSH\ssh.exe или C:\Programs\OpenSSH-Win64\ssh.exe — это нативный Win32-порт от Microsoft, работает корректно.
+
+            - Для принудительного использования нативного порта — алиас в $PROFILE:
+            ```powershell
+            Set-Alias ssh "C:\Programs\OpenSSH-Win64\ssh.exe"
+            ```
     </details>
-
-    - Решение на данный момент известно только одно — **не использовать консольный ssh.exe**, который использует **conhost**.
-
-
 
 # Известные проблемы и решения (перехват комбинаций клавиш оболочками, особенности far2l в терминалах и под Wayland, проблемы буфера обмена)
 
