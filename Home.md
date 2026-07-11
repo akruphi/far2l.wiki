@@ -447,11 +447,17 @@ prompt to activate that backgrounded FAR2L instance.
     + (!) в Windows Terminal присутствуют **баг с мышью** ([15083](https://github.com/microsoft/terminal/issues/15083)) и **баг сброса палитры при переключении раскладки клавиатуры** ([11522](https://github.com/microsoft/terminal/issues/11522) и [19460](https://github.com/microsoft/terminal/issues/19460)), которые возможно когда-нибудь поправят в microsoft
     + рекомендуется отключить перехват самим windows-terminal ряда традиционных для Far клавиш: https://github.com/FarGroup/FarManager/issues/845#issuecomment-2195521262
 
-* <a name="windows_ssh_CtrlC"></a> **Рекомендуемая связка для Windows → Linux → far2l** (несовместимость дистанционного доступа из-под Windows через клиент **ssh.exe** и комбинации **Ctrl+C**)
+* <a name="windows_ssh_CtrlC"></a> **Рекомендуемве связки для Windows → Linux → far2l** (несовместимость дистанционного доступа из-под Windows через ряд клиентов **ssh.exe**, в частности ssh от git, и комбинации **Ctrl+C**)
+
+    - Используйте [putty4far](#putty_forks) или другие перечисленные выше терималы/ssh-клиенты
+        - в putty4far все что надо работает - **Lctrl**, **RCtrl** различаются, **Ctrl-C** корректно работает;
+        - в putty4far могут досаждать сложности в настройке подключения - настройки делаются в GUI, хранятся отдельно от `~/.ssh/config`;
+        - в putty4far самые новые алгоритмы шифрования могут не поддерживаться;
+        - putty4far запускается в отдельном окне, а не в табе общесистемного терминала windows.
 
     - Рекомендация от [michaellukashov](https://github.com/michaellukashov):
 
-        самая удобная и беспроблемная связка: **Windows Terminal** + **PowerShell** + `C:\Windows\System32\OpenSSH\ssh.exe` (или `C:\Programs\OpenSSH-Win64\ssh.exe`) + **far2l**
+        удобная и беспроблемная связка: **Windows Terminal** + **PowerShell** + `C:\Windows\System32\OpenSSH\ssh.exe` (или `C:\Programs\OpenSSH-Win64\ssh.exe`) + **far2l**
 
         В этой конфигурации:
 
@@ -465,7 +471,7 @@ prompt to activate that backgrounded FAR2L instance.
 
 
     - <details>
-       <summary>Подробное описание <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+       <summary>Подробное описание проблемы части windows клиентов **ssh.exe** и комбинации **Ctrl+C** <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
         - Под Windows Terminal (а также WezTerm / Alacritty / прочее) есть проблема, выглядящая так
 
