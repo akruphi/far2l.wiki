@@ -447,13 +447,14 @@ prompt to activate that backgrounded FAR2L instance.
     + (!) в Windows Terminal присутствуют **баг с мышью** ([15083](https://github.com/microsoft/terminal/issues/15083)) и **баг сброса палитры при переключении раскладки клавиатуры** ([11522](https://github.com/microsoft/terminal/issues/11522) и [19460](https://github.com/microsoft/terminal/issues/19460)), которые возможно когда-нибудь поправят в microsoft
     + рекомендуется отключить перехват самим windows-terminal ряда традиционных для Far клавиш: https://github.com/FarGroup/FarManager/issues/845#issuecomment-2195521262
 
-* <a name="windows_ssh_CtrlC"></a> **Рекомендуемве связки для Windows → Linux → far2l** (несовместимость дистанционного доступа из-под Windows через ряд клиентов **ssh.exe**, в частности ssh от git, и комбинации **Ctrl+C**)
+* <a name="windows_ssh"></a><a name="windows_ssh_CtrlC"></a> **Рекомендуемые связки для Windows → Linux → far2l** (несовместимость дистанционного доступа из-под Windows через ряд клиентов **ssh.exe**, в частности ssh от git, и комбинации **Ctrl+C**)
 
     - Используйте [putty4far](#putty_forks) или другие перечисленные выше терималы/ssh-клиенты
-        - в putty4far все что надо работает - **Lctrl**, **RCtrl** различаются, **Ctrl-C** корректно работает;
-        - в putty4far могут досаждать сложности в настройке подключения - настройки делаются в GUI, хранятся отдельно от `~/.ssh/config`;
-        - в putty4far самые новые алгоритмы шифрования могут не поддерживаться;
-        - putty4far запускается в отдельном окне, а не в табе общесистемного терминала windows.
+        - плюсы: под putty4far клавиши и буфер обмена работают сразу через через [TTY\|F](#ttyf) - ничего отдельно включать/настраивать не надо (**LCtrl**, **RCtrl** различаются, **Ctrl-C** корректно работает);
+        - минусы:
+            - <sub>в putty4far могут досаждать сложности в настройке подключения - настройки делаются в GUI, хранятся отдельно от `~/.ssh/config`;</sub>
+            - <sub>в putty4far самые новые алгоритмы шифрования могут не поддерживаться;</sub>
+            - <sub>putty4far запускается в отдельном окне, а не в табе общесистемного терминала windows.</sub>
 
     - Рекомендация от [michaellukashov](https://github.com/michaellukashov):
 
@@ -471,7 +472,7 @@ prompt to activate that backgrounded FAR2L instance.
 
 
     - <details>
-       <summary>Подробное описание проблемы части windows клиентов **ssh.exe** и комбинации **Ctrl+C** <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
+       <summary>Подробное описание проблемы части windows клиентов ssh.exe и комбинации Ctrl+C <sub>[<i>нажмите, чтобы развернуть/скрыть</i>]</sub></summary>
 
         - Под Windows Terminal (а также WezTerm / Alacritty / прочее) есть проблема, выглядящая так
 
@@ -508,7 +509,7 @@ prompt to activate that backgrounded FAR2L instance.
             - Самое простое решение — убедиться, что вызывается именно нативный порт Microsoft, а не MSYS2-сборка. См. [как проверить, какой ssh.exe вызывается](#ssh-which).
 
         - **Решение 2:** альтернативные ssh-клиенты, не использующие ConPTY
-            - **putty4far2l** (см. [выше](#putty_forks)) — с поддержкой **TTY\|F режима** (far2l TTY extensions), рекомендуется при работе с far2l;
+            - **putty4far2l** (см. [выше](#putty_forks)) — с поддержкой [**TTY\|F режима**](#ttyf) (far2l TTY extensions), рекомендуется при работе с far2l;
             - **KiTTY** (GUI mode) — также поддерживает TTY\|F;
             - **встроенный SSH в WezTerm** (`wezterm ssh user@host`) — поддерживает TTY\|k (режим kitty);
             - **mintty** (из Cygwin/MSYS2) — `mintty ssh user@host`. mintty вообще не использует ConPTY и потому не страдает проблемой Ctrl+C. *Оговорка:* mintty не поддерживает win32-input-mode, поэтому расширенные сочетания клавиш far2l в нём работают с ограничениями (аналогично чистому TTY-режиму);
@@ -528,6 +529,10 @@ prompt to activate that backgrounded FAR2L instance.
             - Если путь — C:\Windows\System32\OpenSSH\ssh.exe или C:\Programs\OpenSSH-Win64\ssh.exe — это нативный Win32-порт от Microsoft, работает корректно.
 
             - Для принудительного использования нативного порта — алиас в $PROFILE:
+            ```powershell
+            Set-Alias ssh "C:\Windows\System32\OpenSSH\ssh.exe"
+            ```
+            или
             ```powershell
             Set-Alias ssh "C:\Programs\OpenSSH-Win64\ssh.exe"
             ```
