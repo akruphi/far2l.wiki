@@ -131,6 +131,8 @@
 
 * в **просмотрщике**
 
+    - **F5** — показ информации о файле, обработанной в зависимости от типа файла через внешние утилиты <sub>`exiftool`, `7zz`, `7z`, `dpkg`, `rpm`, `ldd`, `readelf`, `gpg`, `chafa`, `timg`, `jp2a`, `asciiart` и т.п. (полный список внешних обработчиков см. в [view.sh](https://github.com/elfmz/far2l/blob/master/far2l/bootstrap/view.sh))</sub>
+
     - **Ctrl**+**F7** — grep по файлу
 
     - **F9** — меню
