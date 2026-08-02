@@ -150,7 +150,7 @@
         - при желании можно прислать PR в эту ветку обычным способом
 
 * <a name="plugins"></a>**Встроенные плагины** (входят в стандартную сборку _far2l от elfmz_, полный список установленных плагинов см. через псевдо-команду `far:about`):
-    + **ADB** (ADB Plugin / ADB Плагин): _плагин панелей_ <sub>(добавлен 22.04.2026)</sub>
+    + **ADB** (ADB Plugin / Плагин ADB): _плагин панелей_ <sub>(добавлен 22.04.2026)</sub>
     + **align** (Align block / Выровнять блок): _плагин редактора_
     + **arclite** (ArcLite): _плагин панелей_ <sub>(добавлен 22.07.2025 в **экспериментальном режиме** - требует более глубокого тестирования на разных платформах - [подробности и баги](./far2l:-Arclite-or-MultiArc))</sub>
     + **autowrap** (Auto wrap / Автосвёртка): _плагин редактора_
@@ -168,11 +168,13 @@
     + **incsrch** (Incremental Search / Быстрый поиск): _плагин редактора_
     + **inside** (Inside - внутрь ELF файлов и документов по Ctrl+PgDown): _плагин панелей_
     + **memo** (Memo - см. [memo/README.md](https://github.com/elfmz/far2l/tree/master/memo/README.md)): _общий плагин панелей, просмоторщика, редактора, диалогов_ <sub>(добавлен 07.03.2026)</sub>
+    + **MTP** (MTP Plugin / Плагин MTP): _плагин панелей_ <sub>(добавлен 27.06.2026)</sub>
     + **multiarc** (Archive support / Работа с архивами): _плагин панелей_
     + **NetRocks** (NetRocks - SFTP/SCP/SHELL/FTP/FTPS/SMB/NFS/WebDAV/AWS S3 connectivity, <sub>AWS S3 доступен, только если far2l собирался при установенном AWSSDK</sub>): _плагин панелей_
     + **OpenWith** (OpenWith): _плагин панелей_ <sub>(добавлен 21.09.2025)</sub>
     + **SimpleIndent** (отступ по Tab/Shift-Tab выделенного блока в редактора): _плагин редактора_
     + **tmppanel** (Temporary panel / Временная панель): _плагин панелей_
+    + **transformer** (Transform / Преобразовать): _плагин панелей_ и _редактора_ <sub>(добавлен 01.08.2026)</sub>
     + **truncate** (Truncate File / Обрезать файл - <sub>удаляет концевые пробелы/табуляции в строках и пустые строки в конце файла</sub>): _плагин редактора_ <sub>(добавлен 31.01.2026)</sub>
 
 * <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & [#694](https://github.com/elfmz/far2l/issues/694) & [#982](https://github.com/elfmz/far2l/issues/982) & [#1261](https://github.com/elfmz/far2l/issues/1261)
