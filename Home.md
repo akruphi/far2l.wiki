@@ -673,6 +673,8 @@ prompt to activate that backgrounded FAR2L instance.
 
     - <sub>про причины таких ограничений Wayland: ![image](https://github.com/user-attachments/assets/e07e773b-1843-40b8-8c57-7f03d64aa006) https://t.me/far2l_ru/13852, https://t.me/far2l_ru/13853 и далее.</sub>
 
+## Проблемы буфера обмена
+
 * <a name="clipboard_wsl"></a>Проблема с **буфером обмена под WSL**:
     - после отключения замусоривание **$PATH** в `/etc/wsl.conf` через
         ```
@@ -685,8 +687,6 @@ prompt to activate that backgrounded FAR2L instance.
         export PATH="$PATH:/mnt/c/Windows/system32"
         ```
     - Источник: https://github.com/elfmz/far2l/issues/1658#issuecomment-3279302313
-
-## Проблемы буфера обмена
 
 * <a name="clipboard_workaround"></a>Костыль решения **проблем с буфером обмена** (использования внешних консольных утилит для работы с буфером обмена) — решение, если встроенные средства почему-то не получают доступ к буферу обмена (замечено в не X11-средах: wayland и wslg):
     - `~/.config/far2l/clipboard` — bash-скрипт (должен иметь права выполнения chmod +x) для работы с буфером обмена, если встроенные средства почему-то не получают доступ (также можно указывать разово на произвольный файл скрипта через аргумент командной строки `--clipboard`)
