@@ -121,7 +121,7 @@
         - <sub>`far2l-plugins-arclite`</sub>
         - <sub>`far2l-plugins-imageview`</sub>
         - <sub>`far2l-plugins-python` - пайтон, кому надо, без virtualenv - пользуется системным</sub>
-        - <sub>дополнительные плагины не из far2l, написанные отдельно: `far2l-plugins-editwrap`, `far2l-plugins-jumpword`, `far2l-plugins-netcfg`, `far2l-plugins-processes`, `far2l-plugins-sqlite`</sub>
+        - <sub>дополнительные плагины не из far2l, написанные отдельно: `far2l-plugins-editwrap`, `far2l-plugins-netcfg`, `far2l-plugins-processes`, `far2l-plugins-sqlite`</sub>
         - <sub>Мета-пакеты для тех, кому удобно поставить одной командой все и сразу:</sub>
             - <sub>`far2l-desktop` - объединяет установку `far2l-core`, `far2l-ttyxi`, `far2l-wxgtk`, `far2l-plugins-netrocks-ftp`, `far2l-plugins-netrocks-nfs`, `far2l-plugins-netrocks-sftp`, `far2l-plugins-netrocks-shell`, `far2l-plugins-netrocks-smb`, `far2l-plugins-netrocks-webdav`, `far2l-plugins-netcfg`, `far2l-plugins-processes`, `far2l-plugins-sqlite`</sub>
             - <sub>`far2l-server` - объединяет установку `far2l-core`, `far2l-ttyxi`, `far2l-plugins-netrocks-ftp`, `far2l-plugins-netrocks-sftp`, `far2l-plugins-netrocks-shell`</sub>
@@ -167,6 +167,7 @@
     + **ImageViewer** (Image Viewer): _плагин панелей_ <sub>(добавлен 08.11.2025)</sub>
     + **incsrch** (Incremental Search / Быстрый поиск): _плагин редактора_
     + **inside** (Inside - внутрь ELF файлов и документов по Ctrl+PgDown): _плагин панелей_
+    + **jumpword** (JumpWord - см. [jumpword/README.md](https://github.com/elfmz/far2l/tree/master/jumpword/README.md)): _плагин редактора_ <sub>(добавлен 22.08.2026),</sub> <sub>(в описании пример прописывания в `key_macros.ini` быстрого вызова через комбинации клавиш)</sub>
     + **memo** (Memo - см. [memo/README.md](https://github.com/elfmz/far2l/tree/master/memo/README.md)): _общий плагин панелей, просмоторщика, редактора, диалогов_ <sub>(добавлен 07.03.2026)</sub>
     + **MTP** (MTP Plugin / Плагин MTP - см. [mtp/README.md](https://github.com/elfmz/far2l/blob/master/mtp/README.md)): _плагин панелей_ <sub>(добавлен 27.06.2026)</sub>
     + **multiarc** (Archive support / Работа с архивами): _плагин панелей_
@@ -198,7 +199,6 @@
         - https://github.com/elfmz/far2l/issues/2382
 
 * <a name="plugins_ext"></a>**Внешние плагины/макросы** (внешние плагины _**не входят** в far2l от elfmz_; могут быть взяты от авторов в виде бинарников и положены в каталог плагинов установленного far2l, обычно `/usr/lib/far2l/Plugins`; или добавлены в локальный каталог исходных кодов far2l, прописаны в CMakeLists.txt и собраны сразу вместе с far2l):
-    + **jumpword** (far2l editor plugin for quick searching the word under cursor): https://github.com/axxie/far2l-jumpword/ <sub>(в описании пример прописывания в `key_macros.ini` быстрого вызова через комбинации клавиш)</sub>
     + **netcfg** (far2l net interfaces configuration plugin): https://github.com/VPROFi/netcfgplugin
     + **sqlplugin** (far2l sql db (sqlite, etc..) plugin): https://github.com/VPROFi/sqlplugin
     + **processplugin** (far2l processes plugin): https://github.com/VPROFi/processes
