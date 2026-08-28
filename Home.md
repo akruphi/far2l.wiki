@@ -150,7 +150,7 @@
         - при желании можно прислать PR в эту ветку обычным способом
 
 * <a name="plugins"></a>**Встроенные плагины** (входят в стандартную сборку _far2l от elfmz_, полный список установленных плагинов см. через псевдо-команду `far:about`):
-    + **ADB** (ADB Plugin / Плагин ADB - см. [adb/README.md](https://github.com/elfmz/far2l/blob/master/adb/README.md)): _плагин панелей_ <sub>(добавлен 22.04.2026)</sub>
+    + **ADB** (ADB Plugin / Плагин ADB - см. [adb/README.md](https://github.com/elfmz/far2l/blob/master/plugins/adb/README.md)): _плагин панелей_ <sub>(добавлен 22.04.2026)</sub>
     + **align** (Align block / Выровнять блок): _плагин редактора_
     + **arclite** (ArcLite): _плагин панелей_ <sub>(добавлен 22.07.2025 в **экспериментальном режиме** - требует более глубокого тестирования на разных платформах - [подробности и баги](./far2l:-Arclite-or-MultiArc))</sub>
     + **autowrap** (Auto wrap / Автосвёртка): _плагин редактора_
@@ -167,23 +167,23 @@
     + **ImageViewer** (Image Viewer): _плагин панелей_ <sub>(добавлен 08.11.2025)</sub>
     + **incsrch** (Incremental Search / Быстрый поиск): _плагин редактора_
     + **inside** (Inside - внутрь ELF файлов и документов по Ctrl+PgDown): _плагин панелей_
-    + **jumpword** (JumpWord - см. [jumpword/README.md](https://github.com/elfmz/far2l/tree/master/jumpword/README.md)): _плагин редактора_ <sub>(добавлен 22.08.2026),</sub> <sub>(в описании пример прописывания в `key_macros.ini` быстрого вызова через комбинации клавиш)</sub>
-    + **memo** (Memo - см. [memo/README.md](https://github.com/elfmz/far2l/tree/master/memo/README.md)): _общий плагин панелей, просмоторщика, редактора, диалогов_ <sub>(добавлен 07.03.2026)</sub>
-    + **MTP** (MTP Plugin / Плагин MTP - см. [mtp/README.md](https://github.com/elfmz/far2l/blob/master/mtp/README.md)): _плагин панелей_ <sub>(добавлен 27.06.2026)</sub>
+    + **jumpword** (JumpWord - см. [jumpword/README.md](https://github.com/elfmz/far2l/tree/master/plugins/jumpword/README.md)): _плагин редактора_ <sub>(добавлен 22.08.2026),</sub> <sub>(в описании пример прописывания в `key_macros.ini` быстрого вызова через комбинации клавиш)</sub>
+    + **memo** (Memo - см. [memo/README.md](https://github.com/elfmz/far2l/tree/master/plugins/memo/README.md)): _общий плагин панелей, просмоторщика, редактора, диалогов_ <sub>(добавлен 07.03.2026)</sub>
+    + **MTP** (MTP Plugin / Плагин MTP - см. [mtp/README.md](https://github.com/elfmz/far2l/blob/master/plugins/mtp/README.md)): _плагин панелей_ <sub>(добавлен 27.06.2026)</sub>
     + **multiarc** (Archive support / Работа с архивами): _плагин панелей_
-    + **NetRocks** (NetRocks - SFTP/SCP/SHELL/FTP/FTPS/SMB/NFS/WebDAV/AWS S3 connectivity, <sub>AWS S3 доступен, только если far2l собирался при установенном AWSSDK</sub>): _плагин панелей_
+    + **NetRocks** (NetRocks - SFTP/SCP/SHELL/FTP/FTPS/SMB/NFS/WebDAV/AWS S3 connectivity): _плагин панелей_
     + **OpenWith** (OpenWith): _плагин панелей_ <sub>(добавлен 21.09.2025)</sub>
     + **SimpleIndent** (отступ по Tab/Shift-Tab выделенного блока в редактора): _плагин редактора_
     + **tmppanel** (Temporary panel / Временная панель): _плагин панелей_
     + **transformer** (Transform / Преобразовать): _плагин панелей_ и _редактора_ <sub>(добавлен 01.08.2026)</sub>
     + **truncate** (Truncate File / Обрезать файл - <sub>удаляет концевые пробелы/табуляции в строках и пустые строки в конце файла</sub>): _плагин редактора_ <sub>(добавлен 31.01.2026)</sub>
 
-* <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/python/configs/plug/plugins/read-en.txt) & [#694](https://github.com/elfmz/far2l/issues/694) & [#982](https://github.com/elfmz/far2l/issues/982) & [#1261](https://github.com/elfmz/far2l/issues/1261)
+* <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/plugins/python/configs/plug/plugins/read-en.txt) & [#694](https://github.com/elfmz/far2l/issues/694) & [#982](https://github.com/elfmz/far2l/issues/982) & [#1261](https://github.com/elfmz/far2l/issues/1261)
     + _Python plugins **входят** в far2l от elfmz_, **по умолчанию отключены**; для использования far2l должен быть собран (в системе должны стоять пакеты `python3-dev`, `python3-cffi`):
         - сборка с опцией `-DPYTHON=yes` (начиная с https://github.com/elfmz/far2l/pull/2420): using system interpreter and packages available in system (`cffi`)
         - <sub>устарелые варианты (до https://github.com/elfmz/far2l/pull/2420 ) (в системе должны стоять пакеты `libpython3-dev`, `libffi-dev`, `python3-venv`)</sub>
             - <sub>с опцией `-DPYTHON=yes` — far2l собирается с python через `virtualenv`</sub>
-            - <sub>с опцией `-DVIRTUAL_PYTHON=python3` — в cmake и в пакет уже ничего лишнего не попадает, используется системный python, но в системе тогда нужны установленные python-пакеты `cffi`, `pcpp` (необходимы для сборки) и `debugpy`, `adbutils` (необходимы для работы плагинов написанных на пайтоне); актуальный список нужных пакетов см. в [prebuild.sh](https://github.com/elfmz/far2l/blob/master/python/src/prebuild.sh)</sub>
+            - <sub>с опцией `-DVIRTUAL_PYTHON=python3` — в cmake и в пакет уже ничего лишнего не попадает, используется системный python, но в системе тогда нужны установленные python-пакеты `cffi`, `pcpp` (необходимы для сборки) и `debugpy`, `adbutils` (необходимы для работы плагинов написанных на пайтоне); актуальный список нужных пакетов см. в [prebuild.sh](https://github.com/elfmz/far2l/blob/master/plugins/python/src/prebuild.sh)</sub>
         - при некорректных сборках (совет автора из https://github.com/elfmz/far2l/issues/1818#issuecomment-1704766853):
             > Not every time a python plugin is created correctly, cmake/make copies files betwen python source and build/install directory and maybe you have a mismatch between c code and python code. Sometimes it helps me to run these commands:
             ```shell
@@ -826,7 +826,7 @@ prompt to activate that backgrounded FAR2L instance.
         - про `favorites` см.: https://github.com/elfmz/far2l/issues/1379#issuecomment-1295961834
         - про `cp` подробнее [ниже](#cp)
         - про `plugins/NetRocks/sites.cfg` см.: https://github.com/elfmz/far2l/issues/874#issuecomment-758384645
-        - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/multiarc/configs/plug/custom.ini)
+        - про `plugins/multiarc/custom.ini`: [инструкция](https://github.com/elfmz/far2l/blob/master/plugins/multiarc/configs/plug/custom.ini.man.txt) и [пример](https://github.com/elfmz/far2l/blob/master/plugins/multiarc/configs/plug/custom.ini)
         - <a name="colorer_settings"></a>про `plugins/colorer`: <sub>пользовательские файлы синтаксиса можно класть куда угодно, главное **путь к ним указать в настройках плагина** (F9⇒Options⇒Plugins configuration / Alt+Shift+F9 ⇒ FarColorer ⇒ Custom... или в соотв. поля файла `~/.config/far2l/plugins/colorer/config.ini`), см. также общую, не привязанную к Линукс инструкцию https://colorer.github.io/advanced/custom/ </sub>
         - про `clipboard` подробности [выше](#clipboard_workaround)
         - про скрипты кастомизации:
