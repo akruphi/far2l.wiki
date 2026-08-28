@@ -178,7 +178,7 @@
     + **transformer** (Transform / Преобразовать): _плагин панелей_ и _редактора_ <sub>(добавлен 01.08.2026)</sub>
     + **truncate** (Truncate File / Обрезать файл - <sub>удаляет концевые пробелы/табуляции в строках и пустые строки в конце файла</sub>): _плагин редактора_ <sub>(добавлен 31.01.2026)</sub>
 
-* <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plug/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/plugins/python/configs/plug/plugins/read-en.txt) & [#694](https://github.com/elfmz/far2l/issues/694) & [#982](https://github.com/elfmz/far2l/issues/982) & [#1261](https://github.com/elfmz/far2l/issues/1261)
+* <a name="plugins_py"></a>Про **Python plugins**: [python/configs/plugins/read-en.txt](https://github.com/elfmz/far2l/blob/master/plugins/python/configs/plugins/read-en.txt) & [python/configs/plugins/readme-plugins.txt](https://github.com/elfmz/far2l/blob/master/plugins/python/configs/plugins/readme-plugins.txt) & [#694](https://github.com/elfmz/far2l/issues/694) & [#982](https://github.com/elfmz/far2l/issues/982) & [#1261](https://github.com/elfmz/far2l/issues/1261)
     + _Python plugins **входят** в far2l от elfmz_, **по умолчанию отключены**; для использования far2l должен быть собран (в системе должны стоять пакеты `python3-dev`, `python3-cffi`):
         - сборка с опцией `-DPYTHON=yes` (начиная с https://github.com/elfmz/far2l/pull/2420): using system interpreter and packages available in system (`cffi`)
         - <sub>устарелые варианты (до https://github.com/elfmz/far2l/pull/2420 ) (в системе должны стоять пакеты `libpython3-dev`, `libffi-dev`, `python3-venv`)</sub>
