@@ -113,7 +113,9 @@
 
     + <a name="viklequick"></a>**OpenSUSE**, **Fedora**, **Ubuntu**, **Debian 12** от viklequick (_обновляется регулярно, обычно в течении суток после обновления у elfmz в ветке master_): https://download.opensuse.org/repositories/home:/viklequick/
 
-      <sub>нарезка пакетов мелкой лапшой:</sub>
+      ⚠ Внимание: пакеты от viklequick содержат дополнительный и экспериментальный код, не содержащийся в master от elfmz, см. описание в разделе "Main differences to master" в [readme в его ветке main](https://github.com/viklequick/far2l/tree/main#main-differences-to-master).
+
+      <sub>Нарезка пакетов мелкой лапшой:</sub>
         - <sub>`far2l-core` - только терминал (базовый)</sub>
         - <sub>`far2l-ttyxi` - добавление keys/clipboard через X</sub>
         - <sub>`far2l-wxgtk` - добавление графического фронт-энда</sub>
