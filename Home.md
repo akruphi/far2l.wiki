@@ -82,6 +82,8 @@
         - нюанс сборок **AppImage**: _не работает эскалация привилегий_<sub>, т.к. вызов `sudo` невозможен из-за ограничений FUSE, см. https://github.com/AppImageCrafters/AppRun/issues/64#issuecomment-2091079799 </sub>.
         - **AppImage** и портативный **far2l...-glibc.run** содержат внутри себя и [arclite](./far2l:-Arclite-or-MultiArc) и свежий собранный **7z.so**, остальные портативные не содержат плагина **arclite**.
 
+    + <a name="static"></a>**far2l SDL static-everywhere** (_экспериментальный проект от unxed_): https://github.com/unxed/static-everywhere
+
 
     + <a name="debian"></a>**Debian**/**Ubuntu** официальные репозитории
 
