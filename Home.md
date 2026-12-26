@@ -259,6 +259,7 @@
         - макросы, записанные вручную с клавиатуры:
             - <sup>помещаются far2m в `~/.config/far2m/Macros/internal` и не рекомендуются для ручного редактирования в файлах;</sup>
             - <sup>появятся в `~/.config/far2m/Macros/internal` только после сохранения конфигурации фара (или команды `macro:save`).<sup>
+        - внутри far2m/Far3 есть конвертор классичских клавиатурных макросов из `key_macros.ini` в Lua - Lua-плагин **macro2lua**: https://github.com/shmuz/luafar2m/tree/main/Plugins/macro2lua/src
 
 # Работа far2l в терминалах и дистанционный доступ к far2l на удаленном компьютере
 * <a name="immortal"></a> Сообщения при старте терминальной версии `Some far2l-s lost in space-time nearby:`
@@ -1314,16 +1315,18 @@ prompt to activate that backgrounded FAR2L instance.
     - на некоторые старые сервера вход получается только при выставленном в `[ Protocol options ]` ⇒ `Authentication:` ⇒ `Interactive login` / `[ Настр. протокола ]` ⇒ `Авторизация:` ⇒ `Интерактивный логин`
 
 * <a name="copy_background"></a>**Фоновое копирование** можно осуществлять через протокол `file` из NetRocks Plugin:
-    > небольшой лайфхак: far2l не умеет в фоновое копирование, а NetRocks - умеет. А еще NetRocks имеет псевдопротокол file:
+    - фоновое копирование/перемещение добавлено в far2l, начиная с начиная с версии far2l от 09.10.2026, commit [3fd7608](https://github.com/elfmz/far2l/commit/3fd7608443e8d45c78d0b0f3c04406b6e5134c5c)
+    - фоновое копирование в NetRocks было изначально:
+        > небольшой лайфхак: far2l не умеет в фоновое копирование, а NetRocks - умеет. А еще NetRocks имеет псевдопротокол file:
 Так вот, если сейчас в far2l консоли набрать file: - то в панели откроется NetRocks'овый обзор ФС, не сильно не отличающийся от обычного. Но если оттуда начать копирование - то откроется окно "скачивания" NetRocks. С возможностью вывода в фон.
 
-    (источник: https://github.com/elfmz/far2l/issues/247#issuecomment-493710827 )
+        (источник: https://github.com/elfmz/far2l/issues/247#issuecomment-493710827 )
 
-    > А как мониторить/прерывать фоновое копирование?
+        > А как мониторить/прерывать фоновое копирование?
 
-    > фоновое копирование - там пункт появляется в F11. Или через F9/Options/Plugins configuration
+        > фоновое копирование - там пункт появляется в F11. Или через F9/Options/Plugins configuration
 
-    (источник: https://github.com/elfmz/far2l/issues/247#issuecomment-493738355 )
+        (источник: https://github.com/elfmz/far2l/issues/247#issuecomment-493738355 )
 
 * <a name="NetRocks_CascadeSSH"></a>**Каскадное SSH соединения в NetRocks Plugin**:
     + Вопрос: есть ssh до сервера а, а с него ссш до сервера б, реально ли нетроксу объяснить как ходить на сервер б?
