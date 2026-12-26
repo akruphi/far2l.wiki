@@ -259,7 +259,7 @@
         - макросы, записанные вручную с клавиатуры:
             - <sup>помещаются far2m в `~/.config/far2m/Macros/internal` и не рекомендуются для ручного редактирования в файлах;</sup>
             - <sup>появятся в `~/.config/far2m/Macros/internal` только после сохранения конфигурации фара (или команды `macro:save`).<sup>
-        - внутри far2m/Far3 есть конвертор классичских клавиатурных макросов из `key_macros.ini` в Lua - Lua-плагин **macro2lua**: https://github.com/shmuz/luafar2m/tree/main/Plugins/macro2lua/src
+        - внутри far2m/Far3 есть конвертор классических клавиатурных макросов из `key_macros.ini` в Lua - Lua-плагин **macro2lua**: https://github.com/shmuz/luafar2m/tree/main/Plugins/macro2lua/src
 
 # Работа far2l в терминалах и дистанционный доступ к far2l на удаленном компьютере
 * <a name="immortal"></a> Сообщения при старте терминальной версии `Some far2l-s lost in space-time nearby:`
